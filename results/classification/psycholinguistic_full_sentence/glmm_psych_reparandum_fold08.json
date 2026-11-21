@@ -1,0 +1,134 @@
+{
+  "view": "glmm_psych",
+  "fold": 8,
+  "task": "reparandum",
+  "train_examples": 2495744,
+  "train_class_counts": [
+    2368298,
+    127446
+  ],
+  "natural_prevalence": {
+    "accuracy": 0.7639028575342367,
+    "macro_f1": 0.5355136509712818,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9747927779270118,
+        "recall": 0.7713478859927806,
+        "f1": 0.8612185307535667,
+        "support": 263457
+      },
+      "reparandum": {
+        "precision": 0.1261333139914412,
+        "recall": 0.6232974910394266,
+        "f1": 0.2098087711889968,
+        "support": 13950
+      }
+    },
+    "confusion": [
+      [
+        203217,
+        60240
+      ],
+      [
+        5255,
+        8695
+      ]
+    ],
+    "examples": 277407
+  },
+  "seconds": 4.2041192920005415,
+  "diagnostics": {
+    "estimator": "factorized Gaussian variational OvR logistic GLMM",
+    "quadrature_points": 12,
+    "random_effect": "preceding fluent word",
+    "random_groups": 3191,
+    "minimum_group_count": 30,
+    "population_std": [
+      0.7741171717643738,
+      0.7736120820045471
+    ],
+    "heldout_unseen_group_rows": 1427,
+    "fixed_effect_coefficients": [
+      [
+        -0.49889999628067017,
+        2.723698616027832,
+        0.0066911899484694,
+        -0.0380827933549881,
+        0.15859965980052948,
+        -0.30217182636260986,
+        0.1134382039308548,
+        -1.4748775959014893
+      ],
+      [
+        0.49881038069725037,
+        -2.7224040031433105,
+        -0.0058664595708251,
+        0.038617093116045,
+        -0.15843814611434937,
+        0.30213236808776855,
+        -0.10098976641893387,
+        1.4736484289169312
+      ]
+    ],
+    "intercepts": [
+      0.5845015048980713,
+      -0.5892670154571533
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "examples_seen": 2495744,
+        "weighted_loss": 0.5535819922725853
+      },
+      {
+        "epoch": 2,
+        "examples_seen": 2495744,
+        "weighted_loss": 0.4532857889431613
+      },
+      {
+        "epoch": 3,
+        "examples_seen": 2495744,
+        "weighted_loss": 0.4402848469414996
+      },
+      {
+        "epoch": 4,
+        "examples_seen": 2495744,
+        "weighted_loss": 0.4381905932807472
+      },
+      {
+        "epoch": 5,
+        "examples_seen": 2495744,
+        "weighted_loss": 0.43771608100021564
+      }
+    ]
+  },
+  "balanced_test": {
+    "accuracy": 0.6969534050179211,
+    "macro_f1": 0.6953003504095376,
+    "per_class": {
+      "fluent": {
+        "precision": 0.6716651046547953,
+        "recall": 0.7706093189964157,
+        "f1": 0.7177432815890502,
+        "support": 13950
+      },
+      "reparandum": {
+        "precision": 0.7309794031105507,
+        "recall": 0.6232974910394266,
+        "f1": 0.6728574192300252,
+        "support": 13950
+      }
+    },
+    "confusion": [
+      [
+        10750,
+        3200
+      ],
+      [
+        5255,
+        8695
+      ]
+    ],
+    "examples": 27900
+  }
+}

@@ -2,13 +2,15 @@
 
 **Date:** 21 November 2026  
 **Dataset:** existing Switchboard MS98 project-labelled transcripts  
-**Scope:** completed contextual-classification baselines, static-embedding experiments, GLMM, and frozen-BERT validation status. Ongoing end-to-end BERT fine-tuning is excluded from the numerical tables.
+**Scope:** completed contextual-classification baselines, static-embedding experiments, GLMM, psycholinguistic feature comparisons, and frozen-BERT validation status. Ongoing end-to-end BERT fine-tuning is excluded from the numerical tables.
 
 ## 1. Summary
 
 The completed full-corpus experiments use **all 3,085,832 lexical examples** from **2,438 conversations**, evaluated with ten conversation-separated folds. No window or sample cap is applied to these benchmarks.
 
 The hashed word/bigram logistic baseline achieves **76.27% accuracy on a balanced binary test subset**, **50.78% disfluency F1**, and **24.86% ten-class macro F1**. Within the comparison holding frozen GloVe inputs and training budget fixed, MLP has the highest binary balanced-test accuracy (**73.20%**) and ten-class macro F1 (**16.99%**).
+
+**Psycholinguistic comparison:** adding lexical surprisal and full-sentence DLT to the hashed lexical model gives **74.30 ± 0.16%** binary balanced-test accuracy and **24.40 ± 0.21%** ten-class macro F1, compared with **76.27 ± 0.18%** and **24.86 ± 0.15%** for the original context-only model. Section 6 includes logistic/GLMM comparisons and a separate timed-transcript duration control.
 
 **Frozen BERT does not yet have a completed full-corpus benchmark.** Its encoder/classifier integration and reload path were checked, but no defensible ten-fold accuracy or F1 is available. Missing scores are reported as **not available**, not as zero. Frozen GloVe results and fine-tuned BERT results are not relabelled as frozen-BERT results.
 
@@ -57,7 +59,7 @@ Family groupings are explicit project-label mappings and are not asserted to mat
 
 For the full-corpus experiments, each candidate uses the nearest two fluent words before and after it within the same utterance. The candidate's own word, phones, markup and duration are withheld. **Source annotations determine candidate positions and which context words are fluent.** The benchmark therefore depends on annotated context construction; it is not blind detection or restoration from ordinary unannotated text.
 
-The primary results use no audio, phones, timing or duration features. Historical timing-enriched controls remain in the source files but are excluded from the transcript-only tables here.
+The strict text conditions use no audio, phones, timing or duration features. The psycholinguistic section reports a separate timed-transcript control using existing word timestamps.
 
 ## 3. Evaluation protocol
 
@@ -162,7 +164,120 @@ The hashed lexical baseline has higher binary positive F1 and ten-class macro F1
 
 Low natural-prevalence ten-class accuracy is retained in the tables rather than obscured by balanced-test binary scores. Several rare-type F1 scores remain very low despite full corpus coverage. The observed class frequencies and project-rule annotation provenance are relevant to interpretation; these results alone do not establish the cause of each class's errors.
 
-## 6. Frozen BERT: validation completed, benchmark unavailable
+## 6. Psycholinguistic feature results
+
+**Completed full-corpus comparison:** all 3,085,832 lexical candidates; the same ten conversation-held-out folds. The additional run contains **400 fitted fold configurations** across three estimators, feature ablations, and four prediction tasks. There is no sample cap. All performance scores below are percentages; `±` is the sample standard deviation across ten folds.
+
+### 6.1 Features and relation to the paper
+
+- **Lexical surprisal:** negative natural log of add-0.1 trigram probability, with vocabulary and counts fitted only on fluent transcripts from the training conversations. The preceding/following fluent words supply the two predictors; the candidate is omitted from their histories. The left predictor can use one earlier word beyond the four identity positions.
+- **Dependency integration/storage costs:** computed from spaCy parses of the complete fluent utterance after removing the candidate. These use **full-sentence estimated dependency parses**, rather than gold-treebank syntax. The candidate is never included in the parse, even for fluent targets; removing it can change the remaining dependencies. DLT can access context beyond the four identity positions.
+- **Duration control:** existing transcript start/end times supply preceding/following duration, log-duration and availability. This is reported separately because timed transcripts contain information unavailable in plain text. No audio or phone features are used.
+- **PCFG syntactic surprisal:** **not computed**. A trained grammar is absent; lexical surprisal and parser scores are not passed off as syntactic surprisal.
+
+All numeric predictors are standardized using training-fold statistics. Missing context uses zero-valued features and explicit availability indicators. Source annotations still define fluent context and candidate positions, so these remain contextual classification experiments.
+
+Hashed and numeric logistic regression use averaged OvR SGD with five full passes, alpha 10^-6, and inverse-frequency training class weights. The GLMM uses numeric fixed effects and preceding-word Gaussian random intercepts with the existing variational estimator: 12-point quadrature, training-only rare-word pooling below 30 occurrences, and population predictions for unseen words. It trains for five passes with batches of 8,192 and learning rate 0.01. These fixed-budget fits do not establish convergence, optimal hyperparameters or statistical significance. The GLMM differs from both lme4 and the GloVe-fixed-effect experiment.
+
+### 6.2 Binary results: strict text conditions
+
+| Estimator | Features | Balanced-test accuracy | Positive precision | Positive recall | Positive F1 |
+| --- | --- | --- | --- | --- | --- |
+| Hashed logistic | Context words only | 76.27 ± 0.18 | 39.34 | 71.59 | 50.78 ± 0.30 |
+| Hashed logistic | + lexical surprisal | 74.36 ± 0.16 | 38.80 | 66.89 | 49.11 ± 0.31 |
+| Hashed logistic | + surprisal + DLT | 74.30 ± 0.16 | 38.59 | 66.92 | 48.95 ± 0.29 |
+| Numeric logistic | Lexical surprisal | 70.65 ± 0.15 | 30.49 | 68.10 | 42.12 ± 0.30 |
+| Numeric logistic | Surprisal + DLT | 70.71 ± 0.16 | 30.68 | 67.85 | 42.26 ± 0.28 |
+| Variational GLMM | Word random effects only | 69.51 ± 0.19 | 33.74 | 58.99 | 42.93 ± 0.35 |
+| Variational GLMM | Lexical surprisal | 71.74 ± 0.18 | 33.77 | 65.75 | 44.62 ± 0.39 |
+| Variational GLMM | Surprisal + DLT | 71.82 ± 0.15 | 33.89 | 65.80 | 44.74 ± 0.35 |
+
+### 6.3 Ten-class results: strict text conditions
+
+| Estimator | Features | Accuracy | Macro F1 |
+| --- | --- | --- | --- |
+| Hashed logistic | Context words only | 82.64 ± 0.16 | 24.86 ± 0.15 |
+| Hashed logistic | + lexical surprisal | 81.68 ± 0.18 | 24.49 ± 0.20 |
+| Hashed logistic | + surprisal + DLT | 81.80 ± 0.15 | 24.40 ± 0.21 |
+| Numeric logistic | Lexical surprisal | 73.88 ± 0.76 | 20.20 ± 0.13 |
+| Numeric logistic | Surprisal + DLT | 76.74 ± 0.44 | 20.24 ± 0.18 |
+| Variational GLMM | Word random effects only | 16.18 ± 2.23 | 8.16 ± 0.38 |
+| Variational GLMM | Lexical surprisal | 58.89 ± 1.42 | 20.78 ± 0.20 |
+| Variational GLMM | Surprisal + DLT | 58.66 ± 1.00 | 20.80 ± 0.15 |
+
+### 6.4 Filler and reparandum family results
+
+| Estimator | Features | Filler balanced-test accuracy | Filler positive F1 | Reparandum balanced-test accuracy | Reparandum positive F1 |
+| --- | --- | --- | --- | --- | --- |
+| Hashed logistic | Context words only | 78.91 ± 0.28 | 46.61 ± 0.36 | 75.51 ± 0.24 | 25.45 ± 0.63 |
+| Hashed logistic | + lexical surprisal | 77.08 ± 0.19 | 44.38 ± 0.36 | 72.54 ± 0.39 | 24.35 ± 0.65 |
+| Hashed logistic | + surprisal + DLT | 77.03 ± 0.19 | 44.26 ± 0.31 | 72.54 ± 0.42 | 24.21 ± 0.68 |
+| Numeric logistic | Lexical surprisal | 72.83 ± 0.19 | 35.81 ± 0.29 | 68.91 ± 0.44 | 18.97 ± 0.59 |
+| Numeric logistic | Surprisal + DLT | 72.82 ± 0.17 | 35.88 ± 0.29 | 69.22 ± 0.41 | 19.39 ± 0.61 |
+| Variational GLMM | Word random effects only | 73.82 ± 0.33 | 41.04 ± 0.38 | 64.10 ± 0.36 | 16.10 ± 0.50 |
+| Variational GLMM | Lexical surprisal | 74.51 ± 0.22 | 39.90 ± 0.38 | 69.92 ± 0.43 | 21.27 ± 0.62 |
+| Variational GLMM | Surprisal + DLT | 74.55 ± 0.25 | 39.99 ± 0.39 | 70.11 ± 0.40 | 21.41 ± 0.62 |
+
+Family tasks retain their original project-label groupings and exclusions; they are not equivalent to the NXT categories.
+
+### 6.5 Ten-class F1 for the main text conditions
+
+| Class | Lexical baseline | + surprisal | + surprisal + DLT | Numeric logistic + DLT | GLMM word effects | GLMM + DLT |
+| --- | --- | --- | --- | --- | --- | --- |
+| O | 91.86 | 91.30 | 91.35 | 88.31 | 25.58 | 75.24 |
+| FILLER_HESITATION | 14.26 | 11.95 | 11.60 | 0.11 | 10.70 | 11.36 |
+| FILLER_BACKCHANNEL | 73.02 | 73.34 | 73.32 | 69.72 | 27.71 | 71.95 |
+| FILLER_DM | 33.70 | 33.35 | 33.55 | 30.84 | 5.70 | 27.74 |
+| REPETITION | 18.33 | 17.63 | 17.16 | 10.34 | 7.25 | 13.24 |
+| REPAIR | 4.86 | 5.52 | 5.34 | 0.85 | 1.31 | 3.58 |
+| FALSE_START | 4.15 | 3.98 | 4.06 | 1.80 | 0.79 | 1.84 |
+| PARTIAL_WORD | 6.80 | 6.73 | 6.64 | 0.39 | 0.86 | 1.42 |
+| PROLONGATION | 1.52 | 0.99 | 0.91 | 0.00 | 1.63 | 1.53 |
+| MISPRONUNCIATION | 0.09 | 0.07 | 0.07 | 0.01 | 0.04 | 0.05 |
+
+### 6.6 Separate timed-transcript control
+
+Each cell shows **without duration → with duration**. The first row adds duration to the original lexical baseline; the remaining rows add it to surprisal + DLT. This table uses existing transcript timing and is outside the strict plain-text comparison.
+
+| Estimator | Binary balanced-test accuracy | Binary positive F1 | Ten-class macro F1 | Filler balanced-test accuracy | Reparandum balanced-test accuracy |
+| --- | --- | --- | --- | --- | --- |
+| Hashed lexical baseline | 76.27 → 78.43 | 50.78 → 52.35 | 24.86 → 26.32 | 78.91 → 82.05 | 75.51 → 76.78 |
+| Hashed logistic | 74.30 → 75.66 | 48.95 → 50.69 | 24.40 → 25.32 | 77.03 → 79.29 | 72.54 → 73.01 |
+| Numeric logistic | 70.71 → 72.26 | 42.26 → 44.47 | 20.24 → 21.59 | 72.82 → 75.22 | 69.22 → 69.90 |
+| Variational GLMM | 71.82 → 73.58 | 44.74 → 46.98 | 20.80 → 21.80 | 74.55 → 77.36 | 70.11 → 70.49 |
+
+Full duration-control precision/recall/F1, fold spreads and per-class results are retained in the linked CSV/JSON files.
+
+### 6.7 Descriptive GLMM fixed effects
+
+The following are means ± sample SD of the **positive-class fixed-effect coefficients** across folds for the text-only surprisal + DLT GLMM. Inputs are standardized within each training fold. These are weighted predictive-model coefficients, not significance tests, causal effects, or lme4 inferential estimates.
+
+| Predictor | Any disfluency | Filler family | Reparandum family |
+| --- | --- | --- | --- |
+| Left lexical surprisal | +0.321 ± 0.007 | +0.251 ± 0.011 | +0.495 ± 0.016 |
+| Right lexical surprisal | -2.194 ± 0.009 | -1.950 ± 0.012 | -2.735 ± 0.015 |
+| Left integration cost | -0.025 ± 0.019 | -0.030 ± 0.014 | -0.016 ± 0.011 |
+| Right integration cost | +0.010 ± 0.012 | +0.011 ± 0.010 | +0.037 ± 0.009 |
+| Left storage cost | +0.035 ± 0.008 | +0.133 ± 0.010 | -0.150 ± 0.009 |
+| Right storage cost | +0.142 ± 0.007 | +0.078 ± 0.012 | +0.279 ± 0.016 |
+
+### 6.8 Interpretation and remaining gaps
+
+**Under this fixed training recipe, adding lexical surprisal and DLT does not improve the hashed lexical baseline.** Both binary balanced-test accuracy and ten-class macro F1 decline. Duration improves the feature-augmented models, but the original hashed lexical model with duration still has higher binary F1 and ten-class macro F1.
+
+For the matched hashed lexical model, binary balanced-test accuracy changes from **76.27 ± 0.18** to **74.36 ± 0.16** with lexical surprisal and **74.30 ± 0.16** with surprisal plus DLT. Binary positive F1 changes from **50.78** to **49.11** and **48.95**, respectively.
+
+Ten-class macro F1 follows **24.86 ± 0.15 → 24.49 ± 0.20 → 24.40 ± 0.21**. These are descriptive outcomes of the stated training recipe; improvements or declines must be read alongside the class-wise table. The DLT condition adds full-utterance syntactic information while retaining the same candidate exclusion, folds and training budget; it is not restricted to the four-word identity window.
+
+The GLMM coefficients are positive for left lexical surprisal and negative for right lexical surprisal across all three binary tasks. Their directions differ from the paper's reported lexical-surprisal pattern. [Dammalapati et al., Table 1](https://aclanthology.org/2021.scil-1.9.pdf). These runs therefore do not reproduce that association; the language model, labels and candidate-deletion construction differ.
+
+This completes a full-corpus test of the available lexical-surprisal, full-utterance dependency-cost and timed-transcript predictors. **PCFG syntactic surprisal and linguistic-feature augmentation of frozen BERT remain unbenchmarked.** The present results cannot establish those missing comparisons or an exact reproduction of the paper.
+
+Candidate deletion also changes the grammatical structure of fluent examples. Full-sentence DLT can therefore reflect disruption introduced by this benchmark construction. Interpret the coefficients as predictive associations in this task; naturally occurring psycholinguistic effects require a different analysis.
+
+Evidence: [full summary](../results/classification/psycholinguistic_full_sentence/summary.json), [comparison CSV](../results/classification/psycholinguistic_full_sentence/comparison.csv), [per-class CSV](../results/classification/psycholinguistic_full_sentence/per_class.csv), [parser provenance](../results/classification/psycholinguistic_full_sentence/parser_provenance.json), [methodology and reproduction](../docs/psycholinguistic-classification.md).
+
+## 7. Frozen BERT: validation completed, benchmark unavailable
 
 **Encoder:** `bert-base-uncased`.
 
@@ -183,7 +298,7 @@ Consequently, there is **no frozen-BERT performance row to rank against the comp
 
 Evidence: [engineering-check description](../results/restoration/README.md), [verification metadata](../results/restoration/verification.json), [frozen representation implementation](../src/disfluency/representations.py).
 
-## 7. Relation to Raja's paper
+## 8. Relation to Raja's paper
 
 Dammalapati, Rajkumar, Ranjan and Agarwal (2021) report **81.21% filler accuracy** and **71.11% reparandum accuracy** for their final GLMM, evaluated with five-fold cross-validation. Their study uses NXT Switchboard annotations, linguistic predictors including duration, and word random effects. These are binary prediction accuracies, not exact restoration F1 scores. [Paper, Tables 1–2 and §3](https://aclanthology.org/2021.scil-1.9.pdf).
 
@@ -191,13 +306,14 @@ The present study uses the existing MS98 project labels, ten conversation-held-o
 
 The paper motivates the contextual prediction task and mixed-effects comparison. It does not supply a missing frozen-BERT benchmark or establish that classification accuracy and missing-word restoration F1 are comparable.
 
-## 8. Conclusions at this cutoff
+## 9. Conclusions at this cutoff
 
 1. Full-corpus binary and ten-class baselines have been completed with conversation-level separation; the report is not based on the earlier artificial pilot cap.
-2. The hashed lexical model is the strongest completed primary baseline by binary disfluency F1 and ten-class macro F1 in this report.
+2. The original hashed lexical model exceeds the completed GloVe baselines in binary disfluency F1 and ten-class macro F1; Section 6 separately measures the effect of psycholinguistic feature additions.
 3. MLP leads the matched frozen-GloVe classifier comparison, while many rare types remain difficult to predict from the withheld-target context construction.
-4. Frozen BERT has an implemented and checked inference path, but no completed quantitative full-corpus result. Its performance remains an open comparison.
-5. The results establish contextual label-prediction performance under annotation-dependent inputs. They do not establish full-corpus end-to-end disfluency restoration performance.
+4. Full-corpus lexical-surprisal and DLT feature ablations, with a separate duration control, are now included. PCFG syntactic surprisal is still unavailable.
+5. Frozen BERT has an implemented and checked inference path, but no completed quantitative full-corpus result. Its performance remains an open comparison.
+6. The results establish contextual label-prediction performance under annotation-dependent inputs. They do not establish full-corpus end-to-end disfluency restoration performance.
 
 ## Appendix A. Completed GloVe update ablation
 

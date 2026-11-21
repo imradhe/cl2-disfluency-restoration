@@ -1,0 +1,108 @@
+{
+  "view": "logistic_psych_timing",
+  "fold": 1,
+  "task": "binary",
+  "train_examples": 2777253,
+  "train_class_counts": [
+    2367953,
+    409300
+  ],
+  "natural_prevalence": {
+    "accuracy": 0.7462886327326228,
+    "macro_f1": 0.6380882409800945,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9344502627610046,
+        "recall": 0.7562755399883245,
+        "f1": 0.8359745570956875,
+        "support": 263802
+      },
+      "disfluent": {
+        "precision": 0.32375863773573,
+        "recall": 0.687451146794113,
+        "f1": 0.44020192486450155,
+        "support": 44777
+      }
+    },
+    "confusion": [
+      [
+        199507,
+        64295
+      ],
+      [
+        13995,
+        30782
+      ]
+    ],
+    "examples": 308579
+  },
+  "seconds": 2.526092290994711,
+  "diagnostics": {
+    "coefficient_names": [
+      "left_lexical_surprisal",
+      "right_lexical_surprisal",
+      "left_integration_cost",
+      "right_integration_cost",
+      "left_storage_cost",
+      "right_storage_cost",
+      "left_context_available",
+      "right_context_available",
+      "timing_0",
+      "timing_1",
+      "timing_2",
+      "timing_3",
+      "timing_4",
+      "timing_5"
+    ],
+    "coefficients": [
+      [
+        1.3586690425872803,
+        -9.907730102539062,
+        -0.1897794008255005,
+        0.004452715162187815,
+        -0.6503603458404541,
+        1.0618441104888916,
+        -3.1746325492858887,
+        0.668785810470581,
+        -6.759477138519287,
+        -5.864577293395996,
+        9.9780912399292,
+        7.369697093963623,
+        -3.1746325492858887,
+        0.668785810470581
+      ]
+    ],
+    "intercepts": [
+      -2.101813316345215
+    ]
+  },
+  "balanced_test": {
+    "accuracy": 0.7216093083502692,
+    "macro_f1": 0.7212841082218102,
+    "per_class": {
+      "fluent": {
+        "precision": 0.707437912868969,
+        "recall": 0.7557674699064252,
+        "f1": 0.7308045306814378,
+        "support": 44777
+      },
+      "disfluent": {
+        "precision": 0.7378589577640348,
+        "recall": 0.687451146794113,
+        "f1": 0.7117636857621827,
+        "support": 44777
+      }
+    },
+    "confusion": [
+      [
+        33841,
+        10936
+      ],
+      [
+        13995,
+        30782
+      ]
+    ],
+    "examples": 89554
+  }
+}

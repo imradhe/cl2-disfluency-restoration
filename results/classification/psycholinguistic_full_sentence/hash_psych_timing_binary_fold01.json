@@ -1,0 +1,70 @@
+{
+  "view": "hash_psych_timing",
+  "fold": 1,
+  "task": "binary",
+  "train_examples": 2777253,
+  "train_class_counts": [
+    2367953,
+    409300
+  ],
+  "natural_prevalence": {
+    "accuracy": 0.8016034791738906,
+    "macro_f1": 0.6894415153304216,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9399669016562203,
+        "recall": 0.8203197852935156,
+        "f1": 0.8760771216031578,
+        "support": 263802
+      },
+      "disfluent": {
+        "precision": 0.39506866098320487,
+        "recall": 0.6913370703709494,
+        "f1": 0.5028059090576856,
+        "support": 44777
+      }
+    },
+    "confusion": [
+      [
+        216402,
+        47400
+      ],
+      [
+        13821,
+        30956
+      ]
+    ],
+    "examples": 308579
+  },
+  "seconds": 5.6138587500026915,
+  "diagnostics": {},
+  "balanced_test": {
+    "accuracy": 0.7562029613417602,
+    "macro_f1": 0.7551728305068007,
+    "per_class": {
+      "fluent": {
+        "precision": 0.7267821136282766,
+        "recall": 0.8210688523125712,
+        "f1": 0.7710537629898389,
+        "support": 44777
+      },
+      "disfluent": {
+        "precision": 0.7943954013549579,
+        "recall": 0.6913370703709494,
+        "f1": 0.7392918980237626,
+        "support": 44777
+      }
+    },
+    "confusion": [
+      [
+        36765,
+        8012
+      ],
+      [
+        13821,
+        30956
+      ]
+    ],
+    "examples": 89554
+  }
+}

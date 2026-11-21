@@ -1,0 +1,120 @@
+{
+  "view": "glmm_intercept",
+  "fold": 5,
+  "task": "binary",
+  "train_examples": 2777123,
+  "train_class_counts": [
+    2367765,
+    409358
+  ],
+  "natural_prevalence": {
+    "accuracy": 0.7705249927925651,
+    "macro_f1": 0.6418353750018673,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9203185863817379,
+        "recall": 0.8010038259024963,
+        "f1": 0.8565260098631913,
+        "support": 263990
+      },
+      "disfluent": {
+        "precision": 0.33455360762059183,
+        "recall": 0.590599074219012,
+        "f1": 0.42714474014054327,
+        "support": 44719
+      }
+    },
+    "confusion": [
+      [
+        211457,
+        52533
+      ],
+      [
+        18308,
+        26411
+      ]
+    ],
+    "examples": 308709
+  },
+  "seconds": 9.069375291001052,
+  "diagnostics": {
+    "estimator": "factorized Gaussian variational OvR logistic GLMM",
+    "quadrature_points": 12,
+    "random_effect": "preceding fluent word",
+    "random_groups": 3342,
+    "minimum_group_count": 30,
+    "population_std": [
+      0.7679752111434937,
+      0.7806180119514465
+    ],
+    "heldout_unseen_group_rows": 1486,
+    "fixed_effect_coefficients": [
+      [
+        -0.7541278600692749
+      ],
+      [
+        -0.7594065070152283
+      ]
+    ],
+    "intercepts": [
+      0.0971786379814148,
+      -0.0662238672375679
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "examples_seen": 2777123,
+        "weighted_loss": 0.6070420348346607
+      },
+      {
+        "epoch": 2,
+        "examples_seen": 2777123,
+        "weighted_loss": 0.5778089793525679
+      },
+      {
+        "epoch": 3,
+        "examples_seen": 2777123,
+        "weighted_loss": 0.5769296385886883
+      },
+      {
+        "epoch": 4,
+        "examples_seen": 2777123,
+        "weighted_loss": 0.5766604271567799
+      },
+      {
+        "epoch": 5,
+        "examples_seen": 2777123,
+        "weighted_loss": 0.5765870325507362
+      }
+    ]
+  },
+  "balanced_test": {
+    "accuracy": 0.6950736823274224,
+    "macro_f1": 0.691708700134037,
+    "per_class": {
+      "fluent": {
+        "precision": 0.6613580452435122,
+        "recall": 0.7995482904358326,
+        "f1": 0.7239173128707659,
+        "support": 44719
+      },
+      "disfluent": {
+        "precision": 0.7466007067137809,
+        "recall": 0.590599074219012,
+        "f1": 0.6595000873973081,
+        "support": 44719
+      }
+    },
+    "confusion": [
+      [
+        35755,
+        8964
+      ],
+      [
+        18308,
+        26411
+      ]
+    ],
+    "examples": 89438
+  }
+}

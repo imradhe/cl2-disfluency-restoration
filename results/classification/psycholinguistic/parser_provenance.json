@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "parser": "en_core_web_sm",
+  "spacy": "3.8.18",
+  "parser_version": "3.8.0",
+  "rows": 3085832,
+  "contexts_sha256": "4676a3a3a49d34dd38bb82ccc0586a92ef00ee47ca29042f90d7839aa6e03729",
+  "scope": "target-hidden four fluent words; BOS/EOS removed before parsing"
+}

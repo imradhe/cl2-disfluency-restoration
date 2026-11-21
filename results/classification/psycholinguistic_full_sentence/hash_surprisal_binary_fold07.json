@@ -1,0 +1,70 @@
+{
+  "view": "hash_surprisal",
+  "fold": 7,
+  "task": "binary",
+  "train_examples": 2777236,
+  "train_class_counts": [
+    2369632,
+    407604
+  ],
+  "natural_prevalence": {
+    "accuracy": 0.7967958107039624,
+    "macro_f1": 0.685314934512227,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9332302117323994,
+        "recall": 0.8193939486424312,
+        "f1": 0.8726151395976208,
+        "support": 262123
+      },
+      "disfluent": {
+        "precision": 0.396522492893291,
+        "recall": 0.669334882620016,
+        "f1": 0.49801472942683317,
+        "support": 46473
+      }
+    },
+    "confusion": [
+      [
+        214782,
+        47341
+      ],
+      [
+        15367,
+        31106
+      ]
+    ],
+    "examples": 308596
+  },
+  "seconds": 5.777848583995365,
+  "diagnostics": {},
+  "balanced_test": {
+    "accuracy": 0.7449917156198222,
+    "macro_f1": 0.7435236562156112,
+    "per_class": {
+      "fluent": {
+        "precision": 0.7127931968974862,
+        "recall": 0.8206485486196285,
+        "f1": 0.7629278441257077,
+        "support": 46473
+      },
+      "disfluent": {
+        "precision": 0.7886716868233564,
+        "recall": 0.669334882620016,
+        "f1": 0.7241194683055148,
+        "support": 46473
+      }
+    },
+    "confusion": [
+      [
+        38138,
+        8335
+      ],
+      [
+        15367,
+        31106
+      ]
+    ],
+    "examples": 92946
+  }
+}

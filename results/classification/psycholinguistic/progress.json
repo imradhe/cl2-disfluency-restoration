@@ -1,0 +1,5 @@
+{
+  "completed_fits": 9,
+  "expected_fits": 400,
+  "last_completed": "logistic_surprisal_binary_fold00.json"
+}

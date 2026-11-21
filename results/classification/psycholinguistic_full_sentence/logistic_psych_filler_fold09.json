@@ -1,0 +1,96 @@
+{
+  "view": "logistic_psych",
+  "fold": 9,
+  "task": "filler",
+  "train_examples": 2634717,
+  "train_class_counts": [
+    2368464,
+    266253
+  ],
+  "natural_prevalence": {
+    "accuracy": 0.7437302739660661,
+    "macro_f1": 0.6007669441320471,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9572865665400904,
+        "recall": 0.7477961646998947,
+        "f1": 0.8396721283510035,
+        "support": 263291
+      },
+      "filler": {
+        "precision": 0.2430204854025832,
+        "recall": 0.7081686210676676,
+        "f1": 0.3618617599130907,
+        "support": 30103
+      }
+    },
+    "confusion": [
+      [
+        196888,
+        66403
+      ],
+      [
+        8785,
+        21318
+      ]
+    ],
+    "examples": 293394
+  },
+  "seconds": 1.5247165829932783,
+  "diagnostics": {
+    "coefficient_names": [
+      "left_lexical_surprisal",
+      "right_lexical_surprisal",
+      "left_integration_cost",
+      "right_integration_cost",
+      "left_storage_cost",
+      "right_storage_cost",
+      "left_context_available",
+      "right_context_available"
+    ],
+    "coefficients": [
+      [
+        1.5935838222503662,
+        -6.908107757568359,
+        -0.06613682955503464,
+        -0.019618740305304527,
+        -0.28950613737106323,
+        0.24060985445976257,
+        -4.508737564086914,
+        0.8406387567520142
+      ]
+    ],
+    "intercepts": [
+      -0.8239656090736389
+    ]
+  },
+  "balanced_test": {
+    "accuracy": 0.7267049795701425,
+    "macro_f1": 0.7266110440580853,
+    "per_class": {
+      "fluent": {
+        "precision": 0.7186008520452288,
+        "recall": 0.7452413380726174,
+        "f1": 0.7316786797560418,
+        "support": 30103
+      },
+      "filler": {
+        "precision": 0.7354331251940525,
+        "recall": 0.7081686210676676,
+        "f1": 0.7215434083601286,
+        "support": 30103
+      }
+    },
+    "confusion": [
+      [
+        22434,
+        7669
+      ],
+      [
+        8785,
+        21318
+      ]
+    ],
+    "examples": 60206
+  }
+}

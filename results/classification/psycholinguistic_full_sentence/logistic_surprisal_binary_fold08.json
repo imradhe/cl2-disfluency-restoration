@@ -1,0 +1,88 @@
+{
+  "view": "logistic_surprisal",
+  "fold": 8,
+  "task": "binary",
+  "train_examples": 2777220,
+  "train_class_counts": [
+    2368298,
+    408922
+  ],
+  "natural_prevalence": {
+    "accuracy": 0.7248940417093308,
+    "macro_f1": 0.6195941914893268,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9302056629594649,
+        "recall": 0.7327191913670922,
+        "f1": 0.8197358279845683,
+        "support": 263457
+      },
+      "disfluent": {
+        "precision": 0.30340891104779993,
+        "recall": 0.6792381796035877,
+        "f1": 0.4194525549940852,
+        "support": 45155
+      }
+    },
+    "confusion": [
+      [
+        193040,
+        70417
+      ],
+      [
+        14484,
+        30671
+      ]
+    ],
+    "examples": 308612
+  },
+  "seconds": 2.104533666977659,
+  "diagnostics": {
+    "coefficient_names": [
+      "left_lexical_surprisal",
+      "right_lexical_surprisal",
+      "left_context_available",
+      "right_context_available"
+    ],
+    "coefficients": [
+      [
+        0.9104732275009155,
+        -4.028295516967773,
+        -2.4163401126861572,
+        0.8337846398353577
+      ]
+    ],
+    "intercepts": [
+      -0.2959862947463989
+    ]
+  },
+  "balanced_test": {
+    "accuracy": 0.7070202635367069,
+    "macro_f1": 0.7067939541544321,
+    "per_class": {
+      "fluent": {
+        "precision": 0.696122860020141,
+        "recall": 0.7348023474698262,
+        "f1": 0.7149398291298118,
+        "support": 45155
+      },
+      "disfluent": {
+        "precision": 0.7191999249636543,
+        "recall": 0.6792381796035877,
+        "f1": 0.6986480791790526,
+        "support": 45155
+      }
+    },
+    "confusion": [
+      [
+        33180,
+        11975
+      ],
+      [
+        14484,
+        30671
+      ]
+    ],
+    "examples": 90310
+  }
+}

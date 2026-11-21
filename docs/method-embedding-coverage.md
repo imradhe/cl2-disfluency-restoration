@@ -14,6 +14,13 @@ unrun. A matched-GloVe comparison of OvR logistic, multinomial logistic, hinge-l
 MLP and variational GLMM is exported in
 [the technique comparison](../results/classification/model_comparison/README.md).
 
+The [psycholinguistic feature comparison](../reports/psycholinguistic_results.md)
+has completed 400 additional full-corpus fold fits: hashed lexical logistic,
+numeric logistic, and variational word-intercept GLMM, with lexical surprisal,
+full-sentence DLT costs, and a separate timed-transcript duration control.
+It retains the same ten conversation folds and all eligible rows. PCFG syntactic
+surprisal and frozen-BERT linguistic-feature augmentation remain unbenchmarked.
+
 ## Methods
 
 | Method | Implemented | Execution before the embedding extension |

@@ -75,6 +75,13 @@ with both frozen and task-updated embedding variants. It also includes a frozen-
 GLMM with Gaussian context-word random intercepts. The [full-corpus BERT run](results/classification/bert_full/README.md)
 is training on the Mac GPU; that record contains progress and the resumable command.
 
+The [results report through frozen BERT](reports/results_through_frozen_bert.md)
+also includes [full-corpus psycholinguistic comparisons](reports/psycholinguistic_results.md):
+lexical surprisal, target-deleted full-sentence dependency costs, and a separate
+timed-transcript duration control. All 400 fold fits use the same ten conversation
+folds and the full corpus. See the [feature methodology](docs/psycholinguistic-classification.md)
+for scope and reproduction; PCFG syntactic surprisal remains unavailable.
+
 ## Prepare and run
 
 Build a small sample spanning 20 conversations:

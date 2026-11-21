@@ -1,0 +1,108 @@
+{
+  "view": "logistic_psych_timing",
+  "fold": 3,
+  "task": "reparandum",
+  "train_examples": 2495993,
+  "train_class_counts": [
+    2368440,
+    127553
+  ],
+  "natural_prevalence": {
+    "accuracy": 0.7314672497275923,
+    "macro_f1": 0.5170424253264803,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9757453946473638,
+        "recall": 0.7356360252929002,
+        "f1": 0.8388468583950077,
+        "support": 263315
+      },
+      "reparandum": {
+        "precision": 0.11480308752654535,
+        "recall": 0.6521707722314527,
+        "f1": 0.1952379922579529,
+        "support": 13843
+      }
+    },
+    "confusion": [
+      [
+        193704,
+        69611
+      ],
+      [
+        4815,
+        9028
+      ]
+    ],
+    "examples": 277158
+  },
+  "seconds": 1.9966632499999832,
+  "diagnostics": {
+    "coefficient_names": [
+      "left_lexical_surprisal",
+      "right_lexical_surprisal",
+      "left_integration_cost",
+      "right_integration_cost",
+      "left_storage_cost",
+      "right_storage_cost",
+      "left_context_available",
+      "right_context_available",
+      "timing_0",
+      "timing_1",
+      "timing_2",
+      "timing_3",
+      "timing_4",
+      "timing_5"
+    ],
+    "coefficients": [
+      [
+        5.881347179412842,
+        -27.144140243530273,
+        -0.04794780910015106,
+        0.23701997101306915,
+        -2.6587977409362793,
+        3.3606832027435303,
+        -4.926524639129639,
+        2.7274248600006104,
+        -6.113076686859131,
+        -25.660249710083008,
+        10.52196979522705,
+        26.169660568237305,
+        -4.926524639129639,
+        2.7274248600006104
+      ]
+    ],
+    "intercepts": [
+      -4.693187713623047
+    ]
+  },
+  "balanced_test": {
+    "accuracy": 0.6922993570757784,
+    "macro_f1": 0.6918030665301023,
+    "per_class": {
+      "fluent": {
+        "precision": 0.6780125718871205,
+        "recall": 0.7324279419201041,
+        "f1": 0.7041705733236101,
+        "support": 13843
+      },
+      "reparandum": {
+        "precision": 0.7090794847628024,
+        "recall": 0.6521707722314527,
+        "f1": 0.6794355597365945,
+        "support": 13843
+      }
+    },
+    "confusion": [
+      [
+        10139,
+        3704
+      ],
+      [
+        4815,
+        9028
+      ]
+    ],
+    "examples": 27686
+  }
+}

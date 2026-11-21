@@ -1,0 +1,108 @@
+{
+  "view": "logistic_psych_timing",
+  "fold": 7,
+  "task": "filler",
+  "train_examples": 2635878,
+  "train_class_counts": [
+    2369632,
+    266246
+  ],
+  "natural_prevalence": {
+    "accuracy": 0.7759595938857008,
+    "macro_f1": 0.6311739336437914,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9611738826586369,
+        "recall": 0.7818047252625676,
+        "f1": 0.8622599036458881,
+        "support": 262123
+      },
+      "filler": {
+        "precision": 0.276263508212487,
+        "recall": 0.7250747260046496,
+        "f1": 0.40008796364169474,
+        "support": 30110
+      }
+    },
+    "confusion": [
+      [
+        204929,
+        57194
+      ],
+      [
+        8278,
+        21832
+      ]
+    ],
+    "examples": 292233
+  },
+  "seconds": 2.452492665994214,
+  "diagnostics": {
+    "coefficient_names": [
+      "left_lexical_surprisal",
+      "right_lexical_surprisal",
+      "left_integration_cost",
+      "right_integration_cost",
+      "left_storage_cost",
+      "right_storage_cost",
+      "left_context_available",
+      "right_context_available",
+      "timing_0",
+      "timing_1",
+      "timing_2",
+      "timing_3",
+      "timing_4",
+      "timing_5"
+    ],
+    "coefficients": [
+      [
+        0.8829092383384705,
+        -12.950640678405762,
+        -0.3113763928413391,
+        -0.025584043934941292,
+        -0.42061400413513184,
+        1.1103790998458862,
+        -5.402487277984619,
+        0.12389835715293884,
+        -14.631600379943848,
+        -8.829813003540039,
+        20.648494720458984,
+        11.529394149780273,
+        -5.402487277984619,
+        0.12389835715293884
+      ]
+    ],
+    "intercepts": [
+      -3.7744531631469727
+    ]
+  },
+  "balanced_test": {
+    "accuracy": 0.7543839256061109,
+    "macro_f1": 0.7541727528272362,
+    "per_class": {
+      "fluent": {
+        "precision": 0.7402980392156863,
+        "recall": 0.7836931252075723,
+        "f1": 0.7613777526821005,
+        "support": 30110
+      },
+      "filler": {
+        "precision": 0.7702240254013053,
+        "recall": 0.7250747260046496,
+        "f1": 0.746967752972372,
+        "support": 30110
+      }
+    },
+    "confusion": [
+      [
+        23597,
+        6513
+      ],
+      [
+        8278,
+        21832
+      ]
+    ],
+    "examples": 60220
+  }
+}

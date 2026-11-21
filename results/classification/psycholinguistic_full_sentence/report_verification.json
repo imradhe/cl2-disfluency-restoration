@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "completed_fits": 400,
+  "examples": 3085832,
+  "same_source_and_fold_map_as_lexical_baseline": true,
+  "all_task_supports_match": true,
+  "no_sample_cap": true,
+  "pcfg_syntactic_surprisal_computed": false,
+  "full_sentence_dlt_computed": true,
+  "fold_confusions_independently_verified": 400,
+  "fold_task_supports_match_original_heldout_folds": true,
+  "all_glmm_epochs_cover_full_training_rows": true,
+  "means_and_sample_standard_deviations_recomputed": true
+}

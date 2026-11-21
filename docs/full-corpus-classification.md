@@ -48,7 +48,10 @@ labels. All feature coefficients are learned from training conversations only.
 The timing view adds preceding/following duration, log(1+duration), and availability flags.
 The scaler is fitted only on training rows. Neither audio nor a new alignment is required.
 This first full-corpus baseline does not include dependency-locality or surprisal estimates;
-those are separate additions supported elsewhere in the modelling code.
+the completed [psycholinguistic comparison](../reports/psycholinguistic_results.md)
+adds those predictors with the same folds and a separate duration control. Its
+full-sentence dependency parses exclude the candidate word before parsing.
+PCFG syntactic surprisal is not computed.
 
 Averaged SGD logistic regression makes it feasible to fit every training example in all ten folds.
 The run fixes five complete optimization passes, alpha=1e-6 and seed=42. There is no held-out-fold

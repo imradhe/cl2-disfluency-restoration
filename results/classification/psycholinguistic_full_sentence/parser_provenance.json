@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "source_sha256": "c2f7a82de3c57796f4de221704fc4c77cf056a77fe1593a189c8a814ccafb9e1",
+  "parser": "en_core_web_sm",
+  "parser_version": "3.8.0",
+  "spacy": "3.8.18",
+  "scope": "entire fluent utterance with candidate deleted before parsing",
+  "rows": 3085832,
+  "candidate_word_hidden": true
+}
