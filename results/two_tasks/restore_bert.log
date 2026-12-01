@@ -1,0 +1,82 @@
+[01:45:13] restoration data {'train': {'windows': 61884, 'words': 2393333}, 'dev': {'windows': 3677, 'words': 140665}, 'test': {'windows': 2952, 'words': 114082}}
+[01:45:13] restoration classes: 311
+W1201 01:45:17.863000 3212 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8683.04it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: .cache/hf/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:45:25] epoch 1 step 10/5802 loss 5.7451 steps_per_s 1.66
+[01:46:13] epoch 1 step 100/5802 loss 3.9418 steps_per_s 1.83
+[01:47:09] epoch 1 step 200/5802 loss 2.1409 steps_per_s 1.81
+[01:48:05] epoch 1 step 300/5802 loss 1.5210 steps_per_s 1.81
+[01:49:02] epoch 1 step 400/5802 loss 1.2098 steps_per_s 1.79
+[01:49:58] epoch 1 step 500/5802 loss 1.0206 steps_per_s 1.79
+[01:50:53] epoch 1 step 600/5802 loss 0.8945 steps_per_s 1.79
+[01:51:38] epoch 1 step 700/5802 loss 0.8035 steps_per_s 1.84
+[01:52:24] epoch 1 step 800/5802 loss 0.7351 steps_per_s 1.88
+[01:53:15] epoch 1 step 900/5802 loss 0.6821 steps_per_s 1.89
+[01:54:01] epoch 1 step 1000/5802 loss 0.6404 steps_per_s 1.91
+[01:54:50] epoch 1 step 1100/5802 loss 0.6055 steps_per_s 1.93
+[01:55:41] epoch 1 step 1200/5802 loss 0.5760 steps_per_s 1.93
+[01:56:34] epoch 1 step 1300/5802 loss 0.5507 steps_per_s 1.93
+[01:57:30] epoch 1 step 1400/5802 loss 0.5293 steps_per_s 1.91
+[01:58:22] epoch 1 step 1500/5802 loss 0.5107 steps_per_s 1.91
+[01:59:08] epoch 1 step 1600/5802 loss 0.4947 steps_per_s 1.93
+[01:59:53] epoch 1 step 1700/5802 loss 0.4802 steps_per_s 1.94
+[02:00:39] epoch 1 step 1800/5802 loss 0.4674 steps_per_s 1.95
+[02:01:26] epoch 1 step 1900/5802 loss 0.4559 steps_per_s 1.96
+[02:01:57] epoch 1 done {'epoch': 1, 'loss': 0.4520423044956211, 'seconds': 983.1661088466644, 'dev_gap_f1': 0.03393995239192198, 'dev_typed_f1': 0.00739888194672805, 'dev_wer_cleaned': 0.14591125467528052, 'dev_wer_restored': 0.14572910088891047}
+[02:02:29] epoch 2 step 2000/5802 loss 0.2486 steps_per_s 1.94
+[02:03:16] epoch 2 step 2100/5802 loss 0.2423 steps_per_s 1.95
+[02:04:03] epoch 2 step 2200/5802 loss 0.2420 steps_per_s 1.96
+[02:04:57] epoch 2 step 2300/5802 loss 0.2413 steps_per_s 1.95
+[02:05:53] epoch 2 step 2400/5802 loss 0.2406 steps_per_s 1.94
+[02:06:49] epoch 2 step 2500/5802 loss 0.2403 steps_per_s 1.94
+[02:07:42] epoch 2 step 2600/5802 loss 0.2400 steps_per_s 1.94
+[02:08:35] epoch 2 step 2700/5802 loss 0.2400 steps_per_s 1.93
+[02:09:46] epoch 2 step 2800/5802 loss 0.2400 steps_per_s 1.91
+[02:10:50] epoch 2 step 2900/5802 loss 0.2400 steps_per_s 1.89
+[02:11:58] epoch 2 step 3000/5802 loss 0.2399 steps_per_s 1.88
+[02:13:03] epoch 2 step 3100/5802 loss 0.2407 steps_per_s 1.86
+[02:14:04] epoch 2 step 3200/5802 loss 0.2404 steps_per_s 1.85
+[02:14:50] epoch 2 step 3300/5802 loss 0.2405 steps_per_s 1.86
+[02:15:35] epoch 2 step 3400/5802 loss 0.2406 steps_per_s 1.87
+[02:16:23] epoch 2 step 3500/5802 loss 0.2403 steps_per_s 1.88
+[02:17:08] epoch 2 step 3600/5802 loss 0.2403 steps_per_s 1.89
+[02:17:53] epoch 2 step 3700/5802 loss 0.2400 steps_per_s 1.89
+[02:18:40] epoch 2 step 3800/5802 loss 0.2400 steps_per_s 1.90
+[02:19:27] epoch 2 done {'epoch': 2, 'loss': 0.23999654618019647, 'seconds': 2033.803384065628, 'dev_gap_f1': 0.040631708065010735, 'dev_typed_f1': 0.010429926497762084, 'dev_wer_cleaned': 0.14591125467528052, 'dev_wer_restored': 0.14534050614465438}
+[02:19:42] epoch 3 step 3900/5802 loss 0.2257 steps_per_s 1.89
+[02:20:27] epoch 3 step 4000/5802 loss 0.2296 steps_per_s 1.90
+[02:21:14] epoch 3 step 4100/5802 loss 0.2284 steps_per_s 1.90
+[02:22:00] epoch 3 step 4200/5802 loss 0.2270 steps_per_s 1.91
+[02:22:47] epoch 3 step 4300/5802 loss 0.2269 steps_per_s 1.91
+[02:23:33] epoch 3 step 4400/5802 loss 0.2282 steps_per_s 1.92
+[02:24:19] epoch 3 step 4500/5802 loss 0.2280 steps_per_s 1.92
+[02:25:04] epoch 3 step 4600/5802 loss 0.2284 steps_per_s 1.93
+[02:25:50] epoch 3 step 4700/5802 loss 0.2290 steps_per_s 1.93
+[02:26:54] epoch 3 step 4800/5802 loss 0.2289 steps_per_s 1.92
+[02:28:01] epoch 3 step 4900/5802 loss 0.2286 steps_per_s 1.91
+[02:29:09] epoch 3 step 5000/5802 loss 0.2284 steps_per_s 1.90
+[02:30:18] epoch 3 step 5100/5802 loss 0.2285 steps_per_s 1.89
+[02:31:23] epoch 3 step 5200/5802 loss 0.2285 steps_per_s 1.88
+[02:32:35] epoch 3 step 5300/5802 loss 0.2286 steps_per_s 1.87
+[02:33:43] epoch 3 step 5400/5802 loss 0.2284 steps_per_s 1.86
+[02:34:54] epoch 3 step 5500/5802 loss 0.2282 steps_per_s 1.85
+[02:36:01] epoch 3 step 5600/5802 loss 0.2284 steps_per_s 1.84
+[02:37:10] epoch 3 step 5700/5802 loss 0.2284 steps_per_s 1.83
+[02:38:20] epoch 3 step 5800/5802 loss 0.2286 steps_per_s 1.82
+[02:38:45] epoch 3 done {'epoch': 3, 'loss': 0.22861511482940958, 'seconds': 3182.2405829429626, 'dev_gap_f1': 0.11142669871094603, 'dev_typed_f1': 0.029085982946848353, 'dev_wer_cleaned': 0.14591125467528052, 'dev_wer_restored': 0.1449883421576723}
+[02:39:43] restoration bert saved

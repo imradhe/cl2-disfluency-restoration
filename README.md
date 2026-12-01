@@ -9,6 +9,24 @@ with the user's subsequent changes: transcript-only inputs, multiple text repres
 The linguistic feature reference is [Dammalapati, Rajkumar, Ranjan and Agarwal (2021)](https://aclanthology.org/2021.scil-1.9/).
 The earlier audio/NPTEL experiments are preserved in [the historical README](docs/legacy-experiments.md).
 
+## The two tasks: tagging and restoration
+
+* **Tagging:** the verbatim transcript is given; predict every word's disfluency class.
+* **Restoration:** disfluencies are removed from the transcript; predict what was removed and where.
+
+Both are text only and use one fixed split by conversation. On the test set BERT tags disfluent words
+with 94.45 binary F1 (macro F1 72.56) and restores removed words with 16.39 typed F1, which is still weak.
+Many labels are rule-derived, so read [the results and their limits](reports/two_tasks_results.md) first.
+
+```bash
+.venv/bin/python scripts/run_tasks.py baselines
+.venv/bin/python scripts/run_tasks.py tag-bert
+.venv/bin/python scripts/run_tasks.py restore-bert
+.venv/bin/python scripts/run_tasks.py table
+```
+
+Code is in `src/disfluency/tasks.py` and `tasks_bert.py`; metrics are in `results/two_tasks/`.
+
 ## Setup
 
 Python 3.10–3.12:
@@ -73,7 +91,8 @@ The [comparison across modelling techniques](results/classification/model_compar
 holds GloVe inputs and folds fixed across OvR logistic, multinomial logistic, linear SVM and MLP,
 with both frozen and task-updated embedding variants. It also includes a frozen-feature variational
 GLMM with Gaussian context-word random intercepts. The [full-corpus BERT run](results/classification/bert_full/README.md)
-is training on the Mac GPU; that record contains progress and the resumable command.
+records the earlier Mac experiment. Current continuation uses Colab and
+[persistent Drive checkpoints](docs/colab-transfer.md).
 
 The [results report through frozen BERT](reports/results_through_frozen_bert.md)
 also includes [full-corpus psycholinguistic comparisons](reports/psycholinguistic_results.md):

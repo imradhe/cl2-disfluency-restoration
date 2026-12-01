@@ -1,0 +1,7 @@
+[01:04:35] tagging data {'train': {'windows': 72331, 'words': 2787099}, 'dev': {'windows': 4340, 'words': 164696}, 'test': {'windows': 3506, 'words': 134037}}
+[01:04:35] tagging rules: macro F1 0.4878
+[01:04:57] tagging linear: macro F1 0.5819
+[01:05:05] restoration data {'train': {'windows': 61884, 'words': 2393333}, 'dev': {'windows': 3677, 'words': 140665}, 'test': {'windows': 2952, 'words': 114082}}
+[01:05:06] restoration nothing: WER 0.1489
+[01:05:16] restoration frequency: typed F1 0.0921
+[01:05:37] restoration linear: typed F1 0.0618

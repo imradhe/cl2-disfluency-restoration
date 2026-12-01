@@ -1,0 +1,67 @@
+[01:05:45] tagging data {'train': {'windows': 72331, 'words': 2787099}, 'dev': {'windows': 4340, 'words': 164696}, 'test': {'windows': 3506, 'words': 134037}}
+W1201 01:05:48.904000 2382 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9398.39it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: .cache/hf/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:05:55] epoch 1 step 10/4522 loss 2.3010 steps_per_s 1.74
+[01:06:45] epoch 1 step 100/4522 loss 1.1920 steps_per_s 1.80
+[01:07:39] epoch 1 step 200/4522 loss 0.7120 steps_per_s 1.82
+[01:08:36] epoch 1 step 300/4522 loss 0.5312 steps_per_s 1.80
+[01:09:33] epoch 1 step 400/4522 loss 0.4348 steps_per_s 1.79
+[01:10:26] epoch 1 step 500/4522 loss 0.3732 steps_per_s 1.81
+[01:11:22] epoch 1 step 600/4522 loss 0.3307 steps_per_s 1.80
+[01:12:19] epoch 1 step 700/4522 loss 0.2984 steps_per_s 1.80
+[01:13:16] epoch 1 step 800/4522 loss 0.2735 steps_per_s 1.79
+[01:14:08] epoch 1 step 900/4522 loss 0.2535 steps_per_s 1.80
+[01:14:59] epoch 1 step 1000/4522 loss 0.2372 steps_per_s 1.82
+[01:15:49] epoch 1 step 1100/4522 loss 0.2236 steps_per_s 1.83
+[01:16:36] epoch 1 step 1200/4522 loss 0.2119 steps_per_s 1.85
+[01:17:24] epoch 1 step 1300/4522 loss 0.2021 steps_per_s 1.87
+[01:18:11] epoch 1 step 1400/4522 loss 0.1937 steps_per_s 1.89
+[01:19:00] epoch 1 step 1500/4522 loss 0.1864 steps_per_s 1.90
+[01:19:48] epoch 1 step 1600/4522 loss 0.1799 steps_per_s 1.91
+[01:20:36] epoch 1 step 1700/4522 loss 0.1738 steps_per_s 1.92
+[01:21:24] epoch 1 step 1800/4522 loss 0.1686 steps_per_s 1.93
+[01:22:11] epoch 1 step 1900/4522 loss 0.1641 steps_per_s 1.94
+[01:22:58] epoch 1 step 2000/4522 loss 0.1599 steps_per_s 1.94
+[01:23:47] epoch 1 step 2100/4522 loss 0.1560 steps_per_s 1.95
+[01:24:35] epoch 1 step 2200/4522 loss 0.1524 steps_per_s 1.95
+[01:25:22] epoch 1 done {'epoch': 1, 'loss': 0.15029476660113059, 'seconds': 1155.9577059745789, 'dev_macro_f1': 0.6851842611494809, 'dev_binary_f1': 0.9400110296370431}
+[01:25:41] epoch 2 step 2300/4522 loss 0.0643 steps_per_s 1.93
+[01:26:31] epoch 2 step 2400/4522 loss 0.0669 steps_per_s 1.93
+[01:27:19] epoch 2 step 2500/4522 loss 0.0676 steps_per_s 1.94
+[01:28:09] epoch 2 step 2600/4522 loss 0.0671 steps_per_s 1.94
+[01:28:56] epoch 2 step 2700/4522 loss 0.0676 steps_per_s 1.95
+[01:29:43] epoch 2 step 2800/4522 loss 0.0676 steps_per_s 1.95
+[01:30:32] epoch 2 step 2900/4522 loss 0.0673 steps_per_s 1.96
+[01:31:20] epoch 2 step 3000/4522 loss 0.0676 steps_per_s 1.96
+[01:32:10] epoch 2 step 3100/4522 loss 0.0673 steps_per_s 1.96
+[01:32:59] epoch 2 step 3200/4522 loss 0.0670 steps_per_s 1.96
+[01:33:48] epoch 2 step 3300/4522 loss 0.0666 steps_per_s 1.97
+[01:34:33] epoch 2 step 3400/4522 loss 0.0662 steps_per_s 1.97
+[01:35:19] epoch 2 step 3500/4522 loss 0.0662 steps_per_s 1.98
+[01:36:17] epoch 2 step 3600/4522 loss 0.0660 steps_per_s 1.97
+[01:37:14] epoch 2 step 3700/4522 loss 0.0661 steps_per_s 1.96
+[01:38:03] epoch 2 step 3800/4522 loss 0.0660 steps_per_s 1.97
+[01:38:51] epoch 2 step 3900/4522 loss 0.0660 steps_per_s 1.97
+[01:39:40] epoch 2 step 4000/4522 loss 0.0658 steps_per_s 1.97
+[01:40:29] epoch 2 step 4100/4522 loss 0.0657 steps_per_s 1.97
+[01:41:19] epoch 2 step 4200/4522 loss 0.0655 steps_per_s 1.97
+[01:42:08] epoch 2 step 4300/4522 loss 0.0653 steps_per_s 1.97
+[01:42:55] epoch 2 step 4400/4522 loss 0.0650 steps_per_s 1.98
+[01:43:43] epoch 2 step 4500/4522 loss 0.0649 steps_per_s 1.98
+[01:44:18] epoch 2 done {'epoch': 2, 'loss': 0.06480614224770911, 'seconds': 2288.1478230953217, 'dev_macro_f1': 0.7166371094693881, 'dev_binary_f1': 0.9444817141346995}
+[01:45:00] tagging bert saved
