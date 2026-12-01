@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\usepackage[compact]{titlesec}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.1ex plus 0.3ex minus 0.2ex}{0.2ex}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\title{\large\bfseries Disfluency Restoration from Verbatim ASR Transcripts using\\ Phone-Level Mismatch: Training and Testing on Switchboard\\[0.3em]\normalsize\mdseries Mid-Submission Report}
+\author{Radhe Shyam Salopanthula (2025814001) \and Rajarshi Chatterji (2025814004)}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+\begin{center}
+\small
+Computational Linguistics 2 (CL2), course project\\
+Code repository: \url{https://github.com/imradhe/cl2-disfluency-restoration}
+\end{center}
+\vspace{-0.6em}
+
+This project asks whether the disfluencies that ASR systems throw away can be recovered from the verbatim transcript and from the mismatch between the phones a recogniser hears and the phones the transcript predicts, and what BERT learns about disfluency along the way. The proposal sets out three research questions. The first is whether phone-level evidence improves disfluency tagging over the transcript alone (RQ1). The second is whether the surprisal, locality and duration features of Dammalapati et al.\ (2021) add anything on top of that (RQ2). The third is how BERT represents the different disfluency types in its embeddings, and how well it predicts each of them (RQ3). Since the proposal we have concentrated on the transcript-only setting. So far we have built the labelled Switchboard data, compared several representations and classifiers on the full corpus, tested the psycholinguistic features, and started fine-tuning BERT. The picture that has emerged is that binary accuracy looks reasonable, but performance on the individual disfluency types is much weaker than that number suggests.
+
+\section{Work completed so far}
+
+\subsection{Data and labels}
+
+We use the manually corrected word-alignment release of Switchboard (Godfrey et al., 1992), produced at Mississippi State and distributed through OpenSLR. It contains 2,438 conversations (4,876 speaker sides, roughly 259 hours of speech) as transcripts with word times, but without audio. Of the 3,131,723 token rows, 45,891 are generic noise and laughter markers, which we leave out, so the examples are the remaining 3,085,832 lexical tokens. Each token carries one of the ten classes in Table~\ref{tab:labels}, and these classes are mapped onto the RSML tags of the BhashaCheck annotation format. The taxonomy has 50 tags in six groups. Eighteen of them occur in Switchboard, and 31 have no counterpart in its markup at all.
+
+The labels need some care. The corpus markup identifies partial words, mispronunciations, noise and some hesitation words, but it does not mark repetitions, repairs, false starts, prolongations or discourse-marker fillers, so we derive those with rules. Together they make up 262,520 of the 454,077 disfluent tokens, about 58\%. They are approximations and should not be mistaken for the human annotation of the Switchboard Treebank (Meteer et al., 1995). If the seven removable labels (the three fillers, repetition, repair, false start and partial word) are deleted, 14.2 of every 100 speech tokens disappear and 76.7\% of the utterances change, although much of that comes from short backchannel turns and discourse markers. The deleted material usually leaves only a small gap, averaging 1.49 tokens, and in 68.6\% of cases the gap is a single token. A statistics notebook in the repository breaks every category down by position, timing and speaker.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrr}
+\toprule
+Class (label in the code) & Source of the label & Tokens & Share (\%) \\
+\midrule
+Fluent (\texttt{O})                               & not applicable                 & 2,631,755 & 85.29 \\
+Discourse-marker filler (\texttt{FILLER\_DM})     & rules                          &   133,671 &  4.33 \\
+Hesitation filler (\texttt{FILLER\_HESITATION})   & markup and a word list         &    94,533 &  3.06 \\
+Repetition (\texttt{REPETITION})                  & rules                          &    86,403 &  2.80 \\
+Backchannel filler (\texttt{FILLER\_BACKCHANNEL}) & markup and short turns         &    68,152 &  2.21 \\
+Partial word (\texttt{PARTIAL\_WORD})             & markup                         &    28,564 &  0.93 \\
+Repair (\texttt{REPAIR})                          & rules                          &    17,310 &  0.56 \\
+Prolongation (\texttt{PROLONGATION})              & rules                          &    16,017 &  0.52 \\
+False start (\texttt{FALSE\_START})               & rules                          &     9,119 &  0.30 \\
+Mispronunciation (\texttt{MISPRONUNCIATION})      & markup                         &       308 &  0.01 \\
+\bottomrule
+\end{tabular}
+\caption{Class distribution over the 3,085,832 lexical tokens.}
+\label{tab:labels}
+\end{table}
+
+\subsection{Task and evaluation}
+
+For each lexical token we predict its class from the nearest two fluent words on either side of it, within the same utterance. The token itself, its markup and its duration are hidden from the model. Because the annotation decides which neighbours count as fluent and where the candidate positions are, this is contextual classification and not detection or restoration from a raw, unannotated transcript. We define four tasks on the same examples: a binary task (any disfluency against fluent), the full ten-class task, a filler task and a reparandum task. The last two use our own grouping of the labels and are not the event definitions of the NXT corpus.
+
+We evaluate with ten folds that hold out whole conversations, so both sides of a conversation always fall in the same fold. All models use the same fold assignment, nothing is tuned on a held-out fold, and training uses inverse-frequency class weights computed inside each training fold. Since 85.29\% of the tokens are fluent, a classifier that always answers ``fluent'' is 85.29\% accurate and has a disfluent-class F1 of zero, so accuracy at natural prevalence says little on its own. For the binary tasks we therefore report balanced-test accuracy, meaning accuracy on a fixed equal-class subset of each held-out fold, together with the precision, recall and F1 of the disfluent class on the complete held-out data. For the ten-class task we report accuracy and macro F1. Values are percentages averaged over folds, and $\pm$ is the sample standard deviation across folds.
+
+\subsection{Models}
+
+We have run four groups of models on the same folds. The simplest is a logistic regression over hashed features of the four context words and three positional bigrams ($2^{18}$ dimensions, averaged stochastic gradient descent, five passes). The second group takes 50-dimensional GloVe vectors (Pennington et al., 2014) for the four positions and concatenates them. On top of these we compare five heads: one-versus-rest logistic regression, multinomial logistic regression, a linear SVM with hinge loss, a multilayer perceptron with 64 hidden units, and a variational mixed model with Gaussian random intercepts for the preceding context word. The mixed model is a Bayesian approximation of the GLMM used by Dammalapati et al.\ and not an lme4 fit. For the first four heads we train for two epochs, once with the embeddings frozen and once with them updated together with the classifier.
+
+The third group addresses RQ2. We add trigram surprisal (Hale, 2001), estimated from the fluent training transcripts, and the integration and storage costs of dependency locality (Gibson, 2000), computed from automatic parses of the utterance with the candidate removed. Word durations are kept as a separate control, because timing is not available in plain text.
+
+The fourth group is \texttt{bert-base-uncased} (Devlin et al., 2019), fine-tuned end to end with a 64-unit head and a mask in place of the withheld word. The encoder learning rate is $2\times10^{-5}$, the head learning rate $10^{-3}$, the batch size 128, and training lasts two epochs with a class-weighted loss. Every fold and each of the two tasks (binary and ten-class) starts again from the pretrained weights, so the full experiment is twenty separate fits. Training runs on a GPU on Colab, with checkpoints that allow an interrupted run to resume.
+
+\subsection{Implementation and status against the proposal}
+
+The code is a Python package with command-line scripts and unit tests. Each fold writes a JSON report with its metrics, confusion matrix and class counts, along with SHA-256 checks of the data and of the initial and trained weights. The processed data are kept in a gated Hugging Face dataset.
+
+The proposal's phone-level conditions A to F are implemented as well. They include edit-distance alignment of phone streams, the four balancing policies from the proposal (none, undersampling, SMOTE (Chawla et al., 2002) and cluster-based sampling), which are applied to training folds only, and exact and relaxed span-level F1. So far we have only run them in a pilot of 240 windows from 20 conversations. The free Switchboard release has no audio, so the recognised phones in that pilot are simulated from the transcript. Under those conditions the settings that see only the transcript (A and B) recovered none of the omitted material, while D and E, which also see the simulated phone mismatch, recovered some of it (exact F1 on inserted material of 0.146 and 0.108). Because that evidence is derived from the original text and the sample is small, we treat the pilot as a check that the software works and not as a result. The full-corpus experiments reported below use class weights instead of resampling, and token-level class metrics.
+
+\section{Initial results}
+
+\subsection{Overall accuracy against class-wise performance}
+
+The best text-only model that has finished all ten folds is the hashed logistic regression (Table~\ref{tab:models}). Its balanced-test accuracy on the binary task is $76.27 \pm 0.18$, with a disfluent-class precision of 39.34, a recall of 71.59 and an F1 of $50.78 \pm 0.30$. On the ten-class task its accuracy is $82.64 \pm 0.16$ but its macro F1 is only $24.86 \pm 0.15$. The gap exists because accuracy is dominated by the fluent class, which is predicted very well (F1 91.86), while most of the disfluent classes are not. The low binary precision tells the same story: most of the tokens the model flags as disfluent are actually fluent, which is the price of the high recall that the class weights encourage.
+
+Among the GloVe models the perceptron does best on both tasks, and letting the embeddings update raises binary balanced accuracy for all four heads, by between 2.3 and 5.7 points. None of them beats the hashed baseline. The comparison is not a clean one, though, because the baseline was trained differently (five passes of gradient descent against two epochs of AdamW), so we cannot attribute the difference to the representation. The ten-class accuracy of the GloVe models (21 to 35) is low because class-weighted training pushes their predictions toward the rare classes, and macro F1 is the more useful number for them.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+Inputs & Model and features & Bal.\ acc. & F1 & Macro F1 \\
+\midrule
+Hashed words & logistic, context words only          & 76.27 & 50.78 & 24.86 \\
+\midrule
+GloVe frozen  & logistic (one-versus-rest)           & 69.39 & 41.84 & 15.36 \\
+              & multinomial logistic                 & 69.80 & 42.04 & 15.20 \\
+              & linear SVM                           & 68.89 & 43.37 & 12.74 \\
+              & MLP                                  & 73.20 & 47.06 & 16.99 \\
+              & mixed model                          & 70.93 & 43.92 & 15.84 \\
+\midrule
+GloVe updated & logistic (one-versus-rest)           & 74.48 & 47.32 & 16.06 \\
+              & multinomial logistic                 & 74.57 & 47.53 & 17.53 \\
+              & linear SVM                           & 74.57 & 48.25 & 12.60 \\
+              & MLP                                  & 75.54 & 49.98 & 17.82 \\
+\midrule
+Psycholinguistic & hashed, + surprisal               & 74.36 & 49.11 & 24.49 \\
+                 & hashed, + surprisal + dependency costs & 74.30 & 48.95 & 24.40 \\
+                 & hashed, + duration                & 78.43 & 52.35 & 26.32 \\
+                 & mixed model, word intercepts only & 69.51 & 42.93 &  8.16 \\
+                 & mixed model, + surprisal + dependency costs & 71.82 & 44.74 & 20.80 \\
+\bottomrule
+\end{tabular}
+\caption{Binary balanced-test accuracy, binary disfluent-class F1 and ten-class macro F1 for every model that has finished all ten folds. Standard deviations across folds are at most 0.7 for the binary measures. The duration row uses timing from the transcript, so it lies outside the strict text-only comparison.}
+\label{tab:models}
+\end{table}
+
+\subsection{Class-wise results}
+
+Table~\ref{tab:perclass} shows where the models struggle. Backchannel fillers are recognised well (F1 73.02 and recall 91.15 for the hashed model). We suspect this is because a backchannel often makes up a whole short turn, which leaves only the utterance boundaries as context, but we have not checked that. Discourse-marker fillers (33.70), repetitions (18.33) and hesitation fillers (14.26) come out with moderate to low F1, and partial words, repairs, false starts, prolongations and mispronunciations all fall below 7. Mispronunciation, with only 308 examples, reaches 0.09. For these rare classes recall is higher than precision (8.73 against 2.72 for false starts, for example), which is what class weighting would be expected to do.
+
+We have not established why these classes are so hard, but there are some candidate reasons. They have very few examples (0.01\% to 0.93\% of the data). Several are defined by the word itself or by a repetition that we remove, so the context we give the model may simply not contain the signal. And five of the categories rest on rules, so part of what looks like model error may be noise in the labels.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & & Hashed & GloVe frozen & GloVe updated & BERT \\
+Class & Support & logistic & MLP & MLP & (fold 0) \\
+\midrule
+Fluent                   & 2,631,755 & 91.86 & 47.63 & 48.89 & 70.74 \\
+Discourse-marker filler  &   133,671 & 33.70 & 25.05 & 26.20 & 28.48 \\
+Hesitation filler        &    94,533 & 14.26 &  8.65 & 10.02 & 15.48 \\
+Repetition               &    86,403 & 18.33 &  8.24 & 10.96 & 18.24 \\
+Backchannel filler       &    68,152 & 73.02 & 70.05 & 70.08 & 68.89 \\
+Partial word             &    28,564 &  6.80 &  4.13 &  4.97 &  5.46 \\
+Repair                   &    17,310 &  4.86 &  2.87 &  3.30 &  4.26 \\
+Prolongation             &    16,017 &  1.52 &  1.46 &  1.60 &  2.78 \\
+False start              &     9,119 &  4.15 &  1.79 &  2.17 &  4.66 \\
+Mispronunciation         &       308 &  0.09 &  0.05 &  0.06 &  0.00 \\
+\bottomrule
+\end{tabular}
+\caption{Class-wise F1 on the ten-class task at natural prevalence. The first three model columns are means over ten folds. The BERT column is fold 0 only and is preliminary. Support is summed over the ten folds.}
+\label{tab:perclass}
+\end{table}
+
+\subsection{Psycholinguistic predictors}
+
+Adding surprisal and dependency costs did not help the hashed model (Table~\ref{tab:models}): balanced accuracy dropped from 76.27 to 74.30 and macro F1 from 24.86 to 24.40. Word duration did help, lifting the hashed model to 78.43 and 26.32, but duration comes from the timed transcript and so lies outside a plain-text comparison. The mixed model benefits more from these predictors: its ten-class macro F1 goes from 8.16 with word intercepts only to 20.80 with them.
+
+In the binary mixed model the coefficient for the surprisal of the left context word is positive (0.321) and the one for the right context word is negative ($-2.194$), while the dependency costs are smaller, at most 0.14 in absolute value. The direction of the surprisal effects differs from the pattern reported by Dammalapati et al.\ (2021). Our language model, our labels and the way we remove the candidate all differ from theirs, and we have not worked out which of these matters. The coefficients describe a predictive model and are not significance tests. On the filler and reparandum tasks the hashed model reaches balanced accuracies of 78.91 and 75.51, compared with the 81.21 and 71.11 reported by Dammalapati et al., but the annotation, the family definitions and the five-fold protocol all differ, so the two sets of numbers cannot be compared directly.
+
+\subsection{Preliminary BERT results}
+
+Three of the twenty BERT fits have finished on the Colab GPU: the binary task on folds 0 and 1, and the ten-class task on fold 0. We also ran binary fold 0 independently on a laptop GPU. Table~\ref{tab:bert} sets these against the hashed model on the same folds. On the binary task BERT is ahead by about three points of balanced accuracy and by 3.2 to 3.5 points of F1 on both folds. The laptop run gives 79.40 and 53.79 on fold 0, very close to the 79.41 and 53.99 from Colab, so the result does not seem to depend on the hardware.
+
+The ten-class task looks different. BERT's macro F1 on fold 0 (21.90) is below the hashed model's (24.88), and its accuracy is much lower (54.01 against 82.56) because only 55.43\% of fluent tokens are labelled fluent, against 91.48\% for the hashed model. It recovers more of the rare classes, but with lower precision: for repetitions, recall is 41.81 against 15.85 and precision is 11.66 against 20.35. These numbers come from very few folds, with a fixed budget of two epochs and no tuning, so we treat them as preliminary.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Accuracy} & \multicolumn{2}{c}{F1} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Task and fold & BERT & Hashed & BERT & Hashed \\
+\midrule
+Binary, fold 0    & 79.41 & 76.49 & 53.99 & 50.80 \\
+Binary, fold 1    & 79.24 & 76.14 & 53.72 & 50.27 \\
+Ten-class, fold 0 & 54.01 & 82.56 & 21.90 & 24.88 \\
+\bottomrule
+\end{tabular}
+\caption{Fine-tuned BERT on the folds completed so far, compared with the hashed logistic regression on the same folds. Accuracy is balanced-test accuracy for the binary rows and plain accuracy for the ten-class row. F1 is the disfluent-class F1 for the binary rows and macro F1 for the ten-class row.}
+\label{tab:bert}
+\end{table}
+
+\section{Remaining work}
+
+\subsection{Finishing the BERT experiments}
+
+Seventeen of the twenty fits are still to run: eight binary folds and nine ten-class folds. Once they finish we will report ten-fold means and standard deviations in the same form as for the other models, and the filler and reparandum tasks as well if compute allows. We also want a frozen BERT baseline in which the encoder is not updated, so that the effect of fine-tuning can be separated from that of the pretrained representation, as we have already done for GloVe.
+
+\subsection{Analysing the fine-tuned models}
+
+The headline scores hide how the models fail, so we plan an error analysis by class, looking at which disfluency types are confused with each other and with fluent text. We also want to know whether the low precision on rare classes comes mainly from class weighting. To test that we will compare it with the balancing policies in the proposal (none, undersampling, SMOTE and cluster-based sampling), and with threshold adjustment on a validation split taken from the training conversations. Since most of the disfluent categories are rule-derived, we will also estimate how precise the rules are by checking by hand the 40 context windows per label that we have already extracted.
+
+\subsection{Layer-wise probing (RQ3)}
+
+For the interpretability part we will take the hidden state at the masked position from the embedding layer and from each of the twelve transformer layers, and train probes on them to predict first the binary label and then the disfluency type. The probes will be evaluated on conversations that were used neither to train the encoder nor the probe. Following Hewitt and Liang (2019), each probe will come with a control task, so that we can separate information that is really in the representation from what the probe can learn on its own. We will run the same probes on the pretrained encoder and on the fine-tuned encoders, which are kept for the last fold of each task, to see which layers change when the model is trained for this task and whether fluent and disfluent positions are represented differently. Tenney et al.\ (2019) found that syntactic information concentrates in the middle layers of pretrained BERT, and we will check whether disfluency follows a similar pattern. As the proposal also asks, we will look at whether predictions follow label frequency or generalise across types.
+
+\subsection{Phone-level conditions and write-up}
+
+The phone-mismatch conditions of RQ1 have only been run in the pilot. When the BERT experiments are done we will decide how far they can be extended, the main obstacle being that the release has no audio, so the recognised phones have to be simulated. Syntactic surprisal from a probabilistic grammar has not been computed, and the psycholinguistic features have not yet been combined with BERT, so both are optional extensions. The final report will present the complete BERT and probing results and discuss the limitations mentioned above, in particular that annotation defines the candidate positions and that many labels are rule-derived. We will also update the repository documentation and commit the BERT result files so that every reported number can be traced to a saved output.
+
+\begin{thebibliography}{9}
+\footnotesize
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{chawla2002} N.~V. Chawla, K.~W. Bowyer, L.~O. Hall, and W.~P. Kegelmeyer. 2002. SMOTE: Synthetic minority over-sampling technique. \emph{Journal of Artificial Intelligence Research}, 16:321--357.
+
+\bibitem{dammalapati2021} S.~Dammalapati, R.~Rajkumar, S.~Ranjan, and S.~Agarwal. 2021. Effects of duration, locality, and surprisal in speech disfluency prediction in English spontaneous speech. \emph{Proceedings of the Society for Computation in Linguistics}, 4(1):91--101.
+
+\bibitem{devlin2019} J.~Devlin, M.-W. Chang, K.~Lee, and K.~Toutanova. 2019. BERT: Pre-training of deep bidirectional transformers for language understanding. \emph{NAACL-HLT}, pages 4171--4186.
+
+\bibitem{gibson2000} E.~Gibson. 2000. The dependency locality theory: A distance-based theory of linguistic complexity. In \emph{Image, Language, Brain}, pages 95--126. MIT Press.
+
+\bibitem{godfrey1992} J.~J. Godfrey, E.~C. Holliman, and J.~McDaniel. 1992. SWITCHBOARD: Telephone speech corpus for research and development. \emph{ICASSP}, volume~1, pages 517--520.
+
+\bibitem{hale2001} J.~Hale. 2001. A probabilistic Earley parser as a psycholinguistic model. \emph{NAACL}, pages 159--166.
+
+\bibitem{hewitt2019} J.~Hewitt and P.~Liang. 2019. Designing and interpreting probes with control tasks. \emph{EMNLP-IJCNLP}, pages 2733--2743.
+
+\bibitem{meteer1995} M.~Meteer et al. 1995. \emph{Dysfluency Annotation Stylebook for the Switchboard Corpus}. University of Pennsylvania technical report.
+
+\bibitem{pennington2014} J.~Pennington, R.~Socher, and C.~D. Manning. 2014. GloVe: Global vectors for word representation. \emph{EMNLP}, pages 1532--1543.
+
+\bibitem{tenney2019} I.~Tenney, D.~Das, and E.~Pavlick. 2019. BERT rediscovers the classical NLP pipeline. \emph{ACL}, pages 4593--4601.
+
+\end{thebibliography}
+
+\end{document}
