@@ -8,8 +8,8 @@ The embedding extension has now completed frozen-versus-fine-tuned GloVe-50 + ML
 all 3,085,832 lexical rows, for binary and ten-class tasks, across the same ten folds (40 fold fits).
 Final models are refitted on every corpus row and saved locally, including adapted vector tables.
 See [GloVe results](../results/classification/glove50/README.md). The full-corpus variational GLMM
-comparison has also completed on all ten folds; end-to-end BERT fine-tuning is now running on
-the Apple GPU with resumable optimizer/RNG checkpoints. SentenceTransformer comparisons remain
+comparison has also completed on all ten folds; end-to-end BERT fine-tuning uses
+Colab with resumable optimizer/RNG checkpoints in Drive. SentenceTransformer comparisons remain
 unrun. A matched-GloVe comparison of OvR logistic, multinomial logistic, hinge-loss linear SVM,
 MLP and variational GLMM is exported in
 [the technique comparison](../results/classification/model_comparison/README.md).

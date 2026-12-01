@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "requested_at_utc": "2026-11-22 06:42:45 UTC",
+  "runtime_observation": "Colab disconnected; no training cell executing",
+  "completed_fits": 20,
+  "total_fits": 20,
+  "latest_recoverable_checkpoint": {
+    "file_id": "1IrP_BeG2w1jEc20dHki-hpUZB1y4AMfv",
+    "url": "https://drive.google.com/file/d/1IrP_BeG2w1jEc20dHki-hpUZB1y4AMfv/view",
+    "bytes": 1332138972,
+    "modified_utc": "2026-11-23T02:54:03.931Z",
+    "task": "multiclass",
+    "fold_zero_based": 9
+  },
+  "last_saved_progress": {
+    "phase": "training",
+    "epoch": 2,
+    "epochs": 2,
+    "global_step": 38200,
+    "examples_seen_this_epoch": 2112384,
+    "training_rows": 2777153,
+    "training_state": "/content/cl2_full_bert/ckpt/colab_training/transformer_updated_multiclass_fold09/state.pt"
+  },
+  "resume_only_on_user_request": false,
+  "resumed_at_utc": "2026-11-22 08:40:57 UTC",
+  "resume_requested_by_user": true,
+  "last_verified_utc": "2026-11-23T03:46:29.682488+00:00"
+}

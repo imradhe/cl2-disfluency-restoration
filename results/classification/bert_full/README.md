@@ -1,5 +1,9 @@
 > Training has moved to Colab (NVIDIA L4). The Mac process is no longer active. See [Colab run metadata](../bert_colab/remote_run.json) and [live Drive progress](https://drive.google.com/file/d/1RoNT_yAbUdghG80Fnkuno143xrK_Lwca/view). The description below records the earlier Mac run.
 
+> Storage cleanup, 22 November 2026: the superseded local Mac optimizer state was
+> removed after verifying a newer persistent Colab checkpoint. The historical
+> metrics and settings below remain available; current continuation uses Drive.
+
 # Full-corpus fine-tuned BERT run
 
 Training has started on the local Apple GPU. **No held-out BERT result is available yet.**

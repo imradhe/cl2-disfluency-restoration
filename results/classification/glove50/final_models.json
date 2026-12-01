@@ -1,0 +1,248 @@
+[
+  {
+    "path": "ckpt/classification_glove50/full_static_frozen_binary",
+    "model": {
+      "kind": "static",
+      "classes": 2,
+      "hidden": 64,
+      "frozen": true,
+      "max_length": 128,
+      "dimension": 50
+    },
+    "task": "binary",
+    "classes": [
+      "fluent",
+      "disfluent"
+    ],
+    "fit": "all eligible corpus rows",
+    "train_examples": 3085832,
+    "source_sha256": "c2f7a82de3c57796f4de221704fc4c77cf056a77fe1593a189c8a814ccafb9e1",
+    "initialization": {
+      "dimension": 50,
+      "matched_words": 25203,
+      "vocabulary_words": 27569,
+      "initialization": "pretrained_text_vectors"
+    },
+    "training": {
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.5615387738695616,
+          "examples_seen": 3085832,
+          "seconds": 0.9843975840049097
+        },
+        {
+          "epoch": 2,
+          "loss": 0.5309131601346693,
+          "examples_seen": 3085832,
+          "seconds": 1.0378647079924121
+        }
+      ],
+      "train_class_counts": [
+        2631755,
+        454077
+      ],
+      "encoder_trainable_parameters": 0,
+      "encoder_sha256_before": "3aeb82de393734becf2956ef78c090b5471839df9ef0311f3cf17e5587e39cf8",
+      "encoder_sha256_after": "3aeb82de393734becf2956ef78c090b5471839df9ef0311f3cf17e5587e39cf8",
+      "head_sha256_before": "c9937258c1551d734b6c01594fea262d88021303342fcbb803335fe195bb7102",
+      "encoder_changed": false,
+      "embedding_weights_changed": false
+    },
+    "global_vocabulary": "data/classification/full/vocabulary.json",
+    "evaluation": "none; use the separate out-of-fold report"
+  },
+  {
+    "path": "ckpt/classification_glove50/full_static_updated_binary",
+    "model": {
+      "kind": "static",
+      "classes": 2,
+      "hidden": 64,
+      "frozen": false,
+      "max_length": 128,
+      "dimension": 50
+    },
+    "task": "binary",
+    "classes": [
+      "fluent",
+      "disfluent"
+    ],
+    "fit": "all eligible corpus rows",
+    "train_examples": 3085832,
+    "source_sha256": "c2f7a82de3c57796f4de221704fc4c77cf056a77fe1593a189c8a814ccafb9e1",
+    "initialization": {
+      "dimension": 50,
+      "matched_words": 25203,
+      "vocabulary_words": 27569,
+      "initialization": "pretrained_text_vectors"
+    },
+    "training": {
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.5315406560322068,
+          "examples_seen": 3085832,
+          "seconds": 1.9560045419930248
+        },
+        {
+          "epoch": 2,
+          "loss": 0.48756492588332884,
+          "examples_seen": 3085832,
+          "seconds": 1.8755944580043433
+        }
+      ],
+      "train_class_counts": [
+        2631755,
+        454077
+      ],
+      "encoder_trainable_parameters": 1378450,
+      "encoder_sha256_before": "3aeb82de393734becf2956ef78c090b5471839df9ef0311f3cf17e5587e39cf8",
+      "encoder_sha256_after": "268d5d96fb1458b1ebc245cb4bc6c2f7b83934e159dc2d83abe6bbb938068c8b",
+      "head_sha256_before": "c9937258c1551d734b6c01594fea262d88021303342fcbb803335fe195bb7102",
+      "encoder_changed": true,
+      "embedding_weights_changed": true
+    },
+    "global_vocabulary": "data/classification/full/vocabulary.json",
+    "evaluation": "none; use the separate out-of-fold report",
+    "adapted_vectors": "ckpt/classification_glove50/full_static_updated_binary/vectors.vec"
+  },
+  {
+    "path": "ckpt/classification_glove50/full_static_frozen_multiclass",
+    "model": {
+      "kind": "static",
+      "classes": 10,
+      "hidden": 64,
+      "frozen": true,
+      "max_length": 128,
+      "dimension": 50
+    },
+    "task": "multiclass",
+    "classes": [
+      "O",
+      "FILLER_HESITATION",
+      "FILLER_BACKCHANNEL",
+      "FILLER_DM",
+      "REPETITION",
+      "REPAIR",
+      "FALSE_START",
+      "PARTIAL_WORD",
+      "PROLONGATION",
+      "MISPRONUNCIATION"
+    ],
+    "fit": "all eligible corpus rows",
+    "train_examples": 3085832,
+    "source_sha256": "c2f7a82de3c57796f4de221704fc4c77cf056a77fe1593a189c8a814ccafb9e1",
+    "initialization": {
+      "dimension": 50,
+      "matched_words": 25203,
+      "vocabulary_words": 27569,
+      "initialization": "pretrained_text_vectors"
+    },
+    "training": {
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 2.0464991735890186,
+          "examples_seen": 3085832,
+          "seconds": 0.9124229579902021
+        },
+        {
+          "epoch": 2,
+          "loss": 1.9282595453844602,
+          "examples_seen": 3085832,
+          "seconds": 0.8969640839932254
+        }
+      ],
+      "train_class_counts": [
+        2631755,
+        94533,
+        68152,
+        133671,
+        86403,
+        17310,
+        9119,
+        28564,
+        16017,
+        308
+      ],
+      "encoder_trainable_parameters": 0,
+      "encoder_sha256_before": "3aeb82de393734becf2956ef78c090b5471839df9ef0311f3cf17e5587e39cf8",
+      "encoder_sha256_after": "3aeb82de393734becf2956ef78c090b5471839df9ef0311f3cf17e5587e39cf8",
+      "head_sha256_before": "242bb3e8bea891332f27d8d0aba20a0e820b9ec910f7a6543624c4866a5e3901",
+      "encoder_changed": false,
+      "embedding_weights_changed": false
+    },
+    "global_vocabulary": "data/classification/full/vocabulary.json",
+    "evaluation": "none; use the separate out-of-fold report"
+  },
+  {
+    "path": "ckpt/classification_glove50/full_static_updated_multiclass",
+    "model": {
+      "kind": "static",
+      "classes": 10,
+      "hidden": 64,
+      "frozen": false,
+      "max_length": 128,
+      "dimension": 50
+    },
+    "task": "multiclass",
+    "classes": [
+      "O",
+      "FILLER_HESITATION",
+      "FILLER_BACKCHANNEL",
+      "FILLER_DM",
+      "REPETITION",
+      "REPAIR",
+      "FALSE_START",
+      "PARTIAL_WORD",
+      "PROLONGATION",
+      "MISPRONUNCIATION"
+    ],
+    "fit": "all eligible corpus rows",
+    "train_examples": 3085832,
+    "source_sha256": "c2f7a82de3c57796f4de221704fc4c77cf056a77fe1593a189c8a814ccafb9e1",
+    "initialization": {
+      "dimension": 50,
+      "matched_words": 25203,
+      "vocabulary_words": 27569,
+      "initialization": "pretrained_text_vectors"
+    },
+    "training": {
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 2.0101299939398207,
+          "examples_seen": 3085832,
+          "seconds": 1.9086156249977648
+        },
+        {
+          "epoch": 2,
+          "loss": 1.8547899297226267,
+          "examples_seen": 3085832,
+          "seconds": 1.901113959000213
+        }
+      ],
+      "train_class_counts": [
+        2631755,
+        94533,
+        68152,
+        133671,
+        86403,
+        17310,
+        9119,
+        28564,
+        16017,
+        308
+      ],
+      "encoder_trainable_parameters": 1378450,
+      "encoder_sha256_before": "3aeb82de393734becf2956ef78c090b5471839df9ef0311f3cf17e5587e39cf8",
+      "encoder_sha256_after": "bb4f866461220c4d0fccc9a0376153176dd83051a054c898cf3a8d31580d1734",
+      "head_sha256_before": "242bb3e8bea891332f27d8d0aba20a0e820b9ec910f7a6543624c4866a5e3901",
+      "encoder_changed": true,
+      "embedding_weights_changed": true
+    },
+    "global_vocabulary": "data/classification/full/vocabulary.json",
+    "evaluation": "none; use the separate out-of-fold report",
+    "adapted_vectors": "ckpt/classification_glove50/full_static_updated_multiclass/vectors.vec"
+  }
+]

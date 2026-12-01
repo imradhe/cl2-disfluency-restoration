@@ -1,0 +1,257 @@
+{
+  "view": "static_frozen",
+  "task": "multiclass",
+  "fold": 3,
+  "classifier": "glmm",
+  "train_examples": 2777286,
+  "natural_prevalence": {
+    "accuracy": 0.2613548709106584,
+    "macro_f1": 0.15507841831877808,
+    "per_class": {
+      "O": {
+        "precision": 0.9441957881448327,
+        "recall": 0.24995917437289938,
+        "f1": 0.39527600195782275,
+        "support": 263315
+      },
+      "FILLER_HESITATION": {
+        "precision": 0.08723144355823813,
+        "recall": 0.1285880732973202,
+        "f1": 0.10394725575819848,
+        "support": 9441
+      },
+      "FILLER_BACKCHANNEL": {
+        "precision": 0.4937415291397592,
+        "recall": 0.9224009532320524,
+        "f1": 0.6431946824531339,
+        "support": 6714
+      },
+      "FILLER_DM": {
+        "precision": 0.1694357791943578,
+        "recall": 0.3688095062366226,
+        "f1": 0.23219720731395646,
+        "support": 13549
+      },
+      "REPETITION": {
+        "precision": 0.05752352754573332,
+        "recall": 0.1949820788530466,
+        "f1": 0.08883808279578673,
+        "support": 8370
+      },
+      "REPAIR": {
+        "precision": 0.01394912671433595,
+        "recall": 0.06963136337039204,
+        "f1": 0.0232421875,
+        "support": 1709
+      },
+      "FALSE_START": {
+        "precision": 0.007096463796006735,
+        "recall": 0.257360959651036,
+        "f1": 0.013812073859479706,
+        "support": 917
+      },
+      "PARTIAL_WORD": {
+        "precision": 0.02252788909346908,
+        "recall": 0.0730593607305936,
+        "f1": 0.03443708609271523,
+        "support": 2847
+      },
+      "PROLONGATION": {
+        "precision": 0.008161945937209585,
+        "recall": 0.12279635258358662,
+        "f1": 0.015306509055088277,
+        "support": 1645
+      },
+      "MISPRONUNCIATION": {
+        "precision": 0.00026668021232824525,
+        "recall": 0.5384615384615384,
+        "f1": 0.0005330964015992892,
+        "support": 39
+      }
+    },
+    "confusion": [
+      [
+        65818,
+        11190,
+        3799,
+        20567,
+        24304,
+        7286,
+        28511,
+        7610,
+        22675,
+        71555
+      ],
+      [
+        905,
+        1214,
+        828,
+        1380,
+        692,
+        297,
+        1076,
+        295,
+        536,
+        2218
+      ],
+      [
+        4,
+        6,
+        6193,
+        252,
+        33,
+        32,
+        106,
+        15,
+        8,
+        65
+      ],
+      [
+        1249,
+        565,
+        966,
+        4997,
+        1049,
+        304,
+        1298,
+        512,
+        645,
+        1964
+      ],
+      [
+        905,
+        532,
+        321,
+        1240,
+        1632,
+        313,
+        1057,
+        396,
+        427,
+        1547
+      ],
+      [
+        181,
+        114,
+        167,
+        184,
+        154,
+        119,
+        291,
+        106,
+        74,
+        319
+      ],
+      [
+        58,
+        66,
+        78,
+        112,
+        71,
+        35,
+        236,
+        46,
+        36,
+        179
+      ],
+      [
+        332,
+        141,
+        130,
+        501,
+        273,
+        91,
+        500,
+        208,
+        146,
+        525
+      ],
+      [
+        252,
+        89,
+        60,
+        255,
+        161,
+        54,
+        175,
+        44,
+        202,
+        353
+      ],
+      [
+        4,
+        0,
+        1,
+        4,
+        2,
+        0,
+        6,
+        1,
+        0,
+        21
+      ]
+    ],
+    "examples": 308546
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.3826404732277566,
+        "examples_seen": 2777286,
+        "seconds": 2.0122081250010524
+      },
+      {
+        "epoch": 2,
+        "loss": 0.3232778049004607,
+        "examples_seen": 2777286,
+        "seconds": 1.9908973330020672
+      }
+    ],
+    "train_class_counts": [
+      2368440,
+      85092,
+      61438,
+      120122,
+      78033,
+      15601,
+      8202,
+      25717,
+      14372,
+      269
+    ],
+    "encoder_trainable_parameters": 0,
+    "encoder_sha256_before": "e15daace29cefedd3f2d8bd9c78579f3d03007f16660a57d48868a4ab21d6907",
+    "encoder_sha256_after": "e15daace29cefedd3f2d8bd9c78579f3d03007f16660a57d48868a4ab21d6907",
+    "head_sha256_before": "34ba81d42db585457fbe7e94d6f2da96bf8623bed04b930b165f12c72b30f119",
+    "encoder_changed": false,
+    "embedding_weights_changed": false,
+    "diagnostics": {
+      "estimator": "factorized Gaussian variational GLMM; expected-log-likelihood quadrature",
+      "random_effect": "preceding fluent context word; rare words pooled from training counts",
+      "random_groups": 3345,
+      "quadrature_points": 12,
+      "population_std": [
+        0.4515686333179474,
+        0.44936779141426086,
+        0.47355586290359497,
+        0.4520045220851898,
+        0.4482075870037079,
+        0.4560163617134094,
+        0.4596082270145416,
+        0.45239192247390747,
+        0.4519551694393158,
+        0.46268755197525024
+      ],
+      "posterior_mean_abs_max": 0.510185718536377,
+      "frozen_fixed_effect_features": true
+    }
+  },
+  "initialization": {
+    "dimension": 50,
+    "matched_words": 24276,
+    "vocabulary_words": 26469,
+    "initialization": "pretrained_text_vectors"
+  },
+  "seconds": 4.141894125001272
+}

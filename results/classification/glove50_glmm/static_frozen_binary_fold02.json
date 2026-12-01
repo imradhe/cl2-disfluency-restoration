@@ -1,0 +1,110 @@
+{
+  "view": "static_frozen",
+  "task": "binary",
+  "fold": 2,
+  "classifier": "glmm",
+  "train_examples": 2777163,
+  "natural_prevalence": {
+    "accuracy": 0.7707706313235213,
+    "macro_f1": 0.6517253523308018,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9261310559473687,
+        "recall": 0.7946091111794849,
+        "f1": 0.8553437517888831,
+        "support": 263259
+      },
+      "disfluent": {
+        "precision": 0.3469370500990386,
+        "recall": 0.6325699185201498,
+        "f1": 0.44810695287272045,
+        "support": 45410
+      }
+    },
+    "confusion": [
+      [
+        209188,
+        54071
+      ],
+      [
+        16685,
+        28725
+      ]
+    ],
+    "examples": 308669
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.6344853546397371,
+        "examples_seen": 2777163,
+        "seconds": 0.7527562920004129
+      },
+      {
+        "epoch": 2,
+        "loss": 0.5845501731698649,
+        "examples_seen": 2777163,
+        "seconds": 0.7278078340023058
+      }
+    ],
+    "train_class_counts": [
+      2368496,
+      408667
+    ],
+    "encoder_trainable_parameters": 0,
+    "encoder_sha256_before": "7f5d2bf35d80aa8a16f0c761dad62c307784fc3e496c620aad879ab0bde702a3",
+    "encoder_sha256_after": "7f5d2bf35d80aa8a16f0c761dad62c307784fc3e496c620aad879ab0bde702a3",
+    "head_sha256_before": "aafaa33a56ad56366a7b25ebb05ab2a8c74907336bfb46870540c2f616ef162e",
+    "encoder_changed": false,
+    "embedding_weights_changed": false,
+    "diagnostics": {
+      "estimator": "factorized Gaussian variational GLMM; expected-log-likelihood quadrature",
+      "random_effect": "preceding fluent context word; rare words pooled from training counts",
+      "random_groups": 3336,
+      "quadrature_points": 12,
+      "population_std": [
+        0.40810519456863403,
+        0.408380925655365
+      ],
+      "posterior_mean_abs_max": 0.5864936113357544,
+      "frozen_fixed_effect_features": true
+    }
+  },
+  "initialization": {
+    "dimension": 50,
+    "matched_words": 24254,
+    "vocabulary_words": 26447,
+    "initialization": "pretrained_text_vectors"
+  },
+  "seconds": 1.5810687920020428,
+  "balanced_test": {
+    "accuracy": 0.712882624972473,
+    "macro_f1": 0.7110186575095359,
+    "per_class": {
+      "fluent": {
+        "precision": 0.683420613236187,
+        "recall": 0.7931953314247963,
+        "f1": 0.7342275312391707,
+        "support": 45410
+      },
+      "disfluent": {
+        "precision": 0.7536205268128869,
+        "recall": 0.6325699185201498,
+        "f1": 0.6878097837799009,
+        "support": 45410
+      }
+    },
+    "confusion": [
+      [
+        36019,
+        9391
+      ],
+      [
+        16685,
+        28725
+      ]
+    ],
+    "examples": 90820
+  }
+}

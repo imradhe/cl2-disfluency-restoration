@@ -1,0 +1,10 @@
+{
+  "verified_utc": "2026-11-23T03:46:29.682488+00:00",
+  "fold_reports": 20,
+  "full_corpus_examples_per_task": 3085832,
+  "all_two_full_epochs": true,
+  "all_encoder_weights_updated": true,
+  "comparison_means_and_sample_standard_deviations_recomputed": true,
+  "remote_launcher_returncode": 0,
+  "remote_backup_errors": []
+}

@@ -1,0 +1,16 @@
+{
+  "status": "Colab GPU training and Drive checkpoint verified; Mac process had already exited",
+  "colab_notebook": "https://colab.research.google.com/drive/1GoAW49oGxYgYWhQbmgBqS-WXo_iYrRpa",
+  "colab_progress": "https://drive.google.com/file/d/1RoNT_yAbUdghG80Fnkuno143xrK_Lwca/view",
+  "colab_reports_folder": "https://drive.google.com/drive/folders/1nfzxa7MxWEuY9ekGBj3P8X05yDv_ImV0",
+  "gpu": "NVIDIA L4",
+  "verified_colab_steps": 1000,
+  "verified_colab_training_rows": 128000,
+  "checkpoint_drive_file_id": "1w_zmnQNMDMFEWs5-FV7SDH5JscaypGkV",
+  "mac_checkpoint_preserved": false,
+  "local_pids": [],
+  "mac_process_exit_code": 137,
+  "mac_process_active": false,
+  "local_storage_cleanup_date": "2026-11-22",
+  "local_storage_cleanup_reason": "Inactive Mac optimizer state superseded by verified persistent Colab checkpoint"
+}

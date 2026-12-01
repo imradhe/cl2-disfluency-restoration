@@ -1,0 +1,95 @@
+{
+  "view": "transformer_updated",
+  "task": "binary",
+  "fold": 3,
+  "classifier": "mlp",
+  "train_examples": 2777286,
+  "natural_prevalence": {
+    "accuracy": 0.8119664490870081,
+    "macro_f1": 0.7126831827595423,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9529844752566128,
+        "recall": 0.8201279835937945,
+        "f1": 0.8815788667968918,
+        "support": 263315
+      },
+      "disfluent": {
+        "precision": 0.4219794971930681,
+        "recall": 0.764453582719816,
+        "f1": 0.543787498722193,
+        "support": 45231
+      }
+    },
+    "confusion": [
+      [
+        215952,
+        47363
+      ],
+      [
+        10654,
+        34577
+      ]
+    ],
+    "examples": 308546
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.4335543674732727,
+        "examples_seen": 2777286,
+        "seconds": 2663.7998557710016
+      },
+      {
+        "epoch": 2,
+        "loss": 0.37849297256937614,
+        "examples_seen": 2777286,
+        "seconds": 2650.329711457004
+      }
+    ],
+    "train_class_counts": [
+      2368440,
+      408846
+    ],
+    "encoder_trainable_parameters": 109482240,
+    "encoder_sha256_before": "3dd40bcc790d423caacf85d74a89aee18a4aaf0af65053197acacff5abe7af82",
+    "encoder_sha256_after": "33a81c92e4cee45596069736acccaf74ed113d59dd07cdbfbbc388d0bb6be14b",
+    "head_sha256_before": "a53a125712f35514aa00f1efe4dad6337f89cae61e6c30a9588f74dce81dd658",
+    "encoder_changed": true,
+    "embedding_weights_changed": true
+  },
+  "initialization": {
+    "initialization": "pretrained_transformer"
+  },
+  "seconds": 1656.897950264,
+  "balanced_test": {
+    "accuracy": 0.792896464813955,
+    "macro_f1": 0.7927287829088381,
+    "per_class": {
+      "fluent": {
+        "precision": 0.7771316207848715,
+        "recall": 0.821339346908094,
+        "f1": 0.7986241736980706,
+        "support": 45231
+      },
+      "disfluent": {
+        "precision": 0.81056308312626,
+        "recall": 0.764453582719816,
+        "f1": 0.7868333921196055,
+        "support": 45231
+      }
+    },
+    "confusion": [
+      [
+        37150,
+        8081
+      ],
+      [
+        10654,
+        34577
+      ]
+    ],
+    "examples": 90462
+  }
+}

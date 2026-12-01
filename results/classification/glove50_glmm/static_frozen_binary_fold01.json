@@ -1,0 +1,110 @@
+{
+  "view": "static_frozen",
+  "task": "binary",
+  "fold": 1,
+  "classifier": "glmm",
+  "train_examples": 2777253,
+  "natural_prevalence": {
+    "accuracy": 0.7644266136062402,
+    "macro_f1": 0.6451633429459858,
+    "per_class": {
+      "fluent": {
+        "precision": 0.927202414217056,
+        "recall": 0.7861653816119666,
+        "f1": 0.8508791183994322,
+        "support": 263802
+      },
+      "disfluent": {
+        "precision": 0.33560256289456325,
+        "recall": 0.6363534850481274,
+        "f1": 0.4394475674925394,
+        "support": 44777
+      }
+    },
+    "confusion": [
+      [
+        207392,
+        56410
+      ],
+      [
+        16283,
+        28494
+      ]
+    ],
+    "examples": 308579
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.6314331898827688,
+        "examples_seen": 2777253,
+        "seconds": 0.7461037499888334
+      },
+      {
+        "epoch": 2,
+        "loss": 0.5853942956676634,
+        "examples_seen": 2777253,
+        "seconds": 0.7233890000061365
+      }
+    ],
+    "train_class_counts": [
+      2367953,
+      409300
+    ],
+    "encoder_trainable_parameters": 0,
+    "encoder_sha256_before": "46a3855e30a03a6d314b2cce7c45af21c123d904a83a6e77444eb90b4346db0b",
+    "encoder_sha256_after": "46a3855e30a03a6d314b2cce7c45af21c123d904a83a6e77444eb90b4346db0b",
+    "head_sha256_before": "1ba36ab85429e752b972ff151bd6241745c1070a7ce48bf8c95c476a739acc29",
+    "encoder_changed": false,
+    "embedding_weights_changed": false,
+    "diagnostics": {
+      "estimator": "factorized Gaussian variational GLMM; expected-log-likelihood quadrature",
+      "random_effect": "preceding fluent context word; rare words pooled from training counts",
+      "random_groups": 3332,
+      "quadrature_points": 12,
+      "population_std": [
+        0.4082429111003876,
+        0.4079897701740265
+      ],
+      "posterior_mean_abs_max": 0.5816258788108826,
+      "frozen_fixed_effect_features": true
+    }
+  },
+  "initialization": {
+    "dimension": 50,
+    "matched_words": 24270,
+    "vocabulary_words": 26465,
+    "initialization": "pretrained_text_vectors"
+  },
+  "seconds": 1.5702880830067443,
+  "balanced_test": {
+    "accuracy": 0.7117493355964,
+    "macro_f1": 0.7101013970502377,
+    "per_class": {
+      "fluent": {
+        "precision": 0.6840031826738342,
+        "recall": 0.7871451861446724,
+        "f1": 0.731958548792391,
+        "support": 44777
+      },
+      "disfluent": {
+        "precision": 0.7493491124260355,
+        "recall": 0.6363534850481274,
+        "f1": 0.6882442453080844,
+        "support": 44777
+      }
+    },
+    "confusion": [
+      [
+        35246,
+        9531
+      ],
+      [
+        16283,
+        28494
+      ]
+    ],
+    "examples": 89554
+  }
+}

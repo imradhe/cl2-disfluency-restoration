@@ -1,0 +1,14 @@
+{
+  "name": "glove-wiki-gigaword-50",
+  "dimensions": 50,
+  "vocabulary_size": 400000,
+  "source_url": "https://github.com/piskvorky/gensim-data/releases/download/glove-wiki-gigaword-50/glove-wiki-gigaword-50.gz",
+  "catalog_url": "https://raw.githubusercontent.com/piskvorky/gensim-data/master/list.json",
+  "original_project": "https://nlp.stanford.edu/projects/glove/",
+  "license": "http://opendatacommons.org/licenses/pddl/",
+  "archive_md5": "c289bc5d7f2f02c6dc9f2f9b67641813",
+  "archive_sha256": "5c55f98957aa9fed8d2ac5fb1dcff57af3b23c5a3ee7af3f7945f8d49198eb24",
+  "vectors_sha256": "9a8a78e2c6da3115e97044cbcfb40736d430961410bf732a4e80776412be5cd3",
+  "local_path": ".cache/vectors/glove-wiki-gigaword-50.txt",
+  "original_vectors_modified": false
+}

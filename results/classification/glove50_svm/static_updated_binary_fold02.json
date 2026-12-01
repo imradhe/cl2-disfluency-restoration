@@ -1,0 +1,98 @@
+{
+  "view": "static_updated",
+  "task": "binary",
+  "fold": 2,
+  "classifier": "svm",
+  "train_examples": 2777163,
+  "natural_prevalence": {
+    "accuracy": 0.7836096271410475,
+    "macro_f1": 0.6746653352475742,
+    "per_class": {
+      "fluent": {
+        "precision": 0.9384814533767799,
+        "recall": 0.7986355642162282,
+        "f1": 0.8629293909774282,
+        "support": 263259
+      },
+      "disfluent": {
+        "precision": 0.37368116352981484,
+        "recall": 0.6964985685972253,
+        "f1": 0.4864012795177202,
+        "support": 45410
+      }
+    },
+    "confusion": [
+      [
+        210248,
+        53011
+      ],
+      [
+        13782,
+        31628
+      ]
+    ],
+    "examples": 308669
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.6689533276930094,
+        "examples_seen": 2777163,
+        "seconds": 2.1856680830096593
+      },
+      {
+        "epoch": 2,
+        "loss": 0.5789807982806694,
+        "examples_seen": 2777163,
+        "seconds": 1.9873813339945627
+      }
+    ],
+    "train_class_counts": [
+      2368496,
+      408667
+    ],
+    "encoder_trainable_parameters": 1322350,
+    "encoder_sha256_before": "7f5d2bf35d80aa8a16f0c761dad62c307784fc3e496c620aad879ab0bde702a3",
+    "encoder_sha256_after": "598d6c87b6e3eca8e892924280d2064d7968809e890234ce8d8dc7bc1eabc3e4",
+    "head_sha256_before": "aafaa33a56ad56366a7b25ebb05ab2a8c74907336bfb46870540c2f616ef162e",
+    "encoder_changed": true,
+    "embedding_weights_changed": true
+  },
+  "initialization": {
+    "dimension": 50,
+    "matched_words": 24254,
+    "vocabulary_words": 26447,
+    "initialization": "pretrained_text_vectors"
+  },
+  "seconds": 4.339913624993642,
+  "balanced_test": {
+    "accuracy": 0.7452213168905527,
+    "macro_f1": 0.7446150569906357,
+    "per_class": {
+      "fluent": {
+        "precision": 0.7234473763419283,
+        "recall": 0.7939440651838802,
+        "f1": 0.7570581132867867,
+        "support": 45410
+      },
+      "disfluent": {
+        "precision": 0.7716969623032817,
+        "recall": 0.6964985685972253,
+        "f1": 0.7321720006944846,
+        "support": 45410
+      }
+    },
+    "confusion": [
+      [
+        36053,
+        9357
+      ],
+      [
+        13782,
+        31628
+      ]
+    ],
+    "examples": 90820
+  }
+}

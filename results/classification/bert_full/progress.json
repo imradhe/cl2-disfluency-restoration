@@ -1,0 +1,12 @@
+{
+  "phase": "training",
+  "epoch": 1,
+  "epochs": 2,
+  "global_step": 5600,
+  "examples_seen_this_epoch": 716800,
+  "training_rows": 2777391,
+  "epoch_seconds": 4208.839462499978,
+  "loss_so_far": 2.350636446060879,
+  "rows_per_second": 170.30823018710083,
+  "training_state": "ckpt/bert_full_training/transformer_updated_multiclass_fold00/state.pt"
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "path": "ckpt/classification_glove50_glmm/full_static_frozen_binary",
+    "model": {
+      "kind": "static",
+      "classes": 2,
+      "hidden": 64,
+      "frozen": true,
+      "max_length": 128,
+      "dimension": 50,
+      "classifier": "glmm"
+    },
+    "task": "binary",
+    "classes": [
+      "fluent",
+      "disfluent"
+    ],
+    "fit": "all eligible corpus rows",
+    "train_examples": 3085832,
+    "source_sha256": "c2f7a82de3c57796f4de221704fc4c77cf056a77fe1593a189c8a814ccafb9e1",
+    "initialization": {
+      "dimension": 50,
+      "matched_words": 25203,
+      "vocabulary_words": 27569,
+      "initialization": "pretrained_text_vectors"
+    },
+    "training": {
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.6286036959899232,
+          "examples_seen": 3085832,
+          "seconds": 0.8854272500029765
+        },
+        {
+          "epoch": 2,
+          "loss": 0.5810528147169897,
+          "examples_seen": 3085832,
+          "seconds": 0.865575167001225
+        }
+      ],
+      "train_class_counts": [
+        2631755,
+        454077
+      ],
+      "encoder_trainable_parameters": 0,
+      "encoder_sha256_before": "3aeb82de393734becf2956ef78c090b5471839df9ef0311f3cf17e5587e39cf8",
+      "encoder_sha256_after": "3aeb82de393734becf2956ef78c090b5471839df9ef0311f3cf17e5587e39cf8",
+      "head_sha256_before": "d44e7f3380d31b39af92915e32bb250fa33311185ea21933dfb13c9b81c02b99",
+      "encoder_changed": false,
+      "embedding_weights_changed": false,
+      "diagnostics": {
+        "estimator": "factorized Gaussian variational GLMM; expected-log-likelihood quadrature",
+        "random_effect": "preceding fluent context word; rare words pooled from training counts",
+        "random_groups": 3577,
+        "quadrature_points": 12,
+        "population_std": [
+          0.40423280000686646,
+          0.4041670560836792
+        ],
+        "posterior_mean_abs_max": 0.6481196284294128,
+        "frozen_fixed_effect_features": true
+      }
+    },
+    "global_vocabulary": "data/classification/full/vocabulary.json",
+    "evaluation": "none; use the separate out-of-fold report"
+  },
+  {
+    "path": "ckpt/classification_glove50_glmm/full_static_frozen_multiclass",
+    "model": {
+      "kind": "static",
+      "classes": 10,
+      "hidden": 64,
+      "frozen": true,
+      "max_length": 128,
+      "dimension": 50,
+      "classifier": "glmm"
+    },
+    "task": "multiclass",
+    "classes": [
+      "O",
+      "FILLER_HESITATION",
+      "FILLER_BACKCHANNEL",
+      "FILLER_DM",
+      "REPETITION",
+      "REPAIR",
+      "FALSE_START",
+      "PARTIAL_WORD",
+      "PROLONGATION",
+      "MISPRONUNCIATION"
+    ],
+    "fit": "all eligible corpus rows",
+    "train_examples": 3085832,
+    "source_sha256": "c2f7a82de3c57796f4de221704fc4c77cf056a77fe1593a189c8a814ccafb9e1",
+    "initialization": {
+      "dimension": 50,
+      "matched_words": 25203,
+      "vocabulary_words": 27569,
+      "initialization": "pretrained_text_vectors"
+    },
+    "training": {
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.3935898997617615,
+          "examples_seen": 3085832,
+          "seconds": 2.222210375010036
+        },
+        {
+          "epoch": 2,
+          "loss": 0.325616366773784,
+          "examples_seen": 3085832,
+          "seconds": 2.204715792002389
+        }
+      ],
+      "train_class_counts": [
+        2631755,
+        94533,
+        68152,
+        133671,
+        86403,
+        17310,
+        9119,
+        28564,
+        16017,
+        308
+      ],
+      "encoder_trainable_parameters": 0,
+      "encoder_sha256_before": "3aeb82de393734becf2956ef78c090b5471839df9ef0311f3cf17e5587e39cf8",
+      "encoder_sha256_after": "3aeb82de393734becf2956ef78c090b5471839df9ef0311f3cf17e5587e39cf8",
+      "head_sha256_before": "0c27de2ddf610a6aeb04d2624664bef5dbc9631110f1fc14f38a6e892230fa2b",
+      "encoder_changed": false,
+      "embedding_weights_changed": false,
+      "diagnostics": {
+        "estimator": "factorized Gaussian variational GLMM; expected-log-likelihood quadrature",
+        "random_effect": "preceding fluent context word; rare words pooled from training counts",
+        "random_groups": 3577,
+        "quadrature_points": 12,
+        "population_std": [
+          0.4489481449127197,
+          0.44794902205467224,
+          0.4717859923839569,
+          0.4501107931137085,
+          0.44683098793029785,
+          0.45393308997154236,
+          0.45814087986946106,
+          0.4504133462905884,
+          0.44935792684555054,
+          0.46402159333229065
+        ],
+        "posterior_mean_abs_max": 0.5566696524620056,
+        "frozen_fixed_effect_features": true
+      }
+    },
+    "global_vocabulary": "data/classification/full/vocabulary.json",
+    "evaluation": "none; use the separate out-of-fold report"
+  }
+]

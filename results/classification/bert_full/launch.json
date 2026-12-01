@@ -1,0 +1,30 @@
+{
+  "status": "running; no completed held-out fold yet",
+  "model": "bert-base-uncased",
+  "device": "Apple MPS GPU",
+  "precision": "float16 autocast; gradient scaling; float32 trainable weights",
+  "source_sha256": "c2f7a82de3c57796f4de221704fc4c77cf056a77fe1593a189c8a814ccafb9e1",
+  "lexical_examples": 3085832,
+  "conversations": 2438,
+  "folds": 10,
+  "tasks": [
+    "binary",
+    "multiclass"
+  ],
+  "epochs": 2,
+  "sample_limit": null,
+  "target_word_used": false,
+  "timing_or_audio_used": false,
+  "checkpoint_integrity_checked": true,
+  "checkpoint_bytes": 1332126108,
+  "progress_file": "results/classification/bert_full/progress.json",
+  "log_file": "/tmp/bert-full.log",
+  "checkpoint_directory": "ckpt/bert_full_training",
+  "baseline_fold_manifest": "results/classification/full/settings.json",
+  "estimated_local_runtime_days": [
+    5,
+    7
+  ],
+  "estimate_basis": "Measured 128/256/512-row BERT GPU forward/backward batches and initial full-run throughput; not a completed benchmark score",
+  "recorded_at": "2026-11-20T13:31:35.750470+00:00"
+}
