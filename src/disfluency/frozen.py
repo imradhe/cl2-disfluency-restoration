@@ -4,7 +4,9 @@ BERT only reads the cleaned transcript; it is not trained. For every gap the cla
 embeddings of the word before it and the word after it, whether a new utterance starts there and,
 depending on the variant, the numbers from durations.Timing.
 """
+import json
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -187,3 +189,35 @@ def run(data, vectors, timing, variant, checkpoint, log, device='mps', epochs=8,
     torch.save({'state': net.state_dict(), 'vocab': vocab, 'variant': variant,
                 'timing': timing.state()}, checkpoint / f'{variant}.pt')
     return result
+
+
+def export(checkpoint, folder, bias):
+    """Turn a saved classifier into safetensors weights plus the labels and timing scales it needs."""
+    from safetensors.torch import save_file
+
+    saved = torch.load(checkpoint, map_location='cpu', weights_only=False)
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    save_file({k: v.contiguous() for k, v in saved['state'].items()}, folder / 'model.safetensors')
+    info = {'variant': saved['variant'], 'encoder': 'bert-base-uncased', 'slots': SLOTS, 'bias': bias,
+            'labels': saved['vocab'], 'timing': saved['timing']}
+    (folder / 'classifier.json').write_text(json.dumps(info, ensure_ascii=False))
+    return folder
+
+
+def load(folder, device='cpu'):
+    """(classifier, info, timing) from an exported folder. The inputs are built with Gaps and embed."""
+    from safetensors.torch import load_file
+
+    from .durations import WIDTH, Timing
+
+    folder = Path(folder)
+    info = json.loads((folder / 'classifier.json').read_text())
+    state = load_file(folder / 'model.safetensors')
+    width = 1 + WIDTH.get(info['variant'], 0)
+    net = Classifier(len(state['norm.weight']), width, len(info['labels']) * info['slots'])
+    net.load_state_dict(state)
+    timing = Timing()
+    for key, value in info['timing'].items():
+        setattr(timing, key, value)
+    return net.to(device).eval(), info, timing
