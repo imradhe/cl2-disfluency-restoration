@@ -1,0 +1,500 @@
+\documentclass[11pt]{article}
+
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.16}
+
+\definecolor{seriesblue}{HTML}{257DE0}
+\definecolor{seriesorange}{HTML}{D9581A}
+\newcommand{\rem}[1]{\textcolor{seriesorange}{[#1]}}
+\newcommand{\w}[1]{\textit{#1}}
+
+\title{Can Missing Disfluencies Be Restored from Clean Transcripts?}
+
+\author{Radhe Shyam Salopanthula \\
+  2025814001 \\
+  IIIT Hyderabad \\\And
+  Rajarshi Chatterji \\
+  2025814004 \\
+  IIIT Hyderabad \\}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+People hesitate, repeat words and start sentences again. Clean transcripts leave this material out. We ask whether a model can put it back when it sees only the clean text. We work with 3.1 million words of telephone conversation from Switchboard. When the disfluencies are written in the transcript, a fine-tuned BERT model finds them with an F1 of 94.45. When they are removed, the F1 for restoring the right word with the right type is only 16.39. Speakers do have habits, and a text model can estimate how likely it is that something was removed at a given point. It is seldom right about the words. The durations of the neighbouring words help a little. The time left between words helps much more, mainly because a removed word leaves its time behind. Our results suggest that disfluencies have to be recognised from the speech itself.
+\end{abstract}
+
+\section{Introduction}
+
+People rarely speak in clean sentences. They say \w{uh}, repeat a word, or drop a phrase and begin again. One speaker in Switchboard \citep{godfrey1992} says:
+
+\begin{quote}
+\w{i'm surprised they don't do it \rem{you know in uh} in my organization}
+\end{quote}
+
+\noindent A clean transcript of the same turn keeps only the words outside the brackets. It is easier to read, but something has been lost. We no longer see that the speaker stopped to plan, began a phrase, and then said it again.
+
+These breaks are a normal part of talk. Speakers use \w{uh} and \w{um} to signal a delay \citep{clark2002}, and how often people break off depends on the speaker and the setting \citep{shriberg2001,bortfeld2001}. Many transcripts still leave them out, and automatic speech recognisers do not capture them reliably \citep{romana2024}. This matters to anyone who wants to know how something was said as well as what was said.
+
+We ask: if we only have the clean transcript, can we restore the disfluencies that were removed? Modern language models know a great deal about which words go together, so one may expect them to do reasonably well. We test this on Switchboard and compare it with the easier task of finding disfluencies that are still written in the text.
+
+We find a large gap between the two tasks. When the disfluent words are present, a fine-tuned BERT model \citep{devlin2019} finds them with an F1 of 94.45. When they are removed, the same kind of model restores the right word with the right type with an F1 of 16.39. For finding the places where something was removed, it does about as well as a rule that assumes a removal at the start of every utterance.
+
+We then look for the reason. A speaker is fairly consistent in how often they hesitate or repeat. A text model can also estimate the chance of a removal at a given point, and this estimate agrees well with what we observe. The difficulty lies in the next step. Even where a removal is likely, the removed words are usually different from the expected ones. Information about timing helps, and it helps most when it keeps a trace of the missing word.
+
+Our reading is that restoring disfluencies is a recognition task. A speech recogniser writes down the words that were spoken, and its evidence is the sound. We argue that disfluencies need the same kind of evidence. The surrounding text can say where a speaker might have hesitated. It says little about whether they did, or what they said.
+
+\subsection{Questions}
+
+We ask four questions, and each one gives the model a different view of the speech. First, how much does the context around a hidden word say about whether it is disfluent? Here we also test the surprisal, locality and duration features studied by \citet{dammalapati2021}. Second, how well can disfluencies be found when they are written in the transcript? Third, can they be restored once they are removed? Fourth, how much does information about timing add? Our proposal also planned to compare phones recognised from audio with the phones of the transcript. The release of Switchboard that we use has no audio, so we could not test this fairly and we leave it for later work.\footnote{\raggedright Code and results: \url{https://github.com/imradhe/cl2-disfluency-restoration}. Models and data: \url{https://huggingface.co/imradhe} (access approved by hand).}
+
+\section{Background}
+
+\subsection{The parts of a disfluency}
+
+A common description divides a disfluency into regions \citep{shriberg2001}. The reparandum is the stretch that is later replaced. It ends at the interruption point. An editing phase may follow, which can be empty or hold a pause, a filler such as \w{uh} or a phrase such as \w{i mean}. In the repair region, fluent speech starts again. In \w{in uh in my organization}, the first \w{in} is the reparandum, \w{uh} is the editing phase and the second \w{in} begins the repair. Removing the first two regions leaves a fluent phrase.
+
+\subsection{Variation between speakers and settings}
+
+How disfluent people are depends strongly on the situation. \citet{shriberg2001} reports about 0.06 disfluencies per word in two corpora of talk between people, and about 0.008 in talk between a person and a computer. Among 100 Switchboard speakers, some produced about three times the average rate. Speakers also differed in the types they favoured, with some mostly repeating words and others mostly abandoning phrases. \citet{bortfeld2001} find that rates change with factors such as the role of the speaker and the topic. \citet{wieling2016} show that the choice between \w{uh} and \w{um} differs between groups of speakers and has been shifting over time in several Germanic languages. A disfluency therefore depends on who is speaking, to whom, about what, and when.
+
+\subsection{Detecting disfluencies}
+
+Most work in this area is detection, where the transcript contains the disfluent words and the model marks them. Examples include edit detection with a parser \citep{charniak2001}, bidirectional LSTMs \citep{zayats2016} and self-trained self-attentive models \citep{lou2020}. Several studies add evidence from the sound. Prosody on its own can detect some types of disfluency better than chance \citep{shriberg1997}, and prosodic cues that are unexpected given the text improve detection on Switchboard \citep{zayats2019}. \citet{romana2024} report that detection is limited by the quality of automatic transcripts, and that a model working directly on audio does better than one that reads recognised text.
+
+\subsection{Adding disfluencies to text}
+
+Other work inserts disfluencies into fluent text, often to create training data for detectors \citep{yang2020,passali2022}. The aim there is text that looks natural, and many different insertions can be equally good. Our restoration task is stricter. It asks for the words that one speaker said at one point in one conversation. Closer to the question of prediction, \citet{dammalapati2021} study how duration, locality and surprisal relate to where disfluencies occur in English conversation.
+
+\section{Data}
+
+\subsection{Corpus}
+
+We use the manually corrected word alignments of Switchboard released by the Institute for Signal and Information Processing at Mississippi State \citep{godfrey1992,deshmukh1998}. The release covers 2,438 telephone conversations, or 4,876 speaker sides, and about 259 hours of speech. It gives transcripts with a start and end time for every word. It does not include the audio. We drop 45,891 noise and laughter markers and keep 3,085,832 words.
+
+\subsection{Labels}
+
+Each word has one of ten classes (Table~\ref{tab:classes}). The corpus markup identifies partial words, mispronunciations, noise and some hesitation words. It does not mark repetitions, repairs, false starts, prolongations or fillers used as discourse markers, so we derive these with rules that read the words, pauses and durations. The rule-based classes make up about 58\% of the 454,077 disfluent words. They are approximations and should not be read as human annotation of the kind in the Switchboard Treebank \citep{meteer1995}. The classes follow the tags of the RSML taxonomy used in the BhashaCheck annotation format.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrl}
+\toprule
+Class & Source of the label & Words & Share (\%) & Most common words \\
+\midrule
+Fluent & & 2,631,755 & 85.29 & \\
+Discourse-marker filler$^\ast$ & rules & 133,671 & 4.33 & \w{you, know, yeah, well, so} \\
+Hesitation filler$^\ast$ & markup and a word list & 94,533 & 3.06 & \w{uh} (74\%), \w{um} (22\%) \\
+Repetition$^\ast$ & rules & 86,403 & 2.80 & \w{i, and, the, a, that} \\
+Backchannel filler$^\ast$ & markup and short turns & 68,152 & 2.21 & \w{yeah, uh-huh, um-hum, right} \\
+Partial word$^\ast$ & markup & 28,564 & 0.93 & \w{i-, th-, y-, w-, s-} \\
+Repair$^\ast$ & rules & 17,310 & 0.56 & \w{i, the, and, it, a} \\
+Prolongation & rules & 16,017 & 0.52 & \w{and, to, the, i, that} \\
+False start$^\ast$ & rules & 9,119 & 0.30 & \w{i, the, a, to, you} \\
+Mispronunciation & markup & 308 & 0.01 & many different words \\
+\bottomrule
+\end{tabular}
+\caption{The ten classes over all 3,085,832 words. Classes marked $^\ast$ are the ones deleted in the restoration task.}
+\label{tab:classes}
+\end{table*}
+
+\subsection{What gets removed}
+
+For restoration we delete seven classes: the three fillers, repetitions, repairs, false starts and partial words. Prolongations and mispronunciations stay, because they change how a word is said while the word itself remains. Deleting the seven classes removes 14.2 of every 100 words and changes 76.7\% of utterances. In the test set, 38\% of utterances begin with a word that gets deleted.
+
+Sides differ widely. Among sides with at least 100 words, the side at the tenth percentile loses 9.0 words in 100, the median side 14.0 and the side at the ninetieth percentile 20.5. The choice of filler differs too. Among sides with at least ten uses of \w{uh} or \w{um}, 17\% never say \w{um}, while 16\% say it more often than \w{uh}.
+
+\subsection{Splits}
+
+Tagging and restoration use one fixed split by conversation (Table~\ref{tab:split}). The release gives no speaker identities, so the same person may appear in more than one part. The hidden-word experiments use ten folds that keep both sides of a conversation together.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & Train & Dev & Test \\
+\midrule
+Conversations & 2,122 & 173 & 143 \\
+Speaker sides & 4,244 & 346 & 286 \\
+Words & 2,787,099 & 164,696 & 134,037 \\
+Deleted words & 393,766 & 24,031 & 19,955 \\
+Deleted (\%) & 14.1 & 14.6 & 14.9 \\
+\bottomrule
+\end{tabular}
+\caption{The fixed split used for tagging and restoration.}
+\label{tab:split}
+\end{table}
+
+\section{Method}
+
+\subsection{Classifying a hidden word}
+
+In the first task the model is told where a word is but not what it is. It predicts the class of the hidden word from the two nearest fluent words on each side within the utterance. We run a binary version (disfluent or fluent) and a ten-class version. The baseline is a logistic regression over hashed word and bigram features. We compare it with classifiers over GloVe vectors \citep{pennington2014}, with the same baseline plus extra features, and with \texttt{bert-base-uncased} fine-tuned for two epochs in each fold. The extra features are trigram surprisal \citep{hale2001}, the integration and storage costs of dependency locality theory \citep{gibson2000}, and the durations of the surrounding words. Since 85\% of words are fluent, plain accuracy is misleading. We report accuracy on a balanced test set and the F1 of the disfluent class for the binary version, and macro F1 for the ten-class version.
+
+\subsection{Tagging}
+
+In tagging the model sees the full verbatim transcript and labels every word. Inputs are windows of at most 50 words that keep whole utterances together where possible. We compare three taggers. Hand-written rules mark known hesitation and backchannel words, cut-off words ending in a hyphen, immediately repeated words, and \w{you know} and \w{i mean}. A linear model uses the word, its neighbours, its place in the utterance and whether nearby words repeat. The third tagger is BERT with a linear layer on the first piece of each word, fine-tuned for two epochs.
+
+\subsection{Restoration}
+
+In restoration the seven classes are deleted, and the windows are built from the clean text so that their edges give nothing away. The model looks at the gap before every word, and at one gap after the last word. For each gap it predicts up to three removed words with their classes, or nothing. A removed word is encoded as a class together with a word, such as \texttt{FILLER\_HESITATION|uh}. For repetitions, repairs and false starts the model can instead say that the removed word copies one of the next three words, so that it can restore a word it has never seen as a target. Cut-off words that begin the next word are encoded in a similar way. Pairs seen fewer than 20 times in training are merged by class, which leaves 311 possible outputs for each of the three positions.
+
+We compare three restorers that read only text. A frequency table records, for each following word and for utterance starts, how often something was removed there and the most common filling. A linear model decides whether something is missing and of which type, and then picks the most common word of that type before the next word. BERT is fine-tuned for three epochs with one output layer for the three positions.
+
+Most gaps are empty, so an untuned model inserts very little. We therefore tune one setting that makes insertion more or less likely, and choose the value with the best typed word F1 on the development set. We also report the untuned output.
+
+\subsection{Adding timing}
+
+To study timing without fine-tuning BERT again, we keep \texttt{bert-base-uncased} frozen and train a small classifier on its output vectors. For each gap the classifier sees the vectors of the word before it and the word after it, and a flag for the start of a new utterance. It has one hidden layer of 512 units and is trained for eight epochs with AdamW \citep{loshchilov2019}. We keep the epoch with the lowest development loss.
+
+We compare three sets of inputs. The first uses only the vectors and the flag. The second adds, for the word on each side of the gap, its log duration and how long it is compared with the usual duration of that word in training. The third also adds the time between the two words.
+
+The third set needs care. Our word times come from an alignment of the full transcript. When a word is deleted from the text, the time it took stays between its neighbours, and the classifier can read that trace. Audio would carry a similar trace, but a system working from audio would first have to find the word boundaries without knowing what was said. We therefore treat the scores with this input as optimistic.
+
+\subsection{Measures}
+
+\textit{Gap F1} asks only whether the model puts something where something was removed. \textit{Exact gap F1} requires every removed word and class in a gap to be right. \textit{Typed word F1} counts restored words that have the right form and the right class in the right gap. \textit{Word error rate} compares the output with the verbatim transcript, so lower is better. Leaving the clean transcript unchanged gives a word error rate of 14.89 on the test set. All scores are percentages.
+
+\section{Results}
+
+\subsection{The context of a hidden word says little}
+
+Table~\ref{tab:hidden} gives the results when the word is hidden. Fine-tuned BERT is the best model on the binary task, with a balanced accuracy of 79.31 against 76.27 for the hashed baseline. Even so, fewer than half of the words it marks as disfluent really are (precision 42.37). On the ten-class task BERT does worse than the baseline. It labels many fluent words as disfluent, and recovers only 54.7\% of the fluent words against 91.6\% for the baseline.
+
+Surprisal and dependency costs did not help the hashed model, but durations did. This is a first sign that something outside the words carries information. Among the single classes, only backchannel fillers are easy to guess, with an F1 of 73.02 for the baseline, perhaps because they often make up a whole turn. Repairs and false starts stay below 5.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrr}
+\toprule
+ & \multicolumn{2}{c}{Binary} & Ten-class \\
+\cmidrule(lr){2-3}
+Model and inputs & Bal. acc. & F1 & Macro F1 \\
+\midrule
+Hashed words & 76.27 & 50.78 & 24.86 \\
+GloVe (updated), MLP & 75.54 & 49.98 & 17.82 \\
+Hashed + surprisal & 74.36 & 49.11 & 24.49 \\
+Hashed + surprisal + locality & 74.30 & 48.95 & 24.40 \\
+Hashed + durations & 78.43 & 52.35 & 26.32 \\
+BERT, fine-tuned & 79.31 & 54.56 & 21.73 \\
+\bottomrule
+\end{tabular}
+\caption{Classifying a hidden word from its context. Means over ten folds. F1 is the F1 of the disfluent class on the natural class balance.}
+\label{tab:hidden}
+\end{table}
+
+\subsection{Written disfluencies are easy to find}
+
+When the words are present, the models do far better (Table~\ref{tab:tagging}). BERT reaches a binary F1 of 94.45, and even the linear model reaches 91.21. BERT's main gain over the linear model is on repairs and false starts (Table~\ref{tab:tagclass}). These depend on how a later stretch of words relates to an earlier one, which a model of the whole sentence can follow.
+
+Two points limit what these scores mean. Many labels come from rules, so a high score on those classes partly shows that a model has learned the rules. Partial words also carry a hyphen in the input, which makes that class easy. Three folds of a ten-fold run that we did not finish give $94.22 \pm 0.28$ for BERT, close to the fixed split.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Tagger & Acc. & P & R & F1 & Macro F1 \\
+\midrule
+Rules & 93.08 & 91.92 & 62.46 & 74.38 & 48.78 \\
+Linear & 97.34 & 95.99 & 86.87 & 91.21 & 58.19 \\
+BERT & 98.17 & 95.72 & 93.21 & 94.45 & 72.56 \\
+\bottomrule
+\end{tabular}
+\caption{Tagging on the test set. P, R and F1 are for disfluent against fluent words.}
+\label{tab:tagging}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Class & Rules & Linear & BERT & Words \\
+\midrule
+Fluent & 96.17 & 98.48 & 99.00 & 113,295 \\
+Hesitation filler & 99.96 & 99.93 & 99.95 & 4,683 \\
+Backchannel filler & 67.49 & 99.29 & 98.96 & 2,714 \\
+Discourse marker & 60.00 & 93.57 & 98.29 & 5,901 \\
+Repetition & 64.19 & 87.88 & 92.24 & 4,271 \\
+Repair & 0.00 & 1.69 & 52.78 & 702 \\
+False start & 0.00 & 1.09 & 62.77 & 353 \\
+Partial word & 100.00 & 100.00 & 99.74 & 1,331 \\
+Prolongation & 0.00 & 0.00 & 3.71 & 770 \\
+Mispronunciation & 0.00 & 0.00 & 18.18 & 17 \\
+\bottomrule
+\end{tabular}
+\caption{Tagging F1 by class, with the number of test words in each class.}
+\label{tab:tagclass}
+\end{table}
+
+\subsection{Removed disfluencies are hard to put back}
+
+Table~\ref{tab:restore} shows restoration from text alone. Fine-tuned BERT does better than the frequency table at naming what was removed, with a typed word F1 of 16.39 against 9.21. It is still wrong about most words. About five of every six words it inserts are wrong, and about 85 of every 100 removed words are not restored with the right word and class.
+
+At finding the places, BERT gains almost nothing. Its gap F1 is 49.14, the frequency table gets 48.89, and the rule that assumes a removal at the start of every utterance gets 49.38 without naming any word. A score of this size needs little more than knowing that turns often begin with a filler.
+
+The word error rate points the same way. The tuned model inserts freely and raises the error from 14.89 to 19.53. The untuned model inserts rarely and lowers it by only 0.11 points. The first two folds of the unfinished ten-fold run give a typed word F1 of $16.00 \pm 0.23$ for BERT.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Gap} & Exact gap & Typed word & Word error \\
+\cmidrule(lr){2-4}
+Method & P & R & F1 & F1 & F1 & rate \\
+\midrule
+Leave the clean transcript unchanged & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 14.89 \\
+A removal at every utterance start & 57.51 & 43.27 & 49.38 & \multicolumn{3}{c}{names no words} \\
+Frequency table & 55.89 & 43.46 & 48.89 & 6.00 & 9.21 & 16.63 \\
+Linear model & 67.77 & 28.99 & 40.61 & 3.52 & 6.18 & 15.30 \\
+BERT, fine-tuned, tuned to insert & 43.93 & 55.74 & 49.14 & 9.81 & 16.39 & 19.53 \\
+BERT, fine-tuned, untuned & 76.27 & 6.85 & 12.57 & 2.05 & 3.29 & 14.78 \\
+\bottomrule
+\end{tabular}
+\caption{Restoration from the clean text alone, on the test set. Lower word error rate is better.}
+\label{tab:restore}
+\end{table*}
+
+\subsection{Habits tell us how often}
+
+One might think the models fail because they ignore who is speaking. We therefore checked how steady a speaker side is with itself. We split each side into a first and a second half and compared them across sides (Table~\ref{tab:habit}). The share of \w{um} among \w{uh} and \w{um}, the rate of hesitation fillers and the rate of repetitions all carry over well from one half to the other. Repairs and false starts hardly do. So habits are real, mostly for the small frequent items.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Measured on each half of a side & Rank corr. \\
+\midrule
+Share of \w{um} among \w{uh} and \w{um} & 0.71 \\
+Hesitation fillers per word & 0.65 \\
+Repetitions per word & 0.55 \\
+Discourse-marker fillers per word & 0.51 \\
+Repairs and false starts per word & 0.11 \\
+\bottomrule
+\end{tabular}
+\caption{Rank correlation between the first and second half of the same side, over all sides with enough words.}
+\label{tab:habit}
+\end{table}
+
+A habit, however, only tells us how often something happens. Suppose a side removed something before a certain word at the start of an utterance. In the other utterances of that side that start with the same word, something is removed again in 49.0\% of cases. For other sides the figure is 45.7\%. Exactly the same words come back in only 6.1\% of cases, against 3.4\% for other sides.
+
+The same pattern appears whichever way we pick likely places (Table~\ref{tab:likely}). We can use counts from training to pick test utterances where a removal is more likely than not. We can pick the sides that removed the most in their first half and look at their second half. Or we can take the gaps where the frozen-vector classifier of the next section puts the chance above one half. In each case something is often missing, and the expected words are seldom the missing ones.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.5cm}rr}
+\toprule
+How the places were picked & Removal & Exact \\
+\midrule
+All sides, own favourite filling of the first half & 36.1 & 5.0 \\
+Heaviest tenth of sides, own favourite filling & 45.6 & 6.9 \\
+Training counts give over 50\% for the next word & 54.4 & 9.9 \\
+Text classifier gives over 50\% & 67.0 & 9.2 \\
+With time between words, over 50\% & 74.7 & 19.4 \\
+\bottomrule
+\end{tabular}
+\caption{How often something had been removed at places picked as likely, and how often it was exactly the expected words (\%). The first three rows concern utterance starts; the last two concern all test gaps.}
+\label{tab:likely}
+\end{table}
+
+Figure~\ref{fig:chance} shows this across the whole range of chances. The classifier's chance of a removal matches what happens. When it says 65\%, something was removed about 66\% of the time. With text vectors only, the share of gaps where it also names the right words never rises above 11\%. With the time between words it reaches about 21\%.
+
+\begin{figure*}[t]
+\centering
+\pgfplotsset{chance/.style={width=0.47\textwidth, height=5.3cm, xmin=0, xmax=100, ymin=0, ymax=100,
+  xtick={0,20,40,60,80,100}, ytick={0,20,40,60,80,100}, grid=major, grid style={black!8},
+  axis line style={black!45}, tick style={black!45}, tick label style={font=\footnotesize},
+  label style={font=\footnotesize}, title style={font=\small, yshift=-3pt},
+  xlabel={Chance of a removal given by the model (\%)}}}
+\begin{tikzpicture}
+\begin{axis}[chance, title={(a) Text vectors only}, ylabel={Share of test gaps (\%)},
+  legend to name=chancelegend, legend columns=2,
+  legend style={font=\footnotesize, draw=none, /tikz/every even column/.append style={column sep=1.5em}}]
+\addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
+\addplot[seriesblue, thick, mark=*, mark size=1.6pt] table[x=chance, y=removed] {chance_text.dat};
+\addlegendentry{Something was removed}
+\addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.5pt, mark options={solid}] table[x=chance, y=exact] {chance_text.dat};
+\addlegendentry{The named words are exactly right}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[chance, title={(b) With durations and time between words}]
+\addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
+\addplot[seriesblue, thick, mark=*, mark size=1.6pt] table[x=chance, y=removed] {chance_pause.dat};
+\addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.5pt, mark options={solid}] table[x=chance, y=exact] {chance_pause.dat};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{2pt}
+\pgfplotslegendfromname{chancelegend}
+\caption{Test gaps grouped by the chance of a removal that the classifier gives. The grey diagonal marks perfect agreement between that chance and the observed share. Words are named by forcing the classifier to choose its best filling. Groups with fewer than 100 gaps are not shown.}
+\label{fig:chance}
+\end{figure*}
+
+\subsection{Timing leaves a trace}
+
+Table~\ref{tab:timing} reports the classifier on frozen BERT vectors. With the vectors alone it is weaker than fine-tuned BERT, as one would expect. Adding the durations of the two neighbouring words raises the typed word F1 from 14.87 to 17.92 and the exact gap F1 from 6.49 to 11.09. The gain is modest, and it is a fair one, because these durations belong to words that are still in the transcript. At the same setting the gap F1 is 48.52, no better than the utterance-start rule. Even at the setting that is best for finding places, it reaches only 50.0 on the development set, against 47.9 for the rule.
+
+Adding the time between the words makes a much larger difference. The gap F1 rises to 73.74 and the typed word F1 to 30.29. Most of the gain in finding places comes from the time itself. A simple threshold on the time between words, with no model at all, reaches a gap F1 of 71.54. The threshold is 0.2 seconds inside an utterance and 1 second at its start, both chosen on the development set.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Gap} & Exact gap & Typed word & \multicolumn{2}{c}{Word error rate} \\
+\cmidrule(lr){2-4}\cmidrule(lr){7-8}
+Inputs or method & P & R & F1 & F1 & F1 & tuned & untuned \\
+\midrule
+Frozen BERT vectors & 30.68 & 70.12 & 42.69 & 6.49 & 14.87 & 29.93 & 14.84 \\
+\quad + word durations & 36.69 & 71.62 & 48.52 & 11.09 & 17.92 & 24.13 & 14.85 \\
+\quad + durations and time between words & 65.50 & 84.35 & 73.74 & 20.02 & 30.29 & 15.44 & 13.31 \\
+\midrule
+Fine-tuned BERT, text only & 43.93 & 55.74 & 49.14 & 9.81 & 16.39 & 19.53 & 14.78 \\
+A removal at every utterance start & 57.51 & 43.27 & 49.38 & \multicolumn{4}{c}{names no words} \\
+Threshold on time between words, no model & 59.77 & 89.10 & 71.54 & \multicolumn{4}{c}{names no words} \\
+\bottomrule
+\end{tabular}
+\caption{Restoration with timing inputs on the test set. Precision, recall and the F1 scores use the tuned setting. Leaving the clean transcript unchanged gives a word error rate of 14.89.}
+\label{tab:timing}
+\end{table*}
+
+Figure~\ref{fig:pauses} shows why a threshold works so well. Inside an utterance, 93\% of gaps with nothing removed have at most 0.02 seconds between the two words. Every gap with a removal has more, with a median of 0.51 seconds. At the start of an utterance, where there is usually a silence anyway, the median is 0.97 seconds when nothing was removed and 2.97 seconds when something was. The trace is large because a deleted word takes time to say.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\columnwidth, height=4.8cm, bar width=5.5pt, ymin=0, ymax=100,
+  xtick={0,1,2,3,4,5,6}, xticklabels={0.02, 0.1, 0.2, 0.5, 1, 2, more}, area legend,
+  xlabel={Time between the two words, up to (seconds)}, ylabel={Share of gaps (\%)},
+  ymajorgrids, grid style={black!8}, axis line style={black!45}, tick style={black!45},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={at={(0.97,0.97)}, anchor=north east, font=\footnotesize, draw=none},
+  legend cell align=left, enlarge x limits=0.09]
+\addplot[fill=seriesblue, draw=none] table[x=bin, y=kept] {pauses.dat};
+\addlegendentry{Nothing removed}
+\addplot[fill=seriesorange, draw=none] table[x=bin, y=removed] {pauses.dat};
+\addlegendentry{Something removed}
+\end{axis}
+\end{tikzpicture}
+\caption{Time between neighbouring words inside test utterances. Each group holds the gaps up to the value shown that are not in an earlier group.}
+\label{fig:pauses}
+\end{figure}
+
+What the classifier adds to the threshold is names for some of the words. By class (Table~\ref{tab:restclass}), repetitions gain the most, from 12.28 to 41.90, and hesitation fillers rise from 18.50 to 34.67. A likely reason is that a repeated word can be copied from the words that follow, once the model knows that something is missing. Repairs reach 8.78, and false starts are never restored. Even with the time between words, about seven in ten removed words are not restored with the right word and class. With the untuned setting, this version also lowers the word error rate from 14.89 to 13.31. This is the first clear improvement over leaving the transcript as it is.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Class & Words removed & Frequency table & Fine-tuned BERT & Vectors only & + durations & + time \\
+\midrule
+Hesitation filler & 4,683 & 17.36 & 22.56 & 18.50 & 25.90 & 34.67 \\
+Backchannel filler & 2,714 & 6.30 & 16.12 & 15.82 & 16.50 & 28.21 \\
+Discourse-marker filler & 5,901 & 7.27 & 16.17 & 14.05 & 14.75 & 21.80 \\
+Repetition & 4,271 & 4.12 & 13.67 & 12.28 & 17.16 & 41.90 \\
+Repair & 702 & 0.00 & 0.00 & 0.00 & 1.66 & 8.78 \\
+False start & 353 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+Partial word & 1,331 & 0.00 & 0.74 & 2.01 & 1.43 & 1.58 \\
+\bottomrule
+\end{tabular}
+\caption{Typed word F1 by class on the test set, with the tuned setting.}
+\label{tab:restclass}
+\end{table*}
+
+\subsection{What the outputs look like}
+
+Table~\ref{tab:examples} shows three test utterances, picked by hand to show typical successes and errors. From text alone, the classifier fills likely places with common fillers. With the time between words it finds the places more reliably, and sometimes the words. In the first example it recovers the repeated \w{i've} but writes \w{uh} where the speaker said \w{you know} and \w{um}. In the third it finds the right place and adds one word too many.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{l>{\itshape\raggedright\arraybackslash}p{13.2cm}}
+\toprule
+Spoken & i just \rem{you know} unfortunately \rem{i've} i've talked with a \rem{um} \\
+Text vectors & \rem{uh yeah um-hum} i just \rem{uh} unfortunately i've talked with a \rem{uh uh} \\
++ durations & \rem{uh i} i just unfortunately i've talked with a \rem{uh} \\
++ time between & \rem{uh} i just \rem{uh} unfortunately \rem{i've} i've talked with a \rem{uh} \\
+\midrule
+Spoken & \rem{uh} we went once on a vacation with my parents \\
+Text vectors & \rem{uh uh} we went once on a vacation with my parents \rem{uh uh} \\
++ durations & \rem{uh uh} we \rem{uh} went \rem{uh} once on a vacation with my parents \rem{uh} \\
++ time between & \rem{uh} we went once on a vacation with my parents \\
+\midrule
+Spoken & and do \rem{they} they just paper train it or something \rem{yeah} \\
+Text vectors & \rem{and know} and \rem{uh they} do they just paper train it or something \rem{uh-huh um-hum uh-huh} \\
++ durations & \rem{and} and \rem{do} do they just paper train it or something \rem{uh-huh uh-huh} \\
++ time between & and do \rem{they just} they just paper train it or something \rem{uh-huh} \\
+\bottomrule
+\end{tabular}
+\caption{Three test utterances. Brackets hold removed words in the first line of each block and restored words in the others. A bracket at the edge belongs to the gap before the utterance or before the next one.}
+\label{tab:examples}
+\end{table*}
+
+\section{Discussion}
+
+\subsection{Why the text is not enough}
+
+Disfluencies show how a message was produced, for instance when the speaker stopped to plan or changed course. This depends on the speaker, the listener, the task and the moment, and little of that is in the surrounding words.
+
+Disfluencies are far from random. They follow patterns, and our models learn some of them. Turns often open with a filler, some speakers prefer \w{um}, and some repeat more than others. These patterns set how likely a disfluency is. Whether one happened at this point, and in what form, stays open. Even the same speaker, at the same kind of place, rarely does it the same way again.
+
+\subsection{Recognition and prediction}
+
+Speech recognition offers a useful comparison. A recogniser writes down the words that were spoken. If we deleted words from a transcript and asked a language model to guess them back, we would expect many errors, even where some guesses are far more likely than others. Disfluencies make this problem harder still. They are mostly optional, and the speaker could have left them out or said them another way. A text model that restores them is guessing from habit.
+
+Our results fit this view. The model does well when the words are in front of it and poorly when it has to supply them. It improves when it is given some trace of what happened in time, and most when that trace comes close to the missing word itself. We expect that reliable restoration needs the sound.
+
+\subsection{What text models can still do}
+
+Detection from text works well when the words are present, so a verbatim transcript can be tagged automatically with good accuracy for most classes. A text model's estimate of where disfluencies are likely is also useful in itself, for instance when adding natural disfluencies to written text \citep{yang2020,passali2022}. That is a generation task, where any natural choice will do.
+
+\subsection{Next steps}
+
+The natural next step is to align phones recognised from audio with the transcript, so that unmatched phones point to missing material. A fair test needs alignments made without knowing the full transcript.
+
+\section{Limitations}
+
+\subsection{Labels}
+
+Several classes are derived by rules, and some rules read pauses and durations. The timing inputs may therefore partly recover the rules, and part of the tagging score measures how well the rules were learned. We have not checked the labels against human annotation.
+
+\subsection{Timing}
+
+All word times come from an alignment of the full transcript, so the results with the time between words are optimistic. Utterance boundaries follow the segmentation of the corpus, which also used the audio, and utterances made only of deleted words leave no boundary behind.
+
+\subsection{Scope and design}
+
+We study one corpus of English telephone speech from the early 1990s. Claims about other settings rest on earlier work. The release has no speaker identities, so a side stands for one speaker in one call. The restorers predict at most three words per gap, while 9\% of the test gaps with a removal hold more. Apart from the hidden-word task, each model was trained once on one split, and we ran no significance tests.
+
+\section{Conclusion}
+
+A fine-tuned BERT model finds written disfluencies well and restores removed ones poorly. Speakers have steady habits, and a model can estimate the chance of a removal, but the removed words are rarely the expected ones. The durations of neighbouring words help a little, and the time left behind by a deleted word helps much more. We conclude that restoring disfluencies is mainly a matter of recognising them, and that the evidence for this has to come from the speech.
+
+\bibliography{references}
+
+\end{document}
