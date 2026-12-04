@@ -41,9 +41,9 @@ Test gaps where the classifier puts the chance that something was removed above 
 There are no speaker identities, so a "side" is one speaker in one conversation. The rank correlation
 between the first and second half of a side is 0.71 for the share of *um* among *uh* and *um*, 0.65 for
 hesitation fillers per word, 0.55 for repetitions, 0.51 for discourse-marker fillers and 0.11 for repairs
-and false starts. After a side removed something in front of a word at an utterance start, the next time it
-begins with that word something is removed in 49.0% of cases (45.7% for other sides), and exactly the
-same words in 6.1% (3.4%).
+and false starts. After a side removed something in front of a word at an utterance start, in its other
+utterances that begin with that word something is removed in 49.0% of cases (45.7% for other sides), and
+exactly the same words in 6.1% (3.4%).
 
 ## Limits
 

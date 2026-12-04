@@ -58,6 +58,9 @@ def main():
     dev = [row for s in by_split['dev'] for row in analysis.side_gaps(s)]
     test = [row for s in by_split['test'] for row in analysis.side_gaps(s)]
     result = {'gaps': analysis.gap_baselines(dev, test),
+              'test_time_between_words': analysis.pause_spread(test),
+              'side_differences_all_sides': analysis.side_spread(sides),
+              'test_long_gaps': analysis.long_gaps(by_split['test']),
               'test_utterance_starts': analysis.utterance_starts(by_split['test']),
               'habit_stability_all_sides': analysis.habit_stability(sides),
               'next_time_all_sides': analysis.next_time(sides),

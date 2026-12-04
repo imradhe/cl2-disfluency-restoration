@@ -104,6 +104,52 @@ def utterance_starts(sides):
             'follow_removed_utterance': carried / kept, 'either': either / kept}
 
 
+PAUSE_EDGES = [0.02, 0.1, 0.2, 0.5, 1.0, 2.0]          # seconds; a value on an edge falls in the lower bin
+
+
+def pause_spread(rows):
+    """How much time lies between the kept words, in gaps with and without a removal."""
+    wait, start, gold = [np.array(c) for c in zip(*rows)]
+    out = {'edges_seconds': PAUSE_EDGES}
+    for name, mask in (('inside_nothing_removed', ~start & ~gold), ('inside_something_removed', ~start & gold),
+                       ('start_nothing_removed', start & ~gold), ('start_something_removed', start & gold)):
+        values = wait[mask & (wait > -0.5)]                     # -1 marks the end of a side
+        if len(values):
+            counts = np.bincount(np.digitize(values, PAUSE_EDGES, right=True), minlength=len(PAUSE_EDGES) + 1)
+            out[name] = {'gaps': len(values), 'median_seconds': float(np.median(values)),
+                         'shares': (counts / len(values)).tolist()}
+    return out
+
+
+# ---------------------------------------------------------------- differences between sides
+
+def side_spread(sides):
+    """How much sides differ in how much is removed and in their choice of filler."""
+    rates, um = [], []
+    for side in sides:
+        words = tasks.side_words(side)
+        if len(words) >= 100:
+            rates.append(100 * sum(label in tasks.REMOVABLE for _, label, _ in words) / len(words))
+        uh, mm = sum(w == 'uh' for w, _, _ in words), sum(w == 'um' for w, _, _ in words)
+        if uh + mm >= 10:
+            um.append(mm / (uh + mm))
+    rates, um = np.array(rates), np.array(um)
+    out = {}
+    if len(rates):
+        out['removed_per_100_words'] = {'sides': len(rates), 'p10': float(np.percentile(rates, 10)),
+                                        'median': float(np.median(rates)), 'p90': float(np.percentile(rates, 90))}
+    if len(um):
+        out['um_share_of_uh_and_um'] = {'sides': len(um), 'never_um': float(np.mean(um == 0)),
+                                        'more_um_than_uh': float(np.mean(um > 0.5))}
+    return out
+
+
+def long_gaps(sides):
+    """Share of gaps with a removal that hold more words than the restorer can predict."""
+    lengths = [len(g) for s in sides for x in tasks.restoration_examples(tasks.side_words(s)) for g in x['gold'] if g]
+    return {'gaps_with_removal': len(lengths), 'more_than_slots': float(np.mean(np.array(lengths) > tasks.SLOTS))}
+
+
 # ---------------------------------------------------------------- habits
 
 HABITS = {'um share of uh and um': None, 'hesitation fillers': ['FILLER_HESITATION'],
