@@ -62,3 +62,16 @@ def test_tagging_metrics_and_split():
     half = tasks.tagging_metrics(gold, [['O', 'REPETITION', 'O', 'O']])
     assert half['binary']['recall'] == 0.5 and half['exact_span']['f1'] == 0
     assert [tasks.split_of(c) for c in ('2005', '4010', '4519', '4200')] == ['train', 'test', 'dev', 'train']
+
+
+def test_fold_splits_keep_the_held_out_fold_out_of_training():
+    groups = {str(c): c % 10 for c in range(2000, 2200)}
+    seen = []
+    for fold in range(10):
+        split = tasks.fold_splits(groups, fold, dev_conversations=20)
+        test = {c for c, v in split.items() if v == 'test'}
+        assert test == {c for c, k in groups.items() if k == fold}
+        assert sum(v == 'dev' for v in split.values()) == 20
+        assert sum(v == 'train' for v in split.values()) == 200 - 20 - len(test)
+        seen += sorted(test)
+    assert sorted(seen) == sorted(groups)

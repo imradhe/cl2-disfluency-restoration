@@ -80,7 +80,7 @@ def batches(items, batch_size, rng=None):
 
 def collate(items, chosen, pad, device):
     longest = max(len(items[i]['ids']) for i in chosen)
-    longest = (longest + 7) // 8 * 8                      # fewer distinct shapes for the GPU
+    longest = (longest + 15) // 16 * 16                   # fewer distinct shapes for the GPU
     ids = torch.full((len(chosen), longest), pad, dtype=torch.long)
     mask = torch.zeros_like(ids)
     rows, columns, targets = [], [], []
@@ -91,6 +91,12 @@ def collate(items, chosen, pad, device):
         rows.extend([r] * len(item['positions']))
         columns.extend(item['positions'])
         targets.extend(item['targets'])
+    # Long runs build one GPU graph per tensor shape, so round the number of picked positions up too.
+    extra = -len(rows) % 256
+    empty = [-100] * len(targets[0]) if isinstance(targets[0], list) else -100
+    rows.extend([0] * extra)
+    columns.extend([0] * extra)
+    targets.extend([empty] * extra)
     return (ids.to(device), mask.to(device), torch.tensor(rows, device=device),
             torch.tensor(columns, device=device), torch.tensor(targets, device=device))
 
@@ -119,6 +125,8 @@ def train(net, items, loss_function, pad, device, epochs, batch_size, learning_r
             step += 1
             running += loss.detach()
             count += 1
+            if device == 'mps' and step % 200 == 0:
+                torch.mps.empty_cache()
             if step % 100 == 0 or step == 10:
                 log(f'epoch {epoch} step {step}/{steps} loss {float(running) / count:.4f} '
                     f'steps_per_s {step / (time.time() - started):.2f}')
@@ -144,7 +152,7 @@ def logits_for(net, items, pad, device, batch_size):
     return out
 
 
-def run_tagger(data, out, log, device='mps', epochs=2, batch_size=32, learning_rate=3e-5, seed=42):
+def run_tagger(data, out, log, device='mps', epochs=2, batch_size=32, learning_rate=3e-5, seed=42, save=True):
     torch.manual_seed(seed)
     path = snapshot()
     tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
@@ -174,8 +182,9 @@ def run_tagger(data, out, log, device='mps', epochs=2, batch_size=32, learning_r
     history = train(net, prepared['train'], nn.CrossEntropyLoss(), pad, device, epochs, batch_size,
                     learning_rate, seed, on_epoch, log)
     result = {'dev': evaluate('dev'), 'test': evaluate('test'), 'history': history}
-    out.mkdir(parents=True, exist_ok=True)
-    torch.save({'state': {k: v.cpu() for k, v in net.state_dict().items()}, 'classes': CLASSES}, out / 'model.pt')
+    if save:
+        out.mkdir(parents=True, exist_ok=True)
+        torch.save({'state': {k: v.cpu() for k, v in net.state_dict().items()}, 'classes': CLASSES}, out / 'model.pt')
     return result
 
 
@@ -185,7 +194,41 @@ def build_unit_vocab(examples, minimum=20):
     return [NONE] + sorted(u for u, c in counts.items() if c >= minimum) + sorted(f'{l}|<unk>' for l in labels)
 
 
-def run_restorer(data, out, log, device='mps', epochs=3, batch_size=32, learning_rate=3e-5, seed=42):
+def slot_targets(example, index):
+    """Class numbers for the SLOTS units of every gap; -100 marks the gap that belongs to the next window."""
+    targets = []
+    for i, units in enumerate(example['units']):
+        if i == len(example['words']) and not example['score_end']:
+            targets.append([-100] * SLOTS)
+            continue
+        row = [index[u] if u in index else index.get(u.split('|')[0] + '|<unk>', 0) for u in units[:SLOTS]]
+        targets.append(row + [0] * (SLOTS - len(row)))
+    return targets
+
+
+def decode_restoration(examples, scores, vocab, bias):
+    """Turn (gaps, SLOTS, classes) scores per window into removed words; a positive bias inserts more."""
+    predictions = []
+    for example, window in zip(examples, scores):
+        adjusted = window.copy()
+        adjusted[:, :, 0] -= bias
+        gaps = []
+        for i, row in enumerate(adjusted.argmax(axis=2)):
+            gap = []
+            for k in row:
+                if k == 0:
+                    break
+                if vocab[k].endswith('|<unk>'):            # a type with no usable word: insert nothing
+                    continue
+                value = decode_unit(vocab[k], example['words'][i:i + 3])
+                if value:
+                    gap.append(value)
+            gaps.append(gap)
+        predictions.append(gaps)
+    return predictions
+
+
+def run_restorer(data, out, log, device='mps', epochs=3, batch_size=32, learning_rate=3e-5, seed=42, save=True):
     torch.manual_seed(seed)
     path = snapshot()
     tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
@@ -200,14 +243,7 @@ def run_restorer(data, out, log, device='mps', epochs=3, batch_size=32, learning
         for ex in examples:
             ids, positions = encode(ex)
             positions = positions + [len(ids) - 1]        # the final [SEP] stands for the trailing gap
-            targets = []
-            for i, units in enumerate(ex['units']):
-                if i == len(ex['words']) and not ex['score_end']:
-                    targets.append([-100] * SLOTS)
-                    continue
-                row = [index[u] if u in index else index.get(u.split('|')[0] + '|<unk>', 0) for u in units[:SLOTS]]
-                targets.append(row + [0] * (SLOTS - len(row)))
-            result.append({'ids': ids, 'positions': positions, 'targets': targets})
+            result.append({'ids': ids, 'positions': positions, 'targets': slot_targets(ex, index)})
         return result
 
     prepared = {split: items(examples) for split, examples in data.items()}
@@ -221,30 +257,7 @@ def run_restorer(data, out, log, device='mps', epochs=3, batch_size=32, learning
     def decoder(split):
         logits = logits_for(net, prepared[split], pad, device, batch_size * 2)
         reshaped = [x.reshape(-1, SLOTS, size) for x in logits]
-
-        def decode(bias):
-            predictions = []
-            for ex, scores in zip(data[split], reshaped):
-                adjusted = scores.copy()
-                adjusted[:, :, 0] -= bias                  # positive bias = insert more
-                best = adjusted.argmax(axis=2)
-                gaps = []
-                for i, row in enumerate(best):
-                    gap = []
-                    for k in row:
-                        if k == 0:
-                            break
-                        unit = vocab[k]
-                        if unit.endswith('|<unk>'):        # a type with no usable word: insert nothing
-                            continue
-                        value = decode_unit(unit, ex['words'][i:i + 3])
-                        if value:
-                            gap.append(value)
-                    gaps.append(gap)
-                predictions.append(gaps)
-            return predictions
-
-        return decode
+        return lambda bias: decode_restoration(data[split], reshaped, vocab, bias)
 
     def on_epoch(epoch):
         m = restoration_metrics(data['dev'], decoder('dev')(0.0))
@@ -259,8 +272,9 @@ def run_restorer(data, out, log, device='mps', epochs=3, batch_size=32, learning
               'dev': restoration_metrics(data['dev'], dev(bias)),
               'test': restoration_metrics(data['test'], test(bias)),
               'test_untuned': restoration_metrics(data['test'], test(0.0))}
-    out.mkdir(parents=True, exist_ok=True)
-    torch.save({'state': {k: v.cpu() for k, v in net.state_dict().items()}, 'vocab': vocab}, out / 'model.pt')
+    if save:
+        out.mkdir(parents=True, exist_ok=True)
+        torch.save({'state': {k: v.cpu() for k, v in net.state_dict().items()}, 'vocab': vocab}, out / 'model.pt')
     return result
 
 

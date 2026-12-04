@@ -8,6 +8,7 @@ Labels are the project's own and are partly rule-derived (see README). Splits ar
 conversation: test 4010-4153, dev 4519-4936, everything else train.
 """
 import json
+import random
 from collections import Counter, defaultdict
 from itertools import groupby
 
@@ -136,6 +137,27 @@ def load_split(path, builder, max_words=50, limit_sides=None):
             continue
         counts[split] += 1
         data[split].extend(builder(side_words(side), max_words))
+    return data
+
+
+def fold_splits(groups, fold, dev_conversations=100, seed=42):
+    """conversation -> split for one cross-validation fold.
+
+    groups maps every conversation to its fold. The held-out fold is the test set; a seeded sample of
+    the remaining conversations is kept out of training for tuning; all others are trained on.
+    """
+    others = sorted(c for c, k in groups.items() if k != fold)
+    if len(others) == len(groups):
+        raise ValueError(f'No conversations in fold {fold}')
+    dev = set(random.Random(seed + fold).sample(others, min(dev_conversations, len(others) // 2)))
+    return {c: 'test' if k == fold else 'dev' if c in dev else 'train' for c, k in groups.items()}
+
+
+def load_assigned(path, builder, assignment, max_words=50):
+    """Like load_split, but with an explicit conversation -> split map."""
+    data = {'train': [], 'dev': [], 'test': []}
+    for side in read_jsonl(path):
+        data[assignment[str(side['conv'])]].extend(builder(side_words(side), max_words))
     return data
 
 

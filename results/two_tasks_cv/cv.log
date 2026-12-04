@@ -1,0 +1,17 @@
+[04 Dec 10:13:39] job 1/32 fold00_baselines (disk free 20.9 GB)
+[04 Dec 10:14:42] fold00_baselines done in 1.1 min
+[04 Dec 10:14:42] job 2/32 fold00_tagging (disk free 20.9 GB)
+[04 Dec 10:57:04] fold00_tagging done in 42.4 min
+[04 Dec 10:57:04] job 3/32 fold00_restoration (disk free 19.9 GB)
+[04 Dec 11:50:34] fold00_restoration done in 53.5 min
+[04 Dec 11:50:34] job 4/32 fold01_baselines (disk free 19.9 GB)
+[04 Dec 11:51:37] fold01_baselines done in 1.0 min
+[04 Dec 11:51:37] job 5/32 fold01_tagging (disk free 19.9 GB)
+[04 Dec 12:31:21] fold01_tagging done in 39.7 min
+[04 Dec 12:31:21] job 6/32 fold01_restoration (disk free 22.4 GB)
+[04 Dec 13:20:31] fold01_restoration done in 49.2 min
+[04 Dec 13:20:31] job 7/32 fold02_baselines (disk free 21.2 GB)
+[04 Dec 13:21:37] fold02_baselines done in 1.1 min
+[04 Dec 13:21:37] job 8/32 fold02_tagging (disk free 21.2 GB)
+[04 Dec 14:00:40] fold02_tagging done in 39.1 min
+[04 Dec 14:00:40] job 9/32 fold02_restoration (disk free 23.4 GB)

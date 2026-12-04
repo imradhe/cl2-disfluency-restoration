@@ -1,0 +1,75 @@
+[04 Dec 14:00:52] restoration classes: 295
+W1204 14:00:56.493000 97946 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 5576.29it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: .cache/hf/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[04 Dec 14:01:03] epoch 1 step 10/5514 loss 5.6294 steps_per_s 1.63
+[04 Dec 14:01:50] epoch 1 step 100/5514 loss 3.7297 steps_per_s 1.88
+[04 Dec 14:02:44] epoch 1 step 200/5514 loss 2.0304 steps_per_s 1.87
+[04 Dec 14:03:39] epoch 1 step 300/5514 loss 1.4473 steps_per_s 1.86
+[04 Dec 14:04:34] epoch 1 step 400/5514 loss 1.1548 steps_per_s 1.85
+[04 Dec 14:05:28] epoch 1 step 500/5514 loss 0.9775 steps_per_s 1.85
+[04 Dec 14:06:23] epoch 1 step 600/5514 loss 0.8580 steps_per_s 1.84
+[04 Dec 14:07:19] epoch 1 step 700/5514 loss 0.7733 steps_per_s 1.83
+[04 Dec 14:08:15] epoch 1 step 800/5514 loss 0.7092 steps_per_s 1.83
+[04 Dec 14:09:10] epoch 1 step 900/5514 loss 0.6590 steps_per_s 1.82
+[04 Dec 14:10:05] epoch 1 step 1000/5514 loss 0.6186 steps_per_s 1.83
+[04 Dec 14:11:01] epoch 1 step 1100/5514 loss 0.5854 steps_per_s 1.82
+[04 Dec 14:11:58] epoch 1 step 1200/5514 loss 0.5580 steps_per_s 1.82
+[04 Dec 14:12:53] epoch 1 step 1300/5514 loss 0.5344 steps_per_s 1.81
+[04 Dec 14:13:48] epoch 1 step 1400/5514 loss 0.5139 steps_per_s 1.82
+[04 Dec 14:14:41] epoch 1 step 1500/5514 loss 0.4963 steps_per_s 1.82
+[04 Dec 14:15:35] epoch 1 step 1600/5514 loss 0.4812 steps_per_s 1.82
+[04 Dec 14:16:30] epoch 1 step 1700/5514 loss 0.4674 steps_per_s 1.82
+[04 Dec 14:17:26] epoch 1 step 1800/5514 loss 0.4557 steps_per_s 1.82
+[04 Dec 14:18:02] epoch 1 done {'epoch': 1, 'loss': 0.45135773668092016, 'seconds': 1010.216845035553, 'dev_gap_f1': 0.03393642032096494, 'dev_typed_f1': 0.006394355327710711, 'dev_wer_cleaned': 0.14077445172427322, 'dev_wer_restored': 0.14035858605673035}
+[04 Dec 14:18:37] epoch 2 step 1900/5514 loss 0.2349 steps_per_s 1.79
+[04 Dec 14:19:34] epoch 2 step 2000/5514 loss 0.2404 steps_per_s 1.79
+[04 Dec 14:20:36] epoch 2 step 2100/5514 loss 0.2423 steps_per_s 1.78
+[04 Dec 14:21:35] epoch 2 step 2200/5514 loss 0.2421 steps_per_s 1.78
+[04 Dec 14:22:40] epoch 2 step 2300/5514 loss 0.2421 steps_per_s 1.77
+[04 Dec 14:23:47] epoch 2 step 2400/5514 loss 0.2422 steps_per_s 1.75
+[04 Dec 14:24:52] epoch 2 step 2500/5514 loss 0.2413 steps_per_s 1.74
+[04 Dec 14:25:59] epoch 2 step 2600/5514 loss 0.2415 steps_per_s 1.73
+[04 Dec 14:27:05] epoch 2 step 2700/5514 loss 0.2410 steps_per_s 1.72
+[04 Dec 14:28:11] epoch 2 step 2800/5514 loss 0.2414 steps_per_s 1.71
+[04 Dec 14:29:15] epoch 2 step 2900/5514 loss 0.2412 steps_per_s 1.71
+[04 Dec 14:30:22] epoch 2 step 3000/5514 loss 0.2413 steps_per_s 1.70
+[04 Dec 14:31:29] epoch 2 step 3100/5514 loss 0.2413 steps_per_s 1.69
+[04 Dec 14:32:34] epoch 2 step 3200/5514 loss 0.2419 steps_per_s 1.69
+[04 Dec 14:33:35] epoch 2 step 3300/5514 loss 0.2419 steps_per_s 1.69
+[04 Dec 14:34:34] epoch 2 step 3400/5514 loss 0.2418 steps_per_s 1.69
+[04 Dec 14:35:37] epoch 2 step 3500/5514 loss 0.2416 steps_per_s 1.68
+[04 Dec 14:36:39] epoch 2 step 3600/5514 loss 0.2419 steps_per_s 1.68
+[04 Dec 14:37:33] epoch 2 done {'epoch': 2, 'loss': 0.24199873267371974, 'seconds': 2183.142487049103, 'dev_gap_f1': 0.05249343832020997, 'dev_typed_f1': 0.01445149989051894, 'dev_wer_cleaned': 0.14077445172427322, 'dev_wer_restored': 0.13998979952136215}
+[04 Dec 14:37:47] epoch 3 step 3700/5514 loss 0.2317 steps_per_s 1.67
+[04 Dec 14:38:43] epoch 3 step 3800/5514 loss 0.2316 steps_per_s 1.68
+[04 Dec 14:39:36] epoch 3 step 3900/5514 loss 0.2314 steps_per_s 1.68
+[04 Dec 14:40:30] epoch 3 step 4000/5514 loss 0.2313 steps_per_s 1.69
+[04 Dec 14:41:24] epoch 3 step 4100/5514 loss 0.2316 steps_per_s 1.69
+[04 Dec 14:42:18] epoch 3 step 4200/5514 loss 0.2311 steps_per_s 1.69
+[04 Dec 14:43:10] epoch 3 step 4300/5514 loss 0.2304 steps_per_s 1.70
+[04 Dec 14:44:02] epoch 3 step 4400/5514 loss 0.2306 steps_per_s 1.70
+[04 Dec 14:44:55] epoch 3 step 4500/5514 loss 0.2306 steps_per_s 1.71
+[04 Dec 14:45:47] epoch 3 step 4600/5514 loss 0.2303 steps_per_s 1.71
+[04 Dec 14:46:38] epoch 3 step 4700/5514 loss 0.2308 steps_per_s 1.71
+[04 Dec 14:47:32] epoch 3 step 4800/5514 loss 0.2306 steps_per_s 1.72
+[04 Dec 14:48:28] epoch 3 step 4900/5514 loss 0.2311 steps_per_s 1.72
+[04 Dec 14:49:22] epoch 3 step 5000/5514 loss 0.2311 steps_per_s 1.72
+[04 Dec 14:50:14] epoch 3 step 5100/5514 loss 0.2308 steps_per_s 1.72
+[04 Dec 14:51:08] epoch 3 step 5200/5514 loss 0.2306 steps_per_s 1.73
+~/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

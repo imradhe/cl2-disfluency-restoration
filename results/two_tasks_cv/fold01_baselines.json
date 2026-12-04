@@ -1,0 +1,441 @@
+{
+  "fold": 1,
+  "conversations": {
+    "train": 2094,
+    "dev": 100,
+    "test": 244
+  },
+  "tagging_rules": {
+    "tokens": 308579,
+    "accuracy": 0.9337284779586427,
+    "macro_f1": 0.4863269652967648,
+    "disfluency_macro_f1": 0.4332434381652894,
+    "binary": {
+      "precision": 0.9245751897373901,
+      "recall": 0.6148692409049289,
+      "f1": 0.7385688417946482,
+      "support": 44777,
+      "predicted": 29778
+    },
+    "exact_span": {
+      "precision": 0.8592402902262057,
+      "recall": 0.609027105517909,
+      "f1": 0.7128137945685656,
+      "support": 33056,
+      "predicted": 23430
+    },
+    "per_class": {
+      "O": {
+        "precision": 0.938145845961815,
+        "recall": 0.9914860387715029,
+        "f1": 0.9640787094800435,
+        "support": 263802,
+        "predicted": 278801
+      },
+      "FILLER_HESITATION": {
+        "precision": 0.9992650918635171,
+        "recall": 0.9995799201848351,
+        "f1": 0.9994224812306399,
+        "support": 9522,
+        "predicted": 9525
+      },
+      "FILLER_BACKCHANNEL": {
+        "precision": 0.999099369558691,
+        "recall": 0.4826686004350979,
+        "f1": 0.6508898885194603,
+        "support": 6895,
+        "predicted": 3331
+      },
+      "FILLER_DM": {
+        "precision": 0.7610413761041376,
+        "recall": 0.49779534742283715,
+        "f1": 0.6018935563930508,
+        "support": 13154,
+        "predicted": 8604
+      },
+      "REPETITION": {
+        "precision": 0.7937341542919232,
+        "recall": 0.546032141522362,
+        "f1": 0.6469850173444536,
+        "support": 8027,
+        "predicted": 5522
+      },
+      "REPAIR": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1751,
+        "predicted": 0
+      },
+      "FALSE_START": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 970,
+        "predicted": 0
+      },
+      "PARTIAL_WORD": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2796,
+        "predicted": 2796
+      },
+      "PROLONGATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1627,
+        "predicted": 0
+      },
+      "MISPRONUNCIATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 35,
+        "predicted": 0
+      }
+    }
+  },
+  "tagging_linear": {
+    "tokens": 308579,
+    "accuracy": 0.9752121822936752,
+    "macro_f1": 0.5823457181616365,
+    "disfluency_macro_f1": 0.5374993264064397,
+    "binary": {
+      "precision": 0.9631312378966185,
+      "recall": 0.8663599615874221,
+      "f1": 0.9121862324378344,
+      "support": 44777,
+      "predicted": 40278
+    },
+    "exact_span": {
+      "precision": 0.9357580870185912,
+      "recall": 0.8724891093901258,
+      "f1": 0.9030167352881319,
+      "support": 33056,
+      "predicted": 30821
+    },
+    "per_class": {
+      "O": {
+        "precision": 0.9776966914025665,
+        "recall": 0.9943707780835627,
+        "f1": 0.9859632439584066,
+        "support": 263802,
+        "predicted": 268301
+      },
+      "FILLER_HESITATION": {
+        "precision": 0.9992647831110177,
+        "recall": 0.9991598403696702,
+        "f1": 0.9992123089849287,
+        "support": 9522,
+        "predicted": 9521
+      },
+      "FILLER_BACKCHANNEL": {
+        "precision": 0.9902256719850511,
+        "recall": 0.9991298042059463,
+        "f1": 0.9946578111464048,
+        "support": 6895,
+        "predicted": 6957
+      },
+      "FILLER_DM": {
+        "precision": 0.9179594487336749,
+        "recall": 0.9671582788505397,
+        "f1": 0.941916854847666,
+        "support": 13154,
+        "predicted": 13859
+      },
+      "REPETITION": {
+        "precision": 0.9425465838509317,
+        "recall": 0.8318176155475271,
+        "f1": 0.8837270862285752,
+        "support": 8027,
+        "predicted": 7084
+      },
+      "REPAIR": {
+        "precision": 0.5454545454545454,
+        "recall": 0.006853226727584237,
+        "f1": 0.013536379018612519,
+        "support": 1751,
+        "predicted": 22
+      },
+      "FALSE_START": {
+        "precision": 0.030303030303030304,
+        "recall": 0.0010309278350515464,
+        "f1": 0.0019940179461615153,
+        "support": 970,
+        "predicted": 33
+      },
+      "PARTIAL_WORD": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2796,
+        "predicted": 2796
+      },
+      "PROLONGATION": {
+        "precision": 0.3333333333333333,
+        "recall": 0.001229256299938537,
+        "f1": 0.002449479485609308,
+        "support": 1627,
+        "predicted": 6
+      },
+      "MISPRONUNCIATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 35,
+        "predicted": 0
+      }
+    }
+  },
+  "restoration_nothing": {
+    "gap_detection": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 23232,
+      "predicted": 0
+    },
+    "exact_gap": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 23232,
+      "predicted": 0
+    },
+    "restored_word": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 43115,
+      "predicted": 0
+    },
+    "restored_typed": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 43115,
+      "predicted": 0
+    },
+    "per_class": {
+      "FILLER_HESITATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9522,
+        "predicted": 0
+      },
+      "FILLER_BACKCHANNEL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 6895,
+        "predicted": 0
+      },
+      "FILLER_DM": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 13154,
+        "predicted": 0
+      },
+      "REPETITION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 8027,
+        "predicted": 0
+      },
+      "REPAIR": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1751,
+        "predicted": 0
+      },
+      "FALSE_START": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 970,
+        "predicted": 0
+      },
+      "PARTIAL_WORD": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2796,
+        "predicted": 0
+      }
+    },
+    "wer_cleaned": 0.13972110869501814,
+    "wer_restored": 0.13972110869501814
+  },
+  "restoration_frequency": {
+    "gap_detection": {
+      "precision": 0.5314444037848293,
+      "recall": 0.43758608815426997,
+      "f1": 0.479969783527301,
+      "support": 23232,
+      "predicted": 19129
+    },
+    "exact_gap": {
+      "precision": 0.05755658947148309,
+      "recall": 0.04739152892561983,
+      "f1": 0.051981775689903455,
+      "support": 23232,
+      "predicted": 19129
+    },
+    "restored_word": {
+      "precision": 0.13089242546333602,
+      "recall": 0.06028064478719703,
+      "f1": 0.08254593384256244,
+      "support": 43115,
+      "predicted": 19856
+    },
+    "restored_typed": {
+      "precision": 0.12353948428686543,
+      "recall": 0.05689435231357996,
+      "f1": 0.07790887869019072,
+      "support": 43115,
+      "predicted": 19856
+    },
+    "per_class": {
+      "FILLER_HESITATION": {
+        "precision": 0.13082505729564553,
+        "recall": 0.14387733669397185,
+        "f1": 0.13704111233370012,
+        "support": 9522,
+        "predicted": 10472
+      },
+      "FILLER_BACKCHANNEL": {
+        "precision": 0.13434841021047916,
+        "recall": 0.043509789702683106,
+        "f1": 0.06573181419807188,
+        "support": 6895,
+        "predicted": 2233
+      },
+      "FILLER_DM": {
+        "precision": 0.1273512963904423,
+        "recall": 0.03808727383305458,
+        "f1": 0.0586376404494382,
+        "support": 13154,
+        "predicted": 3934
+      },
+      "REPETITION": {
+        "precision": 0.09123728257302265,
+        "recall": 0.03463311324280553,
+        "f1": 0.05020769369694781,
+        "support": 8027,
+        "predicted": 3047
+      },
+      "REPAIR": {
+        "precision": 0.05263157894736842,
+        "recall": 0.002284408909194746,
+        "f1": 0.004378762999452654,
+        "support": 1751,
+        "predicted": 76
+      },
+      "FALSE_START": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 970,
+        "predicted": 0
+      },
+      "PARTIAL_WORD": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2796,
+        "predicted": 94
+      }
+    },
+    "wer_cleaned": 0.13972110869501814,
+    "wer_restored": 0.16014051507069502
+  },
+  "restoration_linear": {
+    "gap_detection": {
+      "precision": 0.6644327429392054,
+      "recall": 0.29872589531680444,
+      "f1": 0.4121507260147876,
+      "support": 23232,
+      "predicted": 10445
+    },
+    "exact_gap": {
+      "precision": 0.054475825753949256,
+      "recall": 0.024492079889807162,
+      "f1": 0.033791608516198,
+      "support": 23232,
+      "predicted": 10445
+    },
+    "restored_word": {
+      "precision": 0.17635232168501674,
+      "recall": 0.04272295024933318,
+      "f1": 0.06878267363704257,
+      "support": 43115,
+      "predicted": 10445
+    },
+    "restored_typed": {
+      "precision": 0.14935375777884155,
+      "recall": 0.03618230314275774,
+      "f1": 0.058252427184466014,
+      "support": 43115,
+      "predicted": 10445
+    },
+    "per_class": {
+      "FILLER_HESITATION": {
+        "precision": 0.246043707611153,
+        "recall": 0.06857802982566688,
+        "f1": 0.10726018396846256,
+        "support": 9522,
+        "predicted": 2654
+      },
+      "FILLER_BACKCHANNEL": {
+        "precision": 0.17052980132450332,
+        "recall": 0.07469180565627266,
+        "f1": 0.10388300554715077,
+        "support": 6895,
+        "predicted": 3020
+      },
+      "FILLER_DM": {
+        "precision": 0.07911187755981892,
+        "recall": 0.027900258476509048,
+        "f1": 0.04125217782273928,
+        "support": 13154,
+        "predicted": 4639
+      },
+      "REPETITION": {
+        "precision": 0.24,
+        "recall": 0.0029899090569328515,
+        "f1": 0.005906238464377999,
+        "support": 8027,
+        "predicted": 100
+      },
+      "REPAIR": {
+        "precision": 0.2,
+        "recall": 0.0005711022272986865,
+        "f1": 0.0011389521640091116,
+        "support": 1751,
+        "predicted": 5
+      },
+      "FALSE_START": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 970,
+        "predicted": 17
+      },
+      "PARTIAL_WORD": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2796,
+        "predicted": 10
+      }
+    },
+    "wer_cleaned": 0.13972110869501814,
+    "wer_restored": 0.144779780866488
+  }
+}

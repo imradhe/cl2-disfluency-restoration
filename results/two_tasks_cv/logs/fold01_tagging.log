@@ -1,0 +1,62 @@
+W1204 11:51:48.946000 94759 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9352.43it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: .cache/hf/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[04 Dec 11:51:54] epoch 1 step 10/4298 loss 2.3058 steps_per_s 2.02
+[04 Dec 11:52:41] epoch 1 step 100/4298 loss 1.1845 steps_per_s 1.95
+[04 Dec 11:53:32] epoch 1 step 200/4298 loss 0.7091 steps_per_s 1.95
+[04 Dec 11:54:38] epoch 1 step 300/4298 loss 0.5267 steps_per_s 1.78
+[04 Dec 11:55:47] epoch 1 step 400/4298 loss 0.4304 steps_per_s 1.69
+[04 Dec 11:56:52] epoch 1 step 500/4298 loss 0.3685 steps_per_s 1.65
+[04 Dec 11:57:57] epoch 1 step 600/4298 loss 0.3263 steps_per_s 1.63
+[04 Dec 11:58:58] epoch 1 step 700/4298 loss 0.2947 steps_per_s 1.63
+[04 Dec 11:59:46] epoch 1 step 800/4298 loss 0.2701 steps_per_s 1.68
+[04 Dec 12:00:37] epoch 1 step 900/4298 loss 0.2512 steps_per_s 1.71
+[04 Dec 12:01:25] epoch 1 step 1000/4298 loss 0.2352 steps_per_s 1.74
+[04 Dec 12:02:16] epoch 1 step 1100/4298 loss 0.2223 steps_per_s 1.76
+[04 Dec 12:03:04] epoch 1 step 1200/4298 loss 0.2113 steps_per_s 1.78
+[04 Dec 12:03:51] epoch 1 step 1300/4298 loss 0.2014 steps_per_s 1.80
+[04 Dec 12:04:39] epoch 1 step 1400/4298 loss 0.1932 steps_per_s 1.82
+[04 Dec 12:05:29] epoch 1 step 1500/4298 loss 0.1857 steps_per_s 1.83
+[04 Dec 12:06:17] epoch 1 step 1600/4298 loss 0.1792 steps_per_s 1.84
+[04 Dec 12:07:07] epoch 1 step 1700/4298 loss 0.1733 steps_per_s 1.85
+[04 Dec 12:08:00] epoch 1 step 1800/4298 loss 0.1682 steps_per_s 1.85
+[04 Dec 12:08:50] epoch 1 step 1900/4298 loss 0.1634 steps_per_s 1.86
+[04 Dec 12:09:39] epoch 1 step 2000/4298 loss 0.1591 steps_per_s 1.87
+[04 Dec 12:10:28] epoch 1 step 2100/4298 loss 0.1552 steps_per_s 1.88
+[04 Dec 12:11:07] epoch 1 done {'epoch': 1, 'loss': 0.153531194787183, 'seconds': 1142.7688698768616, 'dev_macro_f1': 0.6727021322427744, 'dev_binary_f1': 0.9322239191110643}
+[04 Dec 12:11:34] epoch 2 step 2200/4298 loss 0.0711 steps_per_s 1.86
+[04 Dec 12:12:24] epoch 2 step 2300/4298 loss 0.0682 steps_per_s 1.86
+[04 Dec 12:13:13] epoch 2 step 2400/4298 loss 0.0699 steps_per_s 1.87
+[04 Dec 12:14:02] epoch 2 step 2500/4298 loss 0.0691 steps_per_s 1.88
+[04 Dec 12:14:52] epoch 2 step 2600/4298 loss 0.0685 steps_per_s 1.88
+[04 Dec 12:15:40] epoch 2 step 2700/4298 loss 0.0684 steps_per_s 1.89
+[04 Dec 12:16:29] epoch 2 step 2800/4298 loss 0.0685 steps_per_s 1.89
+[04 Dec 12:17:20] epoch 2 step 2900/4298 loss 0.0680 steps_per_s 1.90
+[04 Dec 12:18:13] epoch 2 step 3000/4298 loss 0.0676 steps_per_s 1.89
+[04 Dec 12:19:06] epoch 2 step 3100/4298 loss 0.0675 steps_per_s 1.89
+[04 Dec 12:19:58] epoch 2 step 3200/4298 loss 0.0672 steps_per_s 1.89
+[04 Dec 12:20:47] epoch 2 step 3300/4298 loss 0.0671 steps_per_s 1.90
+[04 Dec 12:21:37] epoch 2 step 3400/4298 loss 0.0667 steps_per_s 1.90
+[04 Dec 12:22:26] epoch 2 step 3500/4298 loss 0.0668 steps_per_s 1.91
+[04 Dec 12:23:15] epoch 2 step 3600/4298 loss 0.0667 steps_per_s 1.91
+[04 Dec 12:24:04] epoch 2 step 3700/4298 loss 0.0665 steps_per_s 1.91
+[04 Dec 12:24:56] epoch 2 step 3800/4298 loss 0.0665 steps_per_s 1.91
+[04 Dec 12:25:46] epoch 2 step 3900/4298 loss 0.0663 steps_per_s 1.91
+[04 Dec 12:26:49] epoch 2 step 4000/4298 loss 0.0662 steps_per_s 1.91
+[04 Dec 12:27:53] epoch 2 step 4100/4298 loss 0.0660 steps_per_s 1.89
+[04 Dec 12:29:00] epoch 2 step 4200/4298 loss 0.0658 steps_per_s 1.88
+[04 Dec 12:30:23] epoch 2 done {'epoch': 2, 'loss': 0.06561354561260324, 'seconds': 2295.0916538238525, 'dev_macro_f1': 0.7075425798962949, 'dev_binary_f1': 0.9380362753121948}

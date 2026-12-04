@@ -1,0 +1,77 @@
+[04 Dec 12:31:31] restoration classes: 294
+W1204 12:31:35.842000 95703 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8951.41it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: .cache/hf/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[04 Dec 12:31:42] epoch 1 step 10/5505 loss 5.5138 steps_per_s 1.87
+[04 Dec 12:32:24] epoch 1 step 100/5505 loss 3.4962 steps_per_s 2.09
+[04 Dec 12:33:12] epoch 1 step 200/5505 loss 1.9206 steps_per_s 2.09
+[04 Dec 12:33:59] epoch 1 step 300/5505 loss 1.3755 steps_per_s 2.10
+[04 Dec 12:34:48] epoch 1 step 400/5505 loss 1.0995 steps_per_s 2.09
+[04 Dec 12:35:37] epoch 1 step 500/5505 loss 0.9324 steps_per_s 2.08
+[04 Dec 12:36:24] epoch 1 step 600/5505 loss 0.8206 steps_per_s 2.09
+[04 Dec 12:37:13] epoch 1 step 700/5505 loss 0.7411 steps_per_s 2.08
+[04 Dec 12:38:01] epoch 1 step 800/5505 loss 0.6809 steps_per_s 2.08
+[04 Dec 12:38:49] epoch 1 step 900/5505 loss 0.6335 steps_per_s 2.08
+[04 Dec 12:39:37] epoch 1 step 1000/5505 loss 0.5956 steps_per_s 2.08
+[04 Dec 12:40:24] epoch 1 step 1100/5505 loss 0.5645 steps_per_s 2.08
+[04 Dec 12:41:13] epoch 1 step 1200/5505 loss 0.5378 steps_per_s 2.08
+[04 Dec 12:42:04] epoch 1 step 1300/5505 loss 0.5160 steps_per_s 2.07
+[04 Dec 12:42:53] epoch 1 step 1400/5505 loss 0.4974 steps_per_s 2.07
+[04 Dec 12:43:42] epoch 1 step 1500/5505 loss 0.4810 steps_per_s 2.07
+[04 Dec 12:44:34] epoch 1 step 1600/5505 loss 0.4669 steps_per_s 2.06
+[04 Dec 12:45:43] epoch 1 step 1700/5505 loss 0.4543 steps_per_s 2.01
+[04 Dec 12:46:56] epoch 1 step 1800/5505 loss 0.4431 steps_per_s 1.96
+[04 Dec 12:47:41] epoch 1 done {'epoch': 1, 'loss': 0.43949373749361376, 'seconds': 944.8123159408569, 'dev_gap_f1': 0.06440349175557711, 'dev_typed_f1': 0.015066905489411022, 'dev_wer_cleaned': 0.14170916514385767, 'dev_wer_restored': 0.14119688964668284}
+[04 Dec 12:48:27] epoch 2 step 1900/5505 loss 0.2384 steps_per_s 1.88
+[04 Dec 12:49:40] epoch 2 step 2000/5505 loss 0.2460 steps_per_s 1.85
+[04 Dec 12:50:29] epoch 2 step 2100/5505 loss 0.2455 steps_per_s 1.85
+[04 Dec 12:51:18] epoch 2 step 2200/5505 loss 0.2431 steps_per_s 1.86
+[04 Dec 12:52:08] epoch 2 step 2300/5505 loss 0.2431 steps_per_s 1.87
+[04 Dec 12:52:59] epoch 2 step 2400/5505 loss 0.2425 steps_per_s 1.87
+[04 Dec 12:53:55] epoch 2 step 2500/5505 loss 0.2420 steps_per_s 1.87
+[04 Dec 12:54:47] epoch 2 step 2600/5505 loss 0.2415 steps_per_s 1.87
+[04 Dec 12:55:38] epoch 2 step 2700/5505 loss 0.2411 steps_per_s 1.87
+[04 Dec 12:56:30] epoch 2 step 2800/5505 loss 0.2409 steps_per_s 1.87
+[04 Dec 12:57:22] epoch 2 step 2900/5505 loss 0.2410 steps_per_s 1.88
+[04 Dec 12:58:12] epoch 2 step 3000/5505 loss 0.2411 steps_per_s 1.88
+[04 Dec 12:59:01] epoch 2 step 3100/5505 loss 0.2415 steps_per_s 1.89
+[04 Dec 12:59:50] epoch 2 step 3200/5505 loss 0.2413 steps_per_s 1.89
+[04 Dec 13:00:42] epoch 2 step 3300/5505 loss 0.2409 steps_per_s 1.89
+[04 Dec 13:01:33] epoch 2 step 3400/5505 loss 0.2411 steps_per_s 1.89
+[04 Dec 13:02:22] epoch 2 step 3500/5505 loss 0.2412 steps_per_s 1.90
+[04 Dec 13:03:12] epoch 2 step 3600/5505 loss 0.2410 steps_per_s 1.90
+[04 Dec 13:04:00] epoch 2 done {'epoch': 2, 'loss': 0.24108214833106267, 'seconds': 1930.674830198288, 'dev_gap_f1': 0.06302888824044353, 'dev_typed_f1': 0.016752713096617848, 'dev_wer_cleaned': 0.14170916514385767, 'dev_wer_restored': 0.14112807652019665}
+[04 Dec 13:04:15] epoch 3 step 3700/5505 loss 0.2325 steps_per_s 1.89
+[04 Dec 13:05:06] epoch 3 step 3800/5505 loss 0.2301 steps_per_s 1.89
+[04 Dec 13:05:56] epoch 3 step 3900/5505 loss 0.2305 steps_per_s 1.89
+[04 Dec 13:06:45] epoch 3 step 4000/5505 loss 0.2289 steps_per_s 1.90
+[04 Dec 13:07:37] epoch 3 step 4100/5505 loss 0.2291 steps_per_s 1.90
+[04 Dec 13:08:27] epoch 3 step 4200/5505 loss 0.2288 steps_per_s 1.90
+[04 Dec 13:09:17] epoch 3 step 4300/5505 loss 0.2294 steps_per_s 1.90
+[04 Dec 13:10:08] epoch 3 step 4400/5505 loss 0.2295 steps_per_s 1.90
+[04 Dec 13:10:57] epoch 3 step 4500/5505 loss 0.2297 steps_per_s 1.91
+[04 Dec 13:11:47] epoch 3 step 4600/5505 loss 0.2302 steps_per_s 1.91
+[04 Dec 13:12:36] epoch 3 step 4700/5505 loss 0.2297 steps_per_s 1.91
+[04 Dec 13:13:26] epoch 3 step 4800/5505 loss 0.2295 steps_per_s 1.91
+[04 Dec 13:14:17] epoch 3 step 4900/5505 loss 0.2292 steps_per_s 1.91
+[04 Dec 13:15:07] epoch 3 step 5000/5505 loss 0.2293 steps_per_s 1.92
+[04 Dec 13:15:58] epoch 3 step 5100/5505 loss 0.2293 steps_per_s 1.92
+[04 Dec 13:16:48] epoch 3 step 5200/5505 loss 0.2293 steps_per_s 1.92
+[04 Dec 13:17:39] epoch 3 step 5300/5505 loss 0.2296 steps_per_s 1.92
+[04 Dec 13:18:28] epoch 3 step 5400/5505 loss 0.2297 steps_per_s 1.92
+[04 Dec 13:19:17] epoch 3 step 5500/5505 loss 0.2297 steps_per_s 1.92
+[04 Dec 13:19:33] epoch 3 done {'epoch': 3, 'loss': 0.22962696376873298, 'seconds': 2863.1772532463074, 'dev_gap_f1': 0.1407257321790385, 'dev_typed_f1': 0.03604799591524125, 'dev_wer_cleaned': 0.14170916514385767, 'dev_wer_restored': 0.14049346657593528}
