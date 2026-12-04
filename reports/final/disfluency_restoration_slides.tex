@@ -1,0 +1,445 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+\definecolor{seriesblue}{HTML}{257DE0}
+\definecolor{seriesorange}{HTML}{D9581A}
+\newcommand{\rem}[1]{\textcolor{seriesorange}{[#1]}}
+\newcommand{\w}[1]{\textit{#1}}
+
+\setbeamercolor{structure}{fg=seriesblue}
+\setbeamercolor{frametitle}{fg=seriesblue}
+\setbeamercolor{title}{fg=black}
+\setbeamercolor{subtitle}{fg=black}
+\setbeamercolor{enumerate item}{fg=seriesblue}
+\setbeamercolor{itemize item}{fg=seriesblue}
+\setbeamercolor{block title}{bg=seriesblue!12, fg=black}
+\setbeamercolor{block body}{bg=seriesblue!5}
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamerfont{block title}{size=\small, series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize item}{\color{seriesblue}$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{seriesblue}$\circ$}
+
+\pgfplotsset{chance/.style={width=0.48\textwidth, height=4.5cm, xmin=0, xmax=100, ymin=0, ymax=100,
+  xtick={0,20,40,60,80,100}, ytick={0,20,40,60,80,100}, grid=major, grid style={black!8},
+  axis line style={black!45}, tick style={black!45}, tick label style={font=\scriptsize},
+  label style={font=\scriptsize}, title style={font=\small, yshift=-3pt},
+  xlabel={Chance of a removal given by the model (\%)}}}
+
+\title{Can Missing Disfluencies Be Restored from Clean Transcripts?}
+\author{Radhe Shyam Salopanthula \\[2pt] {\small 2025814001} \\[10pt] Rajarshi Chatterji \\[2pt] {\small 2025814004}}
+\institute{IIIT Hyderabad}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t]{A turn from Switchboard}
+  \begin{quote}
+    \w{i'm surprised they don't do it \rem{you know in uh} in my organization}
+  \end{quote}
+  \vspace{0.6em}
+  \begin{itemize}
+    \item A clean transcript keeps only the words outside the brackets.
+    \item It is easier to read.
+    \item It has lost the planning, the false start and the restart.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Four questions}
+  \begin{enumerate}
+    \item How much does the context of a hidden word say?
+    \item How well can disfluencies be found when they are written?
+    \item Can they be restored once they are removed?
+    \item How much does timing add?
+  \end{enumerate}
+  \vspace{0.8em}
+  \begin{block}{The audio}
+    This release of Switchboard has no audio. Comparing phones from the sound is left for later work.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Parts of a disfluency}
+  \begin{itemize}
+    \item \textbf{Reparandum:} the stretch that is replaced, \w{in}
+    \item \textbf{Interruption point:} where the speaker stops
+    \item \textbf{Editing phase:} a filler or a pause, \w{uh}
+    \item \textbf{Repair:} fluent speech starts again, \w{in my organization}
+  \end{itemize}
+  \vspace{0.8em}
+  \begin{block}{}
+    Removing the reparandum and the editing phase leaves a fluent phrase.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{People differ, and so do settings}
+  \begin{itemize}
+    \item About 0.06 disfluencies per word between people, and about 0.008 with a computer
+    \item Some Switchboard speakers produce about three times the average rate
+    \item Some speakers mostly repeat words, others mostly drop phrases
+    \item The choice of \w{uh} or \w{um} shifts between groups and over time
+  \end{itemize}
+  \vspace{0.8em}
+  \begin{block}{}
+    A disfluency depends on who is speaking, to whom, about what, and when.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{The data}
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item 2,438 conversations, 4,876 speaker sides
+        \item About 259 hours of speech
+        \item 3,085,832 words after dropping noise and laughter
+        \item 454,077 disfluent words, about 58\% labelled by rules
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}
+        \item Every word has a start and end time
+        \item No audio in this release
+        \item Deleting seven classes removes 14.2 of every 100 words
+        \item 76.7\% of utterances lose at least one word
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Split and three tasks}
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \footnotesize
+      \begin{tabular}{lrrr}
+        \toprule
+         & Train & Dev & Test \\
+        \midrule
+        Conversations & 2,122 & 173 & 143 \\
+        Speaker sides & 4,244 & 346 & 286 \\
+        Words & 2,787,099 & 164,696 & 134,037 \\
+        Deleted (\%) & 14.1 & 14.6 & 14.9 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{enumerate}
+        \item \textbf{Hidden word:} the place is known, the word is not
+        \item \textbf{Tagging:} label every word in a verbatim transcript
+        \item \textbf{Restoration:} find and name the removed words
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Task 1: context of a hidden word}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{lrrr}
+    \toprule
+    Model and inputs & Bal. acc. & F1 & Macro F1 \\
+    \midrule
+    Hashed words & 76.27 & 50.78 & 24.86 \\
+    Hashed + durations & 78.43 & 52.35 & 26.32 \\
+    BERT, fine-tuned & 79.31 & 54.56 & 21.73 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.6em}
+  \begin{block}{Message}
+    The context says little. Durations help a little. Surprisal and dependency costs did not help.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Task 2: written disfluencies are easy to find}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[ybar, symbolic x coords={Rules, Linear, Frozen, BERT}, xtick=data, ymin=0, ymax=105, ytick={0,20,40,60,80,100},
+    width=0.8\textwidth, height=5.4cm, bar width=22pt, ylabel={F1 of disfluent words (\%)},
+    nodes near coords, nodes near coords align={vertical}, every node near coord/.append style={font=\small},
+    tick label style={font=\small}, label style={font=\small}, axis line style={black!45},
+    ymajorgrids, grid style={black!8}]
+    \addplot[fill=seriesblue, draw=none] coordinates {(Rules,74.38) (Linear,91.21) (Frozen,86.27) (BERT,94.45)};
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \begin{block}{Message}
+    Fine-tuned BERT reaches 94.45. With BERT frozen the score is 86.27, below the linear model. Repairs and false starts need the updated encoder: 52.78 and 62.77 for fine-tuned BERT, under 5 for the frozen one.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Task 3: removed words are hard to put back}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{lrrr}
+    \toprule
+    Method & Gap F1 & Typed F1 & WER \\
+    \midrule
+    Leave the transcript unchanged & 0.00 & 0.00 & 14.89 \\
+    Removal at every utterance start & 49.38 & n/a & n/a \\
+    Frequency table & 48.89 & 9.21 & 16.63 \\
+    BERT, tuned to insert & 49.14 & 16.39 & 19.53 \\
+    BERT, untuned & 12.57 & 3.29 & 14.78 \\
+Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.4em}
+  \begin{block}{Message}
+    BERT finds places no better than a rule. About 15 in 100 removed words come back with the right word and class. Lower WER is better.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Speakers have habits}
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \footnotesize
+      \begin{tabular}{lr}
+        \toprule
+        Measured on each half of a side & Rank corr. \\
+        \midrule
+        Share of \w{um} among \w{uh} and \w{um} & 0.71 \\
+        Hesitation fillers per word & 0.65 \\
+        Repetitions per word & 0.55 \\
+        Discourse-marker fillers per word & 0.51 \\
+        Repairs and false starts per word & 0.11 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}
+        \item A side that removed something before a word at an utterance start does it again in 49.0\% of its other utterances with that word.
+        \item For other sides the figure is 45.7\%.
+        \item The same words come back in 6.1\% of cases, against 3.4\% for other sides.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Likely places, but not the expected words}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{p{6.2cm}rr}
+    \toprule
+    How the places were picked & Removal (\%) & Exact (\%) \\
+    \midrule
+    All sides, own favourite filling, utterance start & 36.1 & 5.0 \\
+    Heaviest tenth of sides, own favourite filling & 45.6 & 6.9 \\
+    Training counts over 50\% for the next word & 54.4 & 9.9 \\
+    Text classifier over 50\% & 67.0 & 9.2 \\
+    With time between words, over 50\% & 74.7 & 19.4 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.6em}
+  \begin{block}{Message}
+    Something is often missing, but it is seldom the word we expected.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{The chance of a removal matches what happens}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[chance, title={(a) Text vectors only}, ylabel={Share of test gaps (\%)},
+    legend to name=chancelegend, legend columns=2,
+    legend style={font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=1.2em}}]
+    \addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
+    \addplot[seriesblue, thick, mark=*, mark size=1.6pt] table[x=chance, y=removed] {chance_text.dat};
+    \addlegendentry{Something was removed}
+    \addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.5pt, mark options={solid}] table[x=chance, y=exact] {chance_text.dat};
+    \addlegendentry{The named words are exactly right}
+  \end{axis}
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}
+  \begin{axis}[chance, title={(b) With durations and time between words}]
+    \addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
+    \addplot[seriesblue, thick, mark=*, mark size=1.6pt] table[x=chance, y=removed] {chance_pause.dat};
+    \addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.5pt, mark options={solid}] table[x=chance, y=exact] {chance_pause.dat};
+  \end{axis}
+  \end{tikzpicture}
+
+  \vspace{1pt}
+  \pgfplotslegendfromname{chancelegend}
+  \end{center}
+  \vspace{-0.4em}
+  \begin{itemize}
+    \item At a chance of 65\%, something was removed 66\% of the time.
+    \item With text alone, the named words are exactly right in at most 11\% of gaps. With time, about 21\%.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Timing leaves a trace}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{lrrr}
+    \toprule
+    Inputs & Gap F1 & Typed F1 & WER (tuned) \\
+    \midrule
+    Frozen BERT vectors & 42.69 & 14.87 & 29.93 \\
+    \quad + word durations & 48.52 & 17.92 & 24.13 \\
+    \quad + durations and time between words & 73.74 & 30.29 & 15.44 \\
+    \midrule
+    Threshold on time between words, no model & 71.54 & n/a & n/a \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.6em}
+  \begin{block}{Message}
+    Durations of the neighbouring words help a little. The time left between words helps much more.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{The trace is the removed word}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[ybar, width=0.85\textwidth, height=5.0cm, bar width=7pt, ymin=0, ymax=100,
+    xtick={0,1,2,3,4,5,6}, xticklabels={0.02, 0.1, 0.2, 0.5, 1, 2, more}, area legend,
+    xlabel={Time between the two words, up to (seconds)}, ylabel={Share of gaps (\%)},
+    ymajorgrids, grid style={black!8}, axis line style={black!45}, tick style={black!45},
+    tick label style={font=\small}, label style={font=\small},
+    legend style={at={(0.97,0.97)}, anchor=north east, font=\small, draw=none},
+    legend cell align=left, enlarge x limits=0.09]
+    \addplot[fill=seriesblue, draw=none] table[x=bin, y=kept] {pauses.dat};
+    \addlegendentry{Nothing removed}
+    \addplot[fill=seriesorange, draw=none] table[x=bin, y=removed] {pauses.dat};
+    \addlegendentry{Something removed}
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item Inside an utterance, 93\% of gaps with nothing removed have at most 0.02 seconds between the words.
+    \item The median gap with a removal is 0.51 seconds.
+  \end{itemize}
+  \vspace{0.2em}
+  \footnotesize Times come from aligning the full transcript, so these results are optimistic.
+\end{frame}
+
+\begin{frame}[t]{What the outputs look like}
+  \footnotesize
+  \begin{tabular}{lp{9.6cm}}
+    \toprule
+    Spoken & i just \rem{you know} unfortunately \rem{i've} i've talked with a \rem{um} \\
+    \midrule
+    Text vectors & \rem{uh yeah um-hum} i just \rem{uh} unfortunately i've talked with a \rem{uh uh} \\
+    \midrule
+    + time between & \rem{uh} i just \rem{uh} unfortunately \rem{i've} i've talked with a \rem{uh} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.8em}
+  \begin{itemize}
+    \item With time between words, the model finds the repeated \w{i've}.
+    \item It writes \w{uh} where the speaker said \w{you know} and \w{um}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Inside the fine-tuned models}
+  \begin{itemize}
+    \item The tagger reads the words after an abandoned word. About ten late heads look at the cue there.
+    \item Ablating those heads lowers recall by 0.35 (repetition), 0.34 (repair) and 0.45 (false start). Ten random heads cost at most 0.05.
+    \item Deleting the filler or the partial word sharply lowers the tag.
+    \item The restorer ranks gaps better than a lookup (AUC 0.79 against 0.70), but rarely names the word.
+    \item The two fine-tuned models reach different solutions. Their weights move in nearly orthogonal directions.
+  \end{itemize}
+  \vspace{0.6em}
+  \footnotesize We ran a companion analysis on spot-check snippets, one run per model.
+\end{frame}
+
+\begin{frame}[t]{Where the task information forms}
+  \begin{columns}[t]
+    \begin{column}{0.6\textwidth}
+      \begin{center}
+      \begin{tikzpicture}
+      \begin{axis}[width=\linewidth, height=6.2cm, xmin=4, xmax=12, ymin=0.6, ymax=1.0,
+        xtick={4,6,8,9,10,11,12}, ytick={0.6,0.7,0.8,0.9,1.0}, grid=major, grid style={black!8},
+        axis line style={black!45}, tick style={black!45}, tick label style={font=\scriptsize},
+        label style={font=\scriptsize}, xlabel={Layer}, ylabel={Probe AUC},
+        legend style={font=\scriptsize, draw=none, at={(0.02,0.03)}, anchor=south west}, legend cell align=left]
+        \addplot[seriesblue, thick, mark=*, mark size=1.5pt] coordinates {(4,0.78) (6,0.85) (8,0.95) (9,0.96) (10,0.97) (11,0.97) (12,0.98)};
+        \addlegendentry{Tagger, false start}
+        \addplot[seriesorange, thick, mark=square*, mark size=1.4pt, mark options={solid}] coordinates {(4,0.84) (6,0.90) (8,0.91) (9,0.92) (10,0.90) (11,0.89) (12,0.93)};
+        \addlegendentry{Tagger, repair}
+        \addplot[black!55, thick, densely dashed, mark=o, mark size=1.5pt] coordinates {(4,0.79) (6,0.81) (8,0.78) (9,0.76) (10,0.75) (11,0.71) (12,0.68)};
+        \addlegendentry{Base encoder, repair}
+      \end{axis}
+      \end{tikzpicture}
+      \end{center}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{itemize}
+        \item The tagger's information forms by layers 6 to 8.
+        \item The base encoder loses repair information with depth: 0.81 at layer 6, 0.68 at layer 12.
+        \item About 150 to 200 positive words per class, so a gap of 0.02 is noise.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Recognition, not prediction}
+  \begin{itemize}
+    \item A speech recogniser writes down the words that were spoken.
+    \item Delete words from a transcript and ask a language model to guess them back, and many guesses will be wrong.
+    \item Disfluencies are short and mostly optional. The speaker could have left them out or said them another way.
+    \item A text model that restores them is guessing from habit.
+  \end{itemize}
+  \vspace{0.8em}
+  \begin{block}{Our results agree}
+    The model does well when the words are present, and poorly when it must supply them. It does best when it has a trace of the missing word in time.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Limitations and next steps}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \textbf{Limitations}
+      \begin{itemize}
+        \item Many labels come from rules, and no human has checked them.
+        \item Timing comes from the full transcript, so it is optimistic.
+        \item One corpus, one split, one run per model. No significance tests.
+        \item The ten-fold run was stopped after three folds of tagging.
+        \item The inside-the-model results use spot-check snippets.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Next steps}
+      \begin{itemize}
+        \item Recognise phones from audio and align them with the transcript.
+        \item Unmatched phones point to missing material.
+        \item Test with alignments made without knowing the full transcript.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{The story}
+  \begin{enumerate}
+    \item The context of a hidden word says little.
+    \item Written disfluencies are easy to find (F1 94.45), because the tagger reads the cues in the text.
+    \item Removed disfluencies are hard to put back (typed F1 16.39).
+    \item Speakers have habits. They set how often, not which words.
+    \item Timing leaves a trace of the removed word.
+    \item So restoring disfluencies is mainly recognising them, and the evidence has to come from the speech.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[t]{Thank you}
+  \begin{itemize}
+    \item Code and results: \url{https://github.com/imradhe/cl2-disfluency-restoration}
+    \item Inside the models: \url{https://github.com/Rajarshi-1998-Chatterjee/cl2-disfluency-restoration-main}
+    \item Models and data: \url{https://huggingface.co/imradhe} (access approved by hand)
+  \end{itemize}
+  \vspace{1.2em}
+  \begin{center}
+    {\Large Questions?}
+  \end{center}
+\end{frame}
+
+\end{document}

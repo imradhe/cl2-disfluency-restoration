@@ -1,0 +1,74 @@
+[17:09:01] data {'train': {'windows': 72331, 'words': 2787099}, 'dev': {'windows': 4340, 'words': 164696}, 'test': {'windows': 3506, 'words': 134037}}
+W1204 17:09:04.886000 9030 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 17319.12it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: .cache/hf/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[17:09:19] train: embedded batch 100/1131 in 14 s
+[17:09:39] train: embedded batch 200/1131 in 33 s
+[17:10:02] train: embedded batch 300/1131 in 57 s
+[17:10:25] train: embedded batch 400/1131 in 80 s
+[17:10:50] train: embedded batch 500/1131 in 105 s
+[17:11:23] train: embedded batch 600/1131 in 138 s
+[17:11:55] train: embedded batch 700/1131 in 169 s
+[17:12:25] train: embedded batch 800/1131 in 199 s
+[17:12:55] train: embedded batch 900/1131 in 230 s
+[17:13:26] train: embedded batch 1000/1131 in 260 s
+[17:14:01] train: embedded batch 1100/1131 in 295 s
+[17:14:13] train: embedded batch 1131/1131 in 307 s
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 7038.98it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: .cache/hf/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[17:14:31] dev: embedded batch 68/68 in 17 s
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8239.21it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: .cache/hf/hub/models--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[17:14:46] test: embedded batch 55/55 in 15 s
+[17:14:47] 2787099 training words, 10 classes
+[17:15:10] epoch 1/8 train 0.1836 dev 0.1580 (23 s)
+[17:15:29] epoch 2/8 train 0.1561 dev 0.1514 (20 s)
+[17:15:48] epoch 3/8 train 0.1455 dev 0.1469 (18 s)
+[17:16:07] epoch 4/8 train 0.1366 dev 0.1447 (19 s)
+[17:16:25] epoch 5/8 train 0.1278 dev 0.1430 (18 s)
+[17:16:43] epoch 6/8 train 0.1199 dev 0.1428 (18 s)
+[17:17:02] epoch 7/8 train 0.1135 dev 0.1413 (19 s)
+[17:17:21] epoch 8/8 train 0.1098 dev 0.1410 (20 s)
+[17:17:23] frozen tagging: test binary F1 86.27, macro F1 55.77, accuracy 95.91
