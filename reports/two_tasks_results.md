@@ -95,5 +95,6 @@ the frequency or linear model did so. Repairs and false starts are never restore
 .venv/bin/python scripts/run_tasks.py table
 ```
 
-Metrics for every model are in `results/two_tasks/`. The trained BERT models are in the private
-Hugging Face repository `imradhe/cl2-disfluency-restoration-models`.
+Metrics for every model are in `results/two_tasks/`. The trained BERT models are in the Hugging Face
+repository [`imradhe/cl2-disfluency-restoration-models`](https://huggingface.co/imradhe/cl2-disfluency-restoration-models),
+where access is approved by hand.

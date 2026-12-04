@@ -25,7 +25,8 @@ Many labels are rule-derived, so read [the results and their limits](reports/two
 .venv/bin/python scripts/run_tasks.py table
 ```
 
-Code is in `src/disfluency/tasks.py` and `tasks_bert.py`; metrics are in `results/two_tasks/`.
+Code is in `src/disfluency/tasks.py` and `tasks_bert.py`; metrics are in `results/two_tasks/`. The trained
+models are on [Hugging Face](https://huggingface.co/imradhe/cl2-disfluency-restoration-models) (access approved by hand).
 
 ## Setup
 
@@ -90,9 +91,10 @@ and usable final models are saved locally; their locations are recorded in that 
 The [comparison across modelling techniques](results/classification/model_comparison/README.md)
 holds GloVe inputs and folds fixed across OvR logistic, multinomial logistic, linear SVM and MLP,
 with both frozen and task-updated embedding variants. It also includes a frozen-feature variational
-GLMM with Gaussian context-word random intercepts. The [full-corpus BERT run](results/classification/bert_full/README.md)
-records the earlier Mac experiment. Current continuation uses Colab and
-[persistent Drive checkpoints](docs/colab-transfer.md).
+GLMM with Gaussian context-word random intercepts. The full-corpus BERT fine-tuning is complete on all
+ten folds: see the [final results](reports/bert_finetuning_results.md). The
+[earlier Mac run](results/classification/bert_full/README.md) and the
+[Colab transfer notes](docs/colab-transfer.md) are kept as records.
 
 The [results report through frozen BERT](reports/results_through_frozen_bert.md)
 also includes [full-corpus psycholinguistic comparisons](reports/psycholinguistic_results.md):
