@@ -14,19 +14,27 @@ The earlier audio/NPTEL experiments are preserved in [the historical README](doc
 * **Tagging:** the verbatim transcript is given; predict every word's disfluency class.
 * **Restoration:** disfluencies are removed from the transcript; predict what was removed and where.
 
-Both are text only and use one fixed split by conversation. On the test set BERT tags disfluent words
-with 94.45 binary F1 (macro F1 72.56) and restores removed words with 16.39 typed F1, which is still weak.
+Both use one fixed split by conversation. On the test set fine-tuned BERT tags disfluent words with 94.45
+binary F1 (macro F1 72.56) and, from text alone, restores removed words with 16.39 typed F1, which is weak.
 Many labels are rule-derived, so read [the results and their limits](reports/two_tasks_results.md) first.
+
+A small classifier on frozen BERT embeddings adds timing inputs to restoration. Typed word F1 is 14.87 with
+the embeddings alone, 17.92 with the durations of the neighbouring words and 30.29 with the time between
+them. The last number is optimistic, because the times come from the alignment of the full transcript.
+Details are in [restoration with timing inputs](reports/restoration_with_timing_results.md).
 
 ```bash
 .venv/bin/python scripts/run_tasks.py baselines
 .venv/bin/python scripts/run_tasks.py tag-bert
 .venv/bin/python scripts/run_tasks.py restore-bert
 .venv/bin/python scripts/run_tasks.py table
+.venv/bin/python scripts/run_frozen.py       # restoration with timing inputs
+.venv/bin/python scripts/run_analysis.py     # checks on habits, utterance starts and word times
 ```
 
-Code is in `src/disfluency/tasks.py` and `tasks_bert.py`; metrics are in `results/two_tasks/`. The trained
-models are on [Hugging Face](https://huggingface.co/imradhe/cl2-disfluency-restoration-models) (access approved by hand).
+Code is in `src/disfluency/` (`tasks.py`, `tasks_bert.py`, `durations.py`, `frozen.py`, `analysis.py`); metrics
+are in `results/two_tasks/`, `results/two_tasks_frozen/` and `results/analysis/`. The trained models are on
+[Hugging Face](https://huggingface.co/imradhe/cl2-disfluency-restoration-models) (access approved by hand).
 
 ## Setup
 

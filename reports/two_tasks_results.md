@@ -1,6 +1,7 @@
 # Disfluency tagging and restoration: results
 
-1 December 2026. Text only: no audio, phones or timings are given to any model.
+1 December 2026. Text only: no audio, phones or timings are given to any model. Restoration with timing
+inputs was run later and is reported in [restoration_with_timing_results.md](restoration_with_timing_results.md).
 
 ## Setup
 

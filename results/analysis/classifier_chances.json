@@ -1,0 +1,272 @@
+{
+  "text": {
+    "bins": [
+      {
+        "from": 0.0,
+        "to": 0.1,
+        "gaps": 91145,
+        "mean_chance": 0.026319830534298466,
+        "something_removed": 0.03505403477974656,
+        "exact_words": 0.014427560480552964
+      },
+      {
+        "from": 0.1,
+        "to": 0.2,
+        "gaps": 10536,
+        "mean_chance": 0.13920453668840022,
+        "something_removed": 0.15641609719058466,
+        "exact_words": 0.04973424449506454
+      },
+      {
+        "from": 0.2,
+        "to": 0.3,
+        "gaps": 3598,
+        "mean_chance": 0.2429326177140353,
+        "something_removed": 0.24402445803224013,
+        "exact_words": 0.06058921623123958
+      },
+      {
+        "from": 0.3,
+        "to": 0.4,
+        "gaps": 2006,
+        "mean_chance": 0.34655445811161373,
+        "something_removed": 0.33998005982053836,
+        "exact_words": 0.06430707876370888
+      },
+      {
+        "from": 0.4,
+        "to": 0.5,
+        "gaps": 1682,
+        "mean_chance": 0.44919085545148635,
+        "something_removed": 0.43222354340071345,
+        "exact_words": 0.07074910820451843
+      },
+      {
+        "from": 0.5,
+        "to": 0.6,
+        "gaps": 1545,
+        "mean_chance": 0.5500167888923756,
+        "something_removed": 0.5592233009708738,
+        "exact_words": 0.10679611650485436
+      },
+      {
+        "from": 0.6,
+        "to": 0.7,
+        "gaps": 1984,
+        "mean_chance": 0.6527853439291639,
+        "something_removed": 0.6643145161290323,
+        "exact_words": 0.09324596774193548
+      },
+      {
+        "from": 0.7,
+        "to": 0.8,
+        "gaps": 1613,
+        "mean_chance": 0.7418861172617554,
+        "something_removed": 0.7588344699318041,
+        "exact_words": 0.07873527588344699
+      },
+      {
+        "from": 0.8,
+        "to": 0.9,
+        "gaps": 232,
+        "mean_chance": 0.8275250124199123,
+        "something_removed": 0.8232758620689655,
+        "exact_words": 0.06896551724137931
+      },
+      {
+        "from": 0.9,
+        "to": 1.0,
+        "gaps": 27,
+        "mean_chance": 0.9427118235854087,
+        "something_removed": 0.8148148148148148,
+        "exact_words": 0.14814814814814814
+      }
+    ],
+    "above_half": {
+      "gaps": 5401,
+      "mean_chance": 0.658952673663325,
+      "something_removed": 0.670061099796334,
+      "exact_words": 0.09201999629698204
+    }
+  },
+  "duration": {
+    "bins": [
+      {
+        "from": 0.0,
+        "to": 0.1,
+        "gaps": 89500,
+        "mean_chance": 0.020373386869883405,
+        "something_removed": 0.026737430167597765,
+        "exact_words": 0.009910614525139664
+      },
+      {
+        "from": 0.1,
+        "to": 0.2,
+        "gaps": 10010,
+        "mean_chance": 0.14169069493448103,
+        "something_removed": 0.15274725274725276,
+        "exact_words": 0.06023976023976024
+      },
+      {
+        "from": 0.2,
+        "to": 0.3,
+        "gaps": 4422,
+        "mean_chance": 0.2450327204665896,
+        "something_removed": 0.27091813658977837,
+        "exact_words": 0.09384893713251923
+      },
+      {
+        "from": 0.3,
+        "to": 0.4,
+        "gaps": 2806,
+        "mean_chance": 0.34672044560642473,
+        "something_removed": 0.3631503920171062,
+        "exact_words": 0.10727013542409124
+      },
+      {
+        "from": 0.4,
+        "to": 0.5,
+        "gaps": 2209,
+        "mean_chance": 0.4473572854490613,
+        "something_removed": 0.44499773653236757,
+        "exact_words": 0.1086464463558171
+      },
+      {
+        "from": 0.5,
+        "to": 0.6,
+        "gaps": 1770,
+        "mean_chance": 0.5479705326806354,
+        "something_removed": 0.5644067796610169,
+        "exact_words": 0.11186440677966102
+      },
+      {
+        "from": 0.6,
+        "to": 0.7,
+        "gaps": 1846,
+        "mean_chance": 0.6502353002681505,
+        "something_removed": 0.6570964247020585,
+        "exact_words": 0.10021668472372698
+      },
+      {
+        "from": 0.7,
+        "to": 0.8,
+        "gaps": 1427,
+        "mean_chance": 0.7431313638910181,
+        "something_removed": 0.7715487035739313,
+        "exact_words": 0.08128941836019622
+      },
+      {
+        "from": 0.8,
+        "to": 0.9,
+        "gaps": 291,
+        "mean_chance": 0.8312455864040712,
+        "something_removed": 0.8041237113402062,
+        "exact_words": 0.08247422680412371
+      },
+      {
+        "from": 0.9,
+        "to": 1.0,
+        "gaps": 87,
+        "mean_chance": 0.9468522366034616,
+        "something_removed": 0.9195402298850575,
+        "exact_words": 0.09195402298850575
+      }
+    ],
+    "above_half": {
+      "gaps": 5421,
+      "mean_chance": 0.65577555315261,
+      "something_removed": 0.6690647482014388,
+      "exact_words": 0.09795240730492528
+    }
+  },
+  "pause": {
+    "bins": [
+      {
+        "from": 0.0,
+        "to": 0.1,
+        "gaps": 94987,
+        "mean_chance": 0.0010728829903764094,
+        "something_removed": 0.001589691220903913,
+        "exact_words": 0.0007158874372282523
+      },
+      {
+        "from": 0.1,
+        "to": 0.2,
+        "gaps": 2274,
+        "mean_chance": 0.151221829935869,
+        "something_removed": 0.17106420404573439,
+        "exact_words": 0.06420404573438875
+      },
+      {
+        "from": 0.2,
+        "to": 0.3,
+        "gaps": 2321,
+        "mean_chance": 0.25032581894215916,
+        "something_removed": 0.2766049116760017,
+        "exact_words": 0.1012494614390349
+      },
+      {
+        "from": 0.3,
+        "to": 0.4,
+        "gaps": 2229,
+        "mean_chance": 0.3503118644599264,
+        "something_removed": 0.3642889187976671,
+        "exact_words": 0.12830865859129656
+      },
+      {
+        "from": 0.4,
+        "to": 0.5,
+        "gaps": 2227,
+        "mean_chance": 0.4496560736413381,
+        "something_removed": 0.46744499326448136,
+        "exact_words": 0.1724292770543332
+      },
+      {
+        "from": 0.5,
+        "to": 0.6,
+        "gaps": 2162,
+        "mean_chance": 0.5482607912013754,
+        "something_removed": 0.5652173913043478,
+        "exact_words": 0.1933395004625347
+      },
+      {
+        "from": 0.6,
+        "to": 0.7,
+        "gaps": 2178,
+        "mean_chance": 0.6495788891836521,
+        "something_removed": 0.6561065197428834,
+        "exact_words": 0.21441689623507806
+      },
+      {
+        "from": 0.7,
+        "to": 0.8,
+        "gaps": 2080,
+        "mean_chance": 0.7499838731323297,
+        "something_removed": 0.7634615384615384,
+        "exact_words": 0.2144230769230769
+      },
+      {
+        "from": 0.8,
+        "to": 0.9,
+        "gaps": 1963,
+        "mean_chance": 0.8484910832745532,
+        "something_removed": 0.8461538461538461,
+        "exact_words": 0.21395822720326033
+      },
+      {
+        "from": 0.9,
+        "to": 1.0,
+        "gaps": 1947,
+        "mean_chance": 0.9474022131279047,
+        "something_removed": 0.9316897791474062,
+        "exact_words": 0.13097072419106318
+      }
+    ],
+    "above_half": {
+      "gaps": 10330,
+      "mean_chance": 0.7425236411193217,
+      "something_removed": 0.74675701839303,
+      "exact_words": 0.1941916747337851
+    }
+  }
+}
